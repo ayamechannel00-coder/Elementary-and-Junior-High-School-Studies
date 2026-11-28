@@ -65,20 +65,20 @@
 
       <div class="flex items-center gap-2 flex-wrap">
         <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-700">
-          <button type="button" onclick="setSchoolMode('elem')" id="btn-mode-elem" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-600 text-white">
+          <button type="button" data-action="setSchoolMode" data-arg="elem" id="btn-mode-elem" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-600 text-white">
             小学生モード
           </button>
-          <button type="button" onclick="setSchoolMode('jhs')" id="btn-mode-jhs" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
+          <button type="button" data-action="setSchoolMode" data-arg="jhs" id="btn-mode-jhs" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white">
             中学生モード
           </button>
         </div>
 
-        <button type="button" onclick="openCharModal()" class="flex items-center gap-1.5 px-3 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow">
+        <button type="button" data-action="openCharModal" class="flex items-center gap-1.5 px-3 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow">
           <i data-lucide="user-plus" class="w-4 h-4"></i>
           マイキャラ作成
         </button>
 
-        <button type="button" onclick="openResetModal()" class="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-rose-950 hover:text-rose-300 text-slate-300 border border-slate-700 hover:border-rose-700 rounded-xl text-xs font-medium transition">
+        <button type="button" data-action="openResetModal" class="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-rose-950 hover:text-rose-300 text-slate-300 border border-slate-700 hover:border-rose-700 rounded-xl text-xs font-medium transition">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
           初期化
         </button>
@@ -87,26 +87,26 @@
 
     <!-- タブ -->
     <div class="max-w-7xl mx-auto px-4 flex border-t border-slate-800 text-xs md:text-sm overflow-x-auto">
-      <button type="button" onclick="switchTab('dashboard')" id="tab-dashboard" class="px-4 py-3 flex items-center gap-2 transition tab-active whitespace-nowrap">
+      <button type="button" data-action="switchTab" data-arg="dashboard" id="tab-dashboard" class="px-4 py-3 flex items-center gap-2 transition tab-active whitespace-nowrap">
         <i data-lucide="shield" class="w-4 h-4"></i>
         キャラ育成＆習熟度
       </button>
-      <button type="button" onclick="switchTab('basic')" id="tab-basic" class="px-4 py-3 flex items-center gap-2 transition text-slate-400 hover:text-slate-200 whitespace-nowrap">
+      <button type="button" data-action="switchTab" data-arg="basic" id="tab-basic" class="px-4 py-3 flex items-center gap-2 transition text-slate-400 hover:text-slate-200 whitespace-nowrap">
         <i data-lucide="book-open" class="w-4 h-4"></i>
         基礎トレーニング <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-emerald-400">+10XP</span>
       </button>
-      <button type="button" onclick="switchTab('applied')" id="tab-applied" class="px-4 py-3 flex items-center gap-2 transition text-slate-400 hover:text-slate-200 whitespace-nowrap">
+      <button type="button" data-action="switchTab" data-arg="applied" id="tab-applied" class="px-4 py-3 flex items-center gap-2 transition text-slate-400 hover:text-slate-200 whitespace-nowrap">
         <i data-lucide="flame" class="w-4 h-4"></i>
         応用・思考力演習 <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-400">+60XP</span>
       </button>
-      <button type="button" onclick="switchTab('test')" id="tab-test" class="px-4 py-3 flex items-center gap-2 transition text-slate-400 hover:text-slate-200 whitespace-nowrap">
+      <button type="button" data-action="switchTab" data-arg="test" id="tab-test" class="px-4 py-3 flex items-center gap-2 transition text-slate-400 hover:text-slate-200 whitespace-nowrap">
         <i data-lucide="trophy" class="w-4 h-4"></i>
         定期テスト模擬 <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-purple-400">報酬付</span>
       </button>
     </div>
   </header>
 
-  <!-- トースト通知（XP獲得・操作フィードバック用） -->
+  <!-- トースト通知 -->
   <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 border border-sky-500/80 text-white px-4 py-3 rounded-xl shadow-2xl text-xs md:text-sm font-bold flex items-center gap-2">
     <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
     <span id="toast-text"></span>
@@ -142,12 +142,11 @@
               <div id="char-tags" class="flex flex-wrap justify-center gap-1.5 mt-2"></div>
               <p id="char-desc" class="text-xs text-slate-400 mt-2.5 leading-relaxed"></p>
 
-              <!-- 進化プレビュー＆クイック調整ボタン -->
               <div class="mt-3 flex items-center gap-2">
-                <button type="button" onclick="openCharModal()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 transition">
+                <button type="button" data-action="openCharModal" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-sky-300 transition">
                   キャラ変更
                 </button>
-                <button type="button" onclick="debugAddXP(80)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition" title="レベルアップ・進化演出を試せます">
+                <button type="button" data-action="debugAddXP" data-arg="80" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-amber-300 transition" title="レベルアップ・進化演出を試せます">
                   +80 XP テスト
                 </button>
               </div>
@@ -223,7 +222,7 @@
       </div>
     </section>
 
-    <!-- 1. 基礎トレーニング（+10 XP / 各モード35問） -->
+    <!-- 1. 基礎トレーニング -->
     <section id="sec-basic" class="hidden space-y-6">
       <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
@@ -251,7 +250,7 @@
           <div id="basic-result-badge" class="font-bold text-sm"></div>
           <p id="basic-explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
           <div class="pt-2 flex justify-end">
-            <button type="button" onclick="nextBasicQuestion()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs md:text-sm flex items-center gap-1.5 transition">
+            <button type="button" data-action="nextBasicQuestion" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs md:text-sm flex items-center gap-1.5 transition">
               次の問題へ <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
           </div>
@@ -259,7 +258,7 @@
       </div>
     </section>
 
-    <!-- 2. 応用・思考力シナリオ演習（+60 XP / 各モード20テーマ・40問） -->
+    <!-- 2. 応用・思考力シナリオ演習 -->
     <section id="sec-applied" class="hidden space-y-6">
       <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
@@ -298,7 +297,7 @@
 
         <div id="applied-questions-box" class="space-y-5"></div>
 
-        <button type="button" onclick="evaluateApplied()" class="w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-black rounded-xl text-sm transition shadow-lg">
+        <button type="button" data-action="evaluateApplied" class="w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-black rounded-xl text-sm transition shadow-lg">
           回答を判定して解説を見る（全問正解で +60 XP）
         </button>
       </div>
@@ -309,7 +308,7 @@
       </div>
     </section>
 
-    <!-- 3. 定期テスト模擬（10問 or 20問 / XP + 装備報酬） -->
+    <!-- 3. 定期テスト模擬 -->
     <section id="sec-test" class="hidden space-y-6">
       <div class="bg-slate-900 rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
@@ -322,10 +321,10 @@
           </p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <button type="button" onclick="startPeriodicTest(10)" class="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs md:text-sm transition shadow">
+          <button type="button" data-action="startPeriodicTest" data-arg="10" class="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs md:text-sm transition shadow">
             10問テスト開始（最大 +220 XP）
           </button>
-          <button type="button" onclick="startPeriodicTest(20)" class="px-4 py-2.5 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold rounded-xl text-xs md:text-sm transition shadow">
+          <button type="button" data-action="startPeriodicTest" data-arg="20" class="px-4 py-2.5 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold rounded-xl text-xs md:text-sm transition shadow">
             20問本格テスト開始（最大 +420 XP）
           </button>
         </div>
@@ -368,7 +367,7 @@
           <div id="test-feedback-title" class="text-sm font-bold"></div>
           <p id="test-feedback-exp" class="text-xs md:text-sm text-slate-300"></p>
           <div class="flex justify-end pt-1">
-            <button type="button" onclick="nextTestQuestion()" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs md:text-sm">
+            <button type="button" data-action="nextTestQuestion" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl text-xs md:text-sm">
               次へ進む
             </button>
           </div>
@@ -382,7 +381,7 @@
         <h3 id="test-summary-title" class="text-xl font-black text-white"></h3>
         <p id="test-summary-detail" class="text-sm text-slate-300"></p>
         <div id="test-reward-unlocked" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-amber-300 space-y-1"></div>
-        <button type="button" onclick="switchTab('dashboard')" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-xs md:text-sm">
+        <button type="button" data-action="switchTab" data-arg="dashboard" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-xs md:text-sm">
           キャラ育成画面で姿を確認する
         </button>
       </div>
@@ -398,7 +397,7 @@
           <i data-lucide="user-plus" class="w-5 h-5 text-sky-400"></i>
           オリジナルキャラクター作成
         </h3>
-        <button type="button" onclick="closeCharModal()" class="text-slate-400 hover:text-white">
+        <button type="button" data-action="closeCharModal" class="text-slate-400 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -422,10 +421,10 @@
       </div>
 
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeCharModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
+        <button type="button" data-action="closeCharModal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
           キャンセル
         </button>
-        <button type="button" onclick="saveCharacterProfile()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black shadow">
+        <button type="button" data-action="saveCharacterProfile" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-black shadow">
           この内容でキャラ生成
         </button>
       </div>
@@ -439,7 +438,7 @@
       <h3 id="evo-modal-title" class="text-xl font-black text-white"></h3>
       <div id="evo-modal-svg" class="w-44 h-44 mx-auto flex items-center justify-center"></div>
       <p id="evo-modal-desc" class="text-xs text-slate-300 leading-relaxed"></p>
-      <button type="button" onclick="closeEvoModal()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm transition">
+      <button type="button" data-action="closeEvoModal" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm transition">
         やったね！続ける
       </button>
     </div>
@@ -456,10 +455,10 @@
         経験値（XP）、レベル・進化状態、獲得した装備、学習記録をすべてリセットしますか？
       </p>
       <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
+        <button type="button" data-action="closeResetModal" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">
           キャンセル
         </button>
-        <button type="button" onclick="confirmResetData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black">
+        <button type="button" data-action="confirmResetData" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black">
           初期化する
         </button>
       </div>
@@ -471,37 +470,39 @@
   </footer>
 
   <script>
-    const SUBJECTS = ["国語", "算数/数学", "理科", "社会", "英語"];
+    (function() {
+      "use strict";
 
-    const GEAR_DEFS = [
-      { id: "visor", name: "エナジー・バイザー", cond: "テスト1回受験" },
-      { id: "blade", name: "ブレイブ・ブレード", cond: "正答率60%以上" },
-      { id: "wing",  name: "ソニック・ウイング", cond: "正答率80%以上" },
-      { id: "crown", name: "スター・クラウン",   cond: "100%満点達成" }
-    ];
+      const SUBJECTS = ["国語", "算数/数学", "理科", "社会", "英語"];
 
-    const EVO_STAGES = [
-      { minLv: 1,  stage: "第1形態", title: "ルーキー・ストライカー",   desc: "小さな火花を宿す駆け出しヒーロー。基礎と演習でパワーを溜めよう！" },
-      { minLv: 3,  stage: "第2形態", title: "ブレイズ・バンガード",     desc: "装甲とスピードが覚醒した前線アタッカー。手強い問題にも怯まず突撃だ！" },
-      { minLv: 6,  stage: "第3形態", title: "サンダー・ナイト",         desc: "属性オーラと鋭い眼光を備えた実力者。応用シナリオも次々突破できる！" },
-      { minLv: 10, stage: "最終形態", title: "ギャラクシー・レジェンド", desc: "全力を極めた超覚醒ヒーロー！どんなテストも切り拓く伝説の勇者だ！" }
-    ];
+      const GEAR_DEFS = [
+        { id: "visor", name: "エナジー・バイザー", cond: "テスト1回受験" },
+        { id: "blade", name: "ブレイブ・ブレード", cond: "正答率60%以上" },
+        { id: "wing",  name: "ソニック・ウイング", cond: "正答率80%以上" },
+        { id: "crown", name: "スター・クラウン",   cond: "100%満点達成" }
+      ];
 
-    const ELEMENTS = [
-      { key: "fire",    name: "フレイム(炎)", primary: "#ef4444", secondary: "#fb923c" },
-      { key: "water",   name: "アクア(水)",   primary: "#0284c7", secondary: "#38bdf8" },
-      { key: "thunder", name: "サンダー(雷)", primary: "#eab308", secondary: "#fde047" },
-      { key: "wind",    name: "ゲイル(風)",   primary: "#10b981", secondary: "#34d399" },
-      { key: "shadow",  name: "ナイト(影)",   primary: "#6366f1", secondary: "#a5b4fc" },
-      { key: "solar",   name: "ソーラー(光)", primary: "#f59e0b", secondary: "#fcd34d" }
-    ];
+      const EVO_STAGES = [
+        { minLv: 1,  stage: "第1形態", title: "ルーキー・ストライカー",   desc: "小さな火花を宿す駆け出しヒーロー。基礎と演習でパワーを溜めよう！" },
+        { minLv: 3,  stage: "第2形態", title: "ブレイズ・バンガード",     desc: "装甲とスピードが覚醒した前線アタッカー。手強い問題にも怯まず突撃だ！" },
+        { minLv: 6,  stage: "第3形態", title: "サンダー・ナイト",         desc: "属性オーラと鋭い眼光を備えた実力者。応用シナリオも次々突破できる！" },
+        { minLv: 10, stage: "最終形態", title: "ギャラクシー・レジェンド", desc: "全力を極めた超覚醒ヒーロー！どんなテストも切り拓く伝説の勇者だ！" }
+      ];
 
-    function qItem(subj, q, opts, ans, exp) {
-      return { subj, q, opts, ans, exp };
-    }
+      const ELEMENTS = [
+        { key: "fire",    name: "フレイム(炎)", primary: "#ef4444", secondary: "#fb923c" },
+        { key: "water",   name: "アクア(水)",   primary: "#0284c7", secondary: "#38bdf8" },
+        { key: "thunder", name: "サンダー(雷)", primary: "#eab308", secondary: "#fde047" },
+        { key: "wind",    name: "ゲイル(風)",   primary: "#10b981", secondary: "#34d399" },
+        { key: "shadow",  name: "ナイト(影)",   primary: "#6366f1", secondary: "#a5b4fc" },
+        { key: "solar",   name: "ソーラー(光)", primary: "#f59e0b", secondary: "#fcd34d" }
+      ];
 
-    // 基礎トレーニング問題（各モード35問）
-    const BASIC_BANK = {
+      function qItem(subj, q, opts, ans, exp) {
+        return { subj, q, opts, ans, exp };
+      }
+
+const BASIC_BANK = {
       elem: [
         qItem("国語", "「ていねい」に言葉をつかうことを表す漢字はどれ？", ["丁寧", "定年", "停電", "庭園"], 0, "礼儀正しく心をこめることを「丁寧（ていねい）」と書きます。"),
         qItem("国語", "「あわてて」と似た意味の言葉はどれ？", ["落ち着いて", "うろたえて", "じっくりと", "堂々と"], 1, "「うろたえて」はあわててどうしたらよいか分からなくなる様子を表します。"),
@@ -578,8 +579,7 @@
       ]
     };
 
-    // 応用・思考力シナリオ演習（各モード20テーマ・40問）
-    const APPLIED_BANK = {
+const APPLIED_BANK = {
       elem: [
         {
           id: "e1", subj: "算数/数学", title: "遠足バスの出発時刻計算",
@@ -906,8 +906,7 @@
       ]
     };
 
-    // 定期テスト専用プール（各モード+20問追加）
-    const TEST_EXTRA_BANK = {
+const TEST_EXTRA_BANK = {
       elem: [
         qItem("国語", "「は」と「わ」の使い分けで正しいものはどれ？", ["きょうは いい天気だ。", "きょうわ いい天気だ。", "わたしわ 元気です。", "そらわ 青い。"], 0, "助詞の「は」は「わ」と発音しますが、漢字やひらがなでは「は」と書きます。"),
         qItem("国語", "「おもしろい」を漢字で書くとどれ？", ["面白い", "表白い", "赤白い", "青白い"], 0, "「面白い」と書きます。"),
@@ -954,846 +953,16 @@
       ]
     };
 
-    const STORAGE_KEY = "evo_study_sim_v2";
+      const STORAGE_KEY = "evo_study_sim_v3";
 
-    let state = {
-      mode: "elem",
-      xp: 0,
-      char: {
-        name: "レン",
-        bday: "2014-05-12",
-        fav: "ドラゴン"
-      },
-      equipped: [],
-      unlockedGear: [],
-      basicCorrectCount: 0,
-      appliedCleared: [],
-      testCount: 0,
-      subjStats: {
-        elem: SUBJECTS.map(() => ({ total: 7, correct: 0 })),
-        jhs: SUBJECTS.map(() => ({ total: 7, correct: 0 }))
-      }
-    };
-
-    let basicFilter = "ALL";
-    let basicIndex = 0;
-    let currentAppliedThemeId = null;
-    let appliedAnswers = {};
-    let testQueue = [];
-    let testIndex = 0;
-    let testScore = 0;
-    let radarChart = null;
-    let toastTimer = null;
-
-    function safeCreateIcons() {
-      try {
-        if (window.lucide && typeof window.lucide.createIcons === "function") {
-          window.lucide.createIcons();
-        }
-      } catch (e) {
-        console.warn("Icon render skipped:", e);
-      }
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast-banner");
-      const txt = document.getElementById("toast-text");
-      if (!el || !txt) return;
-      txt.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add("hidden");
-      }, 2600);
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = Object.assign({}, state, parsed);
-          state.char = Object.assign({ name: "レン", bday: "2014-05-12", fav: "ドラゴン" }, parsed.char || {});
-          const normalizeStats = (arr) => SUBJECTS.map((_, i) => {
-            const item = Array.isArray(arr) && arr[i] ? arr[i] : {};
-            return {
-              total: Number.isFinite(Number(item.total)) ? Math.max(1, Number(item.total)) : 7,
-              correct: Number.isFinite(Number(item.correct)) ? Math.max(0, Number(item.correct)) : 0
-            };
-          });
-          state.subjStats = {
-            elem: normalizeStats(parsed.subjStats && parsed.subjStats.elem),
-            jhs: normalizeStats(parsed.subjStats && parsed.subjStats.jhs)
-          };
-          if (!Number.isFinite(Number(state.xp)) || Number(state.xp) < 0) state.xp = 0;
-          else state.xp = Math.floor(Number(state.xp));
-          if (!Array.isArray(state.unlockedGear)) state.unlockedGear = [];
-          if (!Array.isArray(state.equipped)) state.equipped = [];
-          if (!Array.isArray(state.appliedCleared)) state.appliedCleared = [];
-        }
-      } catch (e) {}
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function getLevelFromXP(xp) {
-      return Math.floor(Math.max(0, xp) / 80) + 1;
-    }
-
-    function getStageIndex(lv) {
-      let idx = 0;
-      EVO_STAGES.forEach((st, i) => {
-        if (lv >= st.minLv) idx = i;
-      });
-      return idx;
-    }
-
-    function getElementFromBday(bdayStr) {
-      const str = String(bdayStr || "2014-05-12");
-      let sum = 0;
-      for (let i = 0; i < str.length; i++) {
-        sum += str.charCodeAt(i) * (i + 3);
-      }
-      return ELEMENTS[sum % ELEMENTS.length];
-    }
-
-    function getSpeciesFromFav(favStr) {
-      const s = String(favStr || "").toLowerCase();
-      if (s.includes("ドラ") || s.includes("りゅう") || s.includes("竜") || s.includes("dragon")) {
-        return { key: "dragon", label: "ドラゴン系" };
-      }
-      if (s.includes("ロボ") || s.includes("メカ") || s.includes("でんき") || s.includes("robot") || s.includes("mech")) {
-        return { key: "mech", label: "メカ・ストライカー系" };
-      }
-      if (s.includes("サッカー") || s.includes("野球") || s.includes("バスケ") || s.includes("スポーツ") || s.includes("soccer") || s.includes("baseball")) {
-        return { key: "ace", label: "アスリート・エース系" };
-      }
-      if (s.includes("ほし") || s.includes("星") || s.includes("うちゅう") || s.includes("宇宙") || s.includes("space")) {
-        return { key: "astro", label: "コスモ・ブレイバー系" };
-      }
-      return { key: "blade", label: "ブレード・ヒーロー系" };
-    }
-
-    function buildHeroSVG(lv, charInfo, equippedList) {
-      const el = getElementFromBday(charInfo.bday);
-      const sp = getSpeciesFromFav(charInfo.fav);
-      const stageIdx = getStageIndex(lv);
-
-      const hasVisor = equippedList.includes("visor");
-      const hasBlade = equippedList.includes("blade");
-      const hasWing  = equippedList.includes("wing");
-      const hasCrown = equippedList.includes("crown");
-
-      const rpgPlatform = `
-        <ellipse cx="100" cy="176" rx="56" ry="13" fill="#0f172a" opacity="0.72"/>
-        <ellipse cx="100" cy="174" rx="48" ry="10" fill="none" stroke="${el.secondary}" stroke-width="2.2" opacity="0.8"/>
-        <ellipse cx="100" cy="174" rx="34" ry="6.5" fill="${el.primary}" opacity="0.22"/>`;
-
-      const magicRing = stageIdx >= 1 ? `
-        <g class="aura-spin" opacity="0.55">
-          <circle cx="100" cy="104" r="76" fill="none" stroke="${el.secondary}" stroke-width="2" stroke-dasharray="7 7"/>
-          <circle cx="100" cy="28" r="4" fill="${el.secondary}"/>
-          <circle cx="100" cy="180" r="3" fill="${el.primary}"/>
-        </g>` : "";
-
-      const wingSVG = (stageIdx >= 2 || hasWing) ? `
-        <g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">
-          <path d="M74,116 Q30,78 16,104 Q32,126 68,136 Z" fill="${el.primary}"/>
-          <path d="M68,122 L30,102" stroke="${el.secondary}" stroke-width="2" fill="none"/>
-          <path d="M126,116 Q170,78 184,104 Q168,126 132,136 Z" fill="${el.primary}"/>
-          <path d="M132,122 L170,102" stroke="${el.secondary}" stroke-width="2" fill="none"/>
-        </g>` : `
-        <path d="M74,118 L54,158 L78,152 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>`;
-
-      const bladeSVG = (stageIdx >= 1 || hasBlade) ? `
-        <g transform="translate(152, 108) rotate(18)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">
-          <polygon points="0,-46 7,-26 7,12 -7,12 -7,-26" fill="#f8fafc"/>
-          <line x1="0" y1="-38" x2="0" y2="8" stroke="${el.secondary}" stroke-width="2"/>
-          <rect x="-13" y="10" width="26" height="6" rx="2.5" fill="${el.primary}"/>
-          <rect x="-3.5" y="16" width="7" height="12" rx="2" fill="#92400e"/>
-          <circle cx="0" cy="30" r="4.5" fill="#facc15"/>
-        </g>` : "";
-
-      const crownSVG = (stageIdx >= 3 || hasCrown) ? `
-        <g stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">
-          <polygon points="72,50 78,24 92,40 100,20 108,40 122,24 128,50" fill="#facc15"/>
-          <circle cx="100" cy="39" r="4" fill="${el.primary}"/>
-          <circle cx="84" cy="43" r="2.6" fill="#38bdf8"/>
-          <circle cx="116" cy="43" r="2.6" fill="#38bdf8"/>
-        </g>` : "";
-
-      let backHairOrTail = "";
-      let frontHairOrCrest = "";
-
-      if (sp.key === "dragon") {
-        backHairOrTail = `
-          <path d="M122,148 Q154,154 158,134 Q162,120 148,118 Q152,132 140,136 Q130,138 122,138 Z"
-                fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>`;
-        frontHairOrCrest = `
-          <path d="M72,66 L54,34 L82,54 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M128,66 L146,34 L118,54 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M62,72 Q100,44 138,72 Q124,58 100,62 Q76,58 62,72 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>`;
-      } else if (sp.key === "mech") {
-        frontHairOrCrest = `
-          <line x1="100" y1="48" x2="100" y2="22" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
-          <line x1="100" y1="48" x2="100" y2="22" stroke="${el.secondary}" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="100" cy="20" r="6" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>
-          <polygon points="58,74 70,62 70,88 58,82" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>
-          <polygon points="142,74 130,62 130,88 142,82" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>`;
-      } else if (sp.key === "astro") {
-        backHairOrTail = `
-          <circle cx="100" cy="84" r="42" fill="${el.primary}" opacity="0.28"/>`;
-        frontHairOrCrest = `
-          <path d="M62,76 Q100,36 138,76 Q116,54 100,64 Q84,54 62,76 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>
-          <polygon points="100,24 104,34 114,34 106,40 109,50 100,44 91,50 94,40 86,34 96,34"
-                   fill="#facc15" stroke="#0f172a" stroke-width="1.8"/>`;
-      } else if (sp.key === "ace") {
-        frontHairOrCrest = `
-          <path d="M60,78 Q100,44 140,78 L134,62 Q100,40 66,62 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
-          <polygon points="92,56 108,56 100,67" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>`;
-      } else {
-        backHairOrTail = `
-          <path d="M122,74 Q148,86 142,114 Q130,102 122,94 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>`;
-        frontHairOrCrest = `
-          <path d="M62,76 L72,44 L88,60 L100,38 L112,60 L128,44 L138,76 Q100,56 62,76 Z"
-                fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>`;
-      }
-
-      const eyesSVG = hasVisor ? `
-        <rect x="70" y="82" width="60" height="17" rx="7" fill="#0f172a" stroke="${el.secondary}" stroke-width="2.5"/>
-        <line x1="76" y1="90.5" x2="124" y2="90.5" stroke="${el.secondary}" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="88" cy="90.5" r="2.2" fill="#ffffff"/>
-        <circle cx="112" cy="90.5" r="2.2" fill="#ffffff"/>` : `
-        <g>
-          <ellipse cx="83" cy="91" rx="8.5" ry="10.5" fill="#0f172a"/>
-          <ellipse cx="83" cy="93" rx="6.5" ry="7.5" fill="${el.primary}"/>
-          <ellipse cx="83" cy="94.5" rx="3.5" ry="4" fill="#0f172a"/>
-          <circle cx="80.5" cy="87.5" r="3.2" fill="#ffffff"/>
-          <circle cx="86" cy="93" r="1.5" fill="#ffffff"/>
-          <ellipse cx="117" cy="91" rx="8.5" ry="10.5" fill="#0f172a"/>
-          <ellipse cx="117" cy="93" rx="6.5" ry="7.5" fill="${el.primary}"/>
-          <ellipse cx="117" cy="94.5" rx="3.5" ry="4" fill="#0f172a"/>
-          <circle cx="114.5" cy="87.5" r="3.2" fill="#ffffff"/>
-          <circle cx="120" cy="93" r="1.5" fill="#ffffff"/>
-          <ellipse cx="71" cy="102" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>
-          <ellipse cx="129" cy="102" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>
-        </g>`;
-
-      const chestArmor = stageIdx >= 1 ? `
-        <path d="M74,122 L126,122 L122,154 L78,154 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round"/>
-        <polygon points="88,124 112,124 100,144" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
-        <circle cx="100" cy="132" r="3.5" fill="${el.secondary}"/>` : `
-        <path d="M76,124 L124,124 L120,152 L80,152 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
-        <circle cx="100" cy="136" r="4.5" fill="#fef08a" stroke="#0f172a" stroke-width="1.6"/>`;
-
-      return `
-        <svg viewBox="0 0 200 200" class="w-44 h-44 select-none">
-          <defs>
-            <radialGradient id="heroAura2D_${stageIdx}_${el.key}" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="${el.secondary}" stop-opacity="0.34"/>
-              <stop offset="65%" stop-color="${el.primary}" stop-opacity="0.12"/>
-              <stop offset="100%" stop-color="${el.primary}" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="skinTone2D_${stageIdx}_${el.key}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fde68a"/>
-              <stop offset="100%" stop-color="#fcd34d"/>
-            </linearGradient>
-          </defs>
-
-          <circle cx="100" cy="104" r="84" fill="url(#heroAura2D_${stageIdx}_${el.key})"/>
-          ${rpgPlatform}
-          ${magicRing}
-          ${wingSVG}
-          ${backHairOrTail}
-
-          <g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">
-            <rect x="77" y="148" width="17" height="22" rx="6" fill="#1e293b"/>
-            <rect x="106" y="148" width="17" height="22" rx="6" fill="#1e293b"/>
-            <ellipse cx="84" cy="170" rx="12" ry="6.5" fill="${el.primary}"/>
-            <ellipse cx="116" cy="170" rx="12" ry="6.5" fill="${el.primary}"/>
-          </g>
-
-          <g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">
-            <rect x="72" y="118" width="56" height="34" rx="13" fill="#f8fafc"/>
-            ${chestArmor}
-            <path d="M72,123 L52,138 L60,147 L74,135 Z" fill="url(#skinTone2D_${stageIdx}_${el.key})"/>
-            <circle cx="55" cy="144" r="8" fill="${el.primary}"/>
-            <path d="M128,123 L148,138 L140,147 L126,135 Z" fill="url(#skinTone2D_${stageIdx}_${el.key})"/>
-            <circle cx="145" cy="144" r="8" fill="${el.primary}"/>
-          </g>
-
-          ${bladeSVG}
-
-          <g stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round">
-            <rect x="64" y="56" width="72" height="62" rx="28" fill="url(#skinTone2D_${stageIdx}_${el.key})"/>
-          </g>
-          ${frontHairOrCrest}
-          ${crownSVG}
-          ${eyesSVG}
-
-          <path d="M94,106 Q100,112 106,106" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>`;
-    }
-
-    function setSchoolMode(mode) {
-      state.mode = mode;
-      basicIndex = 0;
-      currentAppliedThemeId = null;
-      document.getElementById("applied-sim-card").classList.add("hidden");
-      document.getElementById("applied-result-card").classList.add("hidden");
-      document.getElementById("test-runner-card").classList.add("hidden");
-      document.getElementById("test-summary-card").classList.add("hidden");
-      saveState();
-      refreshAllUI();
-      showToast(mode === "elem" ? "小学生モードに切り替えました" : "中学生モードに切り替えました");
-    }
-
-    function switchTab(tabName) {
-      ["dashboard", "basic", "applied", "test"].forEach(t => {
-        const sec = document.getElementById(`sec-${t}`);
-        const btn = document.getElementById(`tab-${t}`);
-        if (sec) sec.classList.toggle("hidden", t !== tabName);
-        if (btn) {
-          if (t === tabName) {
-            btn.classList.add("tab-active");
-            btn.classList.remove("text-slate-400");
-          } else {
-            btn.classList.remove("tab-active");
-            btn.classList.add("text-slate-400");
-          }
-        }
-      });
-      if (tabName === "dashboard") {
-        renderRadar();
-      } else if (tabName === "basic") {
-        renderBasicFilterButtons();
-        renderBasicQuestion();
-      } else if (tabName === "applied") {
-        renderAppliedThemes();
-      }
-      safeCreateIcons();
-    }
-
-    function refreshAllUI() {
-      const body = document.getElementById("app-body");
-      body.classList.remove("mode-elem", "mode-jhs");
-      body.classList.add(state.mode === "elem" ? "mode-elem" : "mode-jhs");
-
-      const isElem = state.mode === "elem";
-      document.getElementById("btn-mode-elem").className = isElem
-        ? "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-600 text-white"
-        : "px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
-      document.getElementById("btn-mode-jhs").className = !isElem
-        ? "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-sky-600 text-white"
-        : "px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
-
-      const badge = document.getElementById("mode-badge");
-      badge.textContent = isElem ? "小学生モード" : "中学生モード";
-      badge.className = isElem
-        ? "text-xs bg-amber-950 text-amber-300 border border-amber-700 px-2.5 py-0.5 rounded-full font-bold"
-        : "text-xs bg-sky-950 text-sky-300 border border-sky-700 px-2.5 py-0.5 rounded-full font-bold";
-
-      const lv = getLevelFromXP(state.xp);
-      const stageIdx = getStageIndex(lv);
-      const stage = EVO_STAGES[stageIdx];
-      const el = getElementFromBday(state.char.bday);
-      const sp = getSpeciesFromFav(state.char.fav);
-
-      document.getElementById("char-level-badge").textContent = `Lv. ${lv}`;
-      document.getElementById("char-stage-pill").textContent = `${stage.stage}（Lv.${stage.minLv}〜）`;
-      document.getElementById("char-svg-box").innerHTML = buildHeroSVG(lv, state.char, state.equipped);
-      document.getElementById("char-display-name").textContent = state.char.name || "レン";
-      document.getElementById("char-evo-title").textContent = stage.title;
-      document.getElementById("char-desc").textContent = stage.desc;
-
-      document.getElementById("char-tags").innerHTML = `
-        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-200 font-bold">${el.name}</span>
-        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-200 font-bold">${sp.label}</span>
-        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 font-bold">好き: ${state.char.fav || "ドラゴン"}</span>
-      `;
-
-      const intoLv = state.xp % 80;
-      const pct = Math.round((intoLv / 80) * 100);
-      document.getElementById("xp-text").textContent = `${state.xp} XP（次Lvまで ${80 - intoLv} XP）`;
-      document.getElementById("xp-bar").style.width = `${pct}%`;
-
-      const nextStage = EVO_STAGES[stageIdx + 1];
-      if (nextStage) {
-        const needXP = (nextStage.minLv - 1) * 80;
-        document.getElementById("next-evo-label").textContent = `${nextStage.stage} (Lv.${nextStage.minLv})`;
-        document.getElementById("xp-remaining").textContent = `あと ${Math.max(0, needXP - state.xp)} XP`;
-      } else {
-        document.getElementById("next-evo-label").textContent = "最終形態 到達！";
-        document.getElementById("xp-remaining").textContent = "MAX";
-      }
-
-      document.getElementById("gear-count").textContent = `${state.unlockedGear.length} / ${GEAR_DEFS.length}`;
-      const gearBox = document.getElementById("gear-list");
-      gearBox.innerHTML = "";
-      GEAR_DEFS.forEach(g => {
-        const unlocked = state.unlockedGear.includes(g.id);
-        const isEquipped = state.equipped.includes(g.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.disabled = !unlocked;
-        btn.className = unlocked
-          ? `p-2.5 rounded-xl border text-left transition ${isEquipped ? "bg-purple-950/80 border-purple-500 text-purple-200 font-bold" : "bg-slate-900 border-slate-700 text-slate-300 hover:border-purple-400"}`
-          : "p-2.5 rounded-xl border border-slate-800/80 bg-slate-900/40 text-slate-500 text-left cursor-not-allowed";
-        btn.innerHTML = `
-          <div class="truncate">${unlocked ? (isEquipped ? "★ " : "") + g.name : "🔒 未解放"}</div>
-          <div class="text-[10px] opacity-75 truncate">${g.cond}</div>
-        `;
-        btn.onclick = () => toggleEquip(g.id);
-        gearBox.appendChild(btn);
-      });
-
-      document.getElementById("stat-basic-correct").textContent = state.basicCorrectCount;
-      document.getElementById("stat-applied-cleared").textContent = state.appliedCleared.length;
-      document.getElementById("stat-test-count").textContent = state.testCount;
-
-      renderRadar();
-      renderBasicFilterButtons();
-      renderBasicQuestion();
-      renderAppliedThemes();
-      safeCreateIcons();
-    }
-
-    function toggleEquip(gearId) {
-      if (!state.unlockedGear.includes(gearId)) return;
-      if (state.equipped.includes(gearId)) {
-        state.equipped = state.equipped.filter(id => id !== gearId);
-      } else {
-        state.equipped.push(gearId);
-      }
-      saveState();
-      refreshAllUI();
-    }
-
-    function gainXP(amount) {
-      const oldLv = getLevelFromXP(state.xp);
-      const oldStageIdx = getStageIndex(oldLv);
-      state.xp += amount;
-      const newLv = getLevelFromXP(state.xp);
-      const newStageIdx = getStageIndex(newLv);
-      saveState();
-      refreshAllUI();
-      showToast(`+${amount} XP 獲得！（現在 Lv.${newLv}）`);
-
-      if (newStageIdx > oldStageIdx) {
-        const st = EVO_STAGES[newStageIdx];
-        document.getElementById("evo-modal-title").textContent = `${st.stage}「${st.title}」に進化！`;
-        document.getElementById("evo-modal-svg").innerHTML = buildHeroSVG(newLv, state.char, state.equipped);
-        document.getElementById("evo-modal-desc").textContent = st.desc;
-        document.getElementById("evo-modal").classList.remove("hidden");
-        safeCreateIcons();
-      }
-    }
-
-    function debugAddXP(amount) {
-      gainXP(amount);
-    }
-
-    function closeEvoModal() {
-      document.getElementById("evo-modal").classList.add("hidden");
-    }
-
-    function renderRadar() {
-      const canvas = document.getElementById("radarChart");
-      if (!canvas || typeof Chart === "undefined") return;
-      const stats = state.subjStats[state.mode];
-      const pcts = stats.map(s => Math.min(100, Math.round((s.correct / Math.max(1, s.total)) * 100)));
-      const avg = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
-      document.getElementById("overall-mastery").textContent = `総合習熟度: ${avg}%`;
-
-      let minIdx = 0;
-      pcts.forEach((v, i) => { if (v < pcts[minIdx]) minIdx = i; });
-      document.getElementById("coach-message").textContent =
-        `現在の注目教科は「${SUBJECTS[minIdx]}」（${pcts[minIdx]}%）です。基礎でコツをつかみ、応用演習(+60XP)や定期テストで一気にレベルアップしましょう！`;
-
-      const ctx = canvas.getContext("2d");
-      if (radarChart) radarChart.destroy();
-      const isElem = state.mode === "elem";
-      radarChart = new Chart(ctx, {
-        type: "radar",
-        data: {
-          labels: SUBJECTS,
-          datasets: [{
-            label: "習熟度 (%)",
-            data: pcts,
-            backgroundColor: isElem ? "rgba(245, 158, 11, 0.25)" : "rgba(56, 189, 248, 0.25)",
-            borderColor: isElem ? "#fbbf24" : "#38bdf8",
-            borderWidth: 2,
-            pointBackgroundColor: isElem ? "#f59e0b" : "#0ea5e9",
-            pointBorderColor: "#fff"
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            r: {
-              suggestedMin: 0,
-              suggestedMax: 100,
-              ticks: { stepSize: 25, color: "#94a3b8", backdropColor: "transparent", showLabelBackdrop: false },
-              grid: { color: "rgba(148,163,184,0.2)" },
-              angleLines: { color: "rgba(148,163,184,0.2)" },
-              pointLabels: { color: "#e2e8f0", font: { size: 12, family: "Noto Sans JP" } }
-            }
-          },
-          plugins: { legend: { display: false } }
-        }
-      });
-    }
-
-    function getFilteredBasicList() {
-      const bank = BASIC_BANK[state.mode];
-      if (basicFilter === "ALL") return bank;
-      return bank.filter(item => item.subj === basicFilter);
-    }
-
-    function renderBasicFilterButtons() {
-      const wrap = document.getElementById("basic-subject-filters");
-      wrap.innerHTML = "";
-      ["ALL", ...SUBJECTS].forEach(sub => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const active = basicFilter === sub;
-        btn.textContent = sub === "ALL" ? "全教科(35問)" : sub;
-        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
-          active ? "bg-emerald-600 border-emerald-500 text-white" : "bg-slate-950 border-slate-700 text-slate-300 hover:border-emerald-500"
-        }`;
-        btn.onclick = () => {
-          basicFilter = sub;
-          basicIndex = 0;
-          renderBasicFilterButtons();
-          renderBasicQuestion();
-        };
-        wrap.appendChild(btn);
-      });
-    }
-
-    function renderBasicQuestion() {
-      const list = getFilteredBasicList();
-      if (basicIndex >= list.length) basicIndex = 0;
-      const item = list[basicIndex];
-      document.getElementById("basic-progress").textContent = `第 ${basicIndex + 1} / ${list.length} 問`;
-      document.getElementById("basic-subject-tag").textContent = item.subj;
-      document.getElementById("basic-question").textContent = item.q;
-      document.getElementById("basic-explanation").classList.add("hidden");
-
-      const optsBox = document.getElementById("basic-options");
-      optsBox.innerHTML = "";
-      item.opts.forEach((opt, idx) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "w-full text-left p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-3";
-        b.innerHTML = `<span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">${idx + 1}</span><span>${opt}</span>`;
-        b.onclick = () => answerBasic(idx, item);
-        optsBox.appendChild(b);
-      });
-    }
-
-    function answerBasic(chosenIdx, item) {
-      const ok = chosenIdx === item.ans;
-      const subjIdx = SUBJECTS.indexOf(item.subj);
-      if (subjIdx >= 0) {
-        state.subjStats[state.mode][subjIdx].total += 1;
-        if (ok) state.subjStats[state.mode][subjIdx].correct += 1;
-      }
-
-      const badge = document.getElementById("basic-result-badge");
-      if (ok) {
-        state.basicCorrectCount += 1;
-        badge.className = "font-bold text-sm text-emerald-400";
-        badge.textContent = "⭕ 正解！基礎経験値 +10 XP 獲得";
-        saveState();
-        gainXP(10);
-      } else {
-        badge.className = "font-bold text-sm text-rose-400";
-        badge.textContent = `❌ おしい！正解は「${item.opts[item.ans]}」`;
-        saveState();
-        renderRadar();
-      }
-
-      document.getElementById("basic-explanation-text").textContent = item.exp;
-      document.getElementById("basic-explanation").classList.remove("hidden");
-    }
-
-    function nextBasicQuestion() {
-      const list = getFilteredBasicList();
-      basicIndex = (basicIndex + 1) % list.length;
-      renderBasicQuestion();
-    }
-
-    function renderAppliedThemes() {
-      const themes = APPLIED_BANK[state.mode];
-      const clearedInMode = state.appliedCleared.filter(id => id.startsWith(state.mode === "elem" ? "e" : "j")).length;
-      document.getElementById("applied-progress-count").textContent = `${clearedInMode} / ${themes.length}`;
-
-      const grid = document.getElementById("applied-theme-grid");
-      grid.innerHTML = "";
-      themes.forEach((th, idx) => {
-        const done = state.appliedCleared.includes(th.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `p-3.5 rounded-xl border text-left transition space-y-1 ${
-          done ? "bg-amber-950/40 border-amber-600/80 text-amber-200" : "bg-slate-950 border-slate-800 hover:border-amber-500 text-slate-200"
-        }`;
-        btn.innerHTML = `
-          <div class="flex justify-between items-center text-[11px]">
-            <span class="font-bold text-amber-400">${th.subj} #${idx + 1}</span>
-            <span>${done ? "✅ クリア" : "+60XP"}</span>
-          </div>
-          <div class="text-xs font-bold truncate">${th.title}</div>
-        `;
-        btn.onclick = () => openAppliedTheme(th.id);
-        grid.appendChild(btn);
-      });
-    }
-
-    function openAppliedTheme(themeId) {
-      const th = APPLIED_BANK[state.mode].find(t => t.id === themeId);
-      if (!th) return;
-      currentAppliedThemeId = themeId;
-      appliedAnswers = {};
-
-      document.getElementById("applied-badge").textContent = th.subj;
-      document.getElementById("applied-title").textContent = th.title;
-      document.getElementById("applied-desc").textContent = th.desc;
-
-      const qBox = document.getElementById("applied-questions-box");
-      qBox.innerHTML = "";
-      th.qs.forEach((qObj, qIdx) => {
-        const card = document.createElement("div");
-        card.className = "bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2.5";
-        let optsHtml = "";
-        qObj.opts.forEach((op, oIdx) => {
-          optsHtml += `
-            <button type="button" onclick="pickAppliedOpt(${qIdx}, ${oIdx}, this)"
-              class="app-opt-${qIdx} w-full text-left p-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs md:text-sm text-slate-200 transition">
-              ${oIdx + 1}. ${op}
-            </button>`;
-        });
-        card.innerHTML = `<div class="text-sm font-bold text-white">Q${qIdx + 1}. ${qObj.q}</div><div class="space-y-2">${optsHtml}</div>`;
-        qBox.appendChild(card);
-      });
-
-      document.getElementById("applied-sim-card").classList.remove("hidden");
-      document.getElementById("applied-result-card").classList.add("hidden");
-      document.getElementById("applied-sim-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function pickAppliedOpt(qIdx, oIdx, el) {
-      appliedAnswers[qIdx] = oIdx;
-      document.querySelectorAll(`.app-opt-${qIdx}`).forEach(b => {
-        b.classList.remove("border-amber-400", "bg-amber-950/50");
-        b.classList.add("border-slate-800", "bg-slate-900");
-      });
-      el.classList.remove("border-slate-800", "bg-slate-900");
-      el.classList.add("border-amber-400", "bg-amber-950/50");
-    }
-
-    function evaluateApplied() {
-      const th = APPLIED_BANK[state.mode].find(t => t.id === currentAppliedThemeId);
-      if (!th) return;
-      if (Object.keys(appliedAnswers).length < th.qs.length) {
-        alert("すべての質問を選んでください。");
-        return;
-      }
-
-      let okCount = 0;
-      const expBox = document.getElementById("applied-explanations-box");
-      expBox.innerHTML = "";
-      const subjIdx = SUBJECTS.indexOf(th.subj);
-
-      th.qs.forEach((qObj, idx) => {
-        const isOk = appliedAnswers[idx] === qObj.ans;
-        if (isOk) okCount++;
-        if (subjIdx >= 0) {
-          state.subjStats[state.mode][subjIdx].total += 1;
-          if (isOk) state.subjStats[state.mode][subjIdx].correct += 1;
-        }
-        const div = document.createElement("div");
-        div.className = `p-3.5 rounded-xl border text-xs ${isOk ? "bg-emerald-950/30 border-emerald-800 text-emerald-200" : "bg-rose-950/30 border-rose-800 text-rose-200"}`;
-        div.innerHTML = `
-          <div class="font-bold mb-1">Q${idx + 1}: ${isOk ? "正解" : "不正解（正解: " + qObj.opts[qObj.ans] + "）"}</div>
-          <div class="text-slate-300">${qObj.exp}</div>
-        `;
-        expBox.appendChild(div);
-      });
-
-      const header = document.getElementById("applied-result-header");
-      if (okCount === th.qs.length) {
-        if (!state.appliedCleared.includes(th.id)) state.appliedCleared.push(th.id);
-        header.className = "p-4 rounded-xl font-bold text-sm text-center bg-amber-950 text-amber-300 border border-amber-600";
-        header.textContent = `🎉 全問正解（${okCount}/${th.qs.length}）！応用ボーナス +60 XP 獲得！`;
-        saveState();
-        gainXP(60);
-      } else {
-        header.className = "p-4 rounded-xl font-bold text-sm text-center bg-rose-950 text-rose-300 border border-rose-700";
-        header.textContent = `${okCount}/${th.qs.length} 問正解。解説を確認して全問正解を目指そう！`;
-        saveState();
-        renderRadar();
-      }
-      renderAppliedThemes();
-      document.getElementById("applied-result-card").classList.remove("hidden");
-    }
-
-    function buildTestPool() {
-      const baseFromBasic = BASIC_BANK[state.mode];
-      const baseFromExtra = TEST_EXTRA_BANK[state.mode];
-      const baseFromApplied = APPLIED_BANK[state.mode].flatMap(th =>
-        th.qs.map(qObj => ({ subj: th.subj, q: qObj.q, opts: qObj.opts, ans: qObj.ans, exp: qObj.exp }))
-      );
-      return [...baseFromBasic, ...baseFromExtra, ...baseFromApplied];
-    }
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function startPeriodicTest(count) {
-      const pool = shuffle(buildTestPool());
-      testQueue = pool.slice(0, Math.min(count, pool.length));
-      testIndex = 0;
-      testScore = 0;
-      document.getElementById("test-summary-card").classList.add("hidden");
-      document.getElementById("test-runner-card").classList.remove("hidden");
-      renderTestQuestion();
-    }
-
-    function renderTestQuestion() {
-      const item = testQueue[testIndex];
-      document.getElementById("test-progress-label").textContent = `定期テスト 第 ${testIndex + 1} / ${testQueue.length} 問`;
-      document.getElementById("test-current-score").textContent = `現在の正解: ${testScore}`;
-      document.getElementById("test-subject-label").textContent = `教科: ${item.subj}`;
-      document.getElementById("test-question-text").textContent = item.q;
-      document.getElementById("test-feedback-box").classList.add("hidden");
-
-      const box = document.getElementById("test-options-box");
-      box.innerHTML = "";
-      item.opts.forEach((op, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "w-full text-left p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs md:text-sm text-slate-200 transition";
-        btn.textContent = `${idx + 1}. ${op}`;
-        btn.onclick = () => answerTestQuestion(idx, item);
-        box.appendChild(btn);
-      });
-    }
-
-    function answerTestQuestion(idx, item) {
-      const isOk = idx === item.ans;
-      const subjIdx = SUBJECTS.indexOf(item.subj);
-      if (subjIdx >= 0) {
-        state.subjStats[state.mode][subjIdx].total += 1;
-        if (isOk) state.subjStats[state.mode][subjIdx].correct += 1;
-      }
-      if (isOk) testScore++;
-
-      const title = document.getElementById("test-feedback-title");
-      title.className = isOk ? "text-sm font-bold text-emerald-400" : "text-sm font-bold text-rose-400";
-      title.textContent = isOk ? "⭕ 正解！" : `❌ 不正解（正解: ${item.opts[item.ans]}）`;
-      document.getElementById("test-feedback-exp").textContent = item.exp;
-      document.getElementById("test-feedback-box").classList.remove("hidden");
-    }
-
-    function nextTestQuestion() {
-      if (testIndex + 1 < testQueue.length) {
-        testIndex++;
-        renderTestQuestion();
-      } else {
-        finishPeriodicTest();
-      }
-    }
-
-    function finishPeriodicTest() {
-      document.getElementById("test-runner-card").classList.add("hidden");
-      const total = testQueue.length;
-      const rate = Math.round((testScore / total) * 100);
-      const scale = total >= 20 ? 2 : 1;
-      const rewardXP = (120 + testScore * 10) * scale;
-
-      state.testCount += 1;
-      const newlyUnlocked = [];
-
-      const unlock = (id, label) => {
-        if (!state.unlockedGear.includes(id)) {
-          state.unlockedGear.push(id);
-          state.equipped.push(id);
-          newlyUnlocked.push(label);
-        }
-      };
-
-      unlock("visor", "エナジー・バイザー");
-      if (rate >= 60) unlock("blade", "ブレイブ・ブレード");
-      if (rate >= 80) unlock("wing", "ソニック・ウイング");
-      if (rate === 100) unlock("crown", "スター・クラウン");
-
-      saveState();
-      gainXP(rewardXP);
-
-      document.getElementById("test-summary-title").textContent = `テスト結果: ${testScore} / ${total} 問正解（${rate}%）`;
-      document.getElementById("test-summary-detail").textContent = `定期テスト報酬として +${rewardXP} XP を獲得しました！`;
-
-      const rewardBox = document.getElementById("test-reward-unlocked");
-      if (newlyUnlocked.length > 0) {
-        rewardBox.innerHTML = `<div class="font-black">🎁 新しい装備をゲット＆自動装着！</div><div>${newlyUnlocked.join(" / ")}</div>`;
-      } else {
-        rewardBox.innerHTML = `<div>現在の所持装備数: ${state.unlockedGear.length} / ${GEAR_DEFS.length}</div>`;
-      }
-
-      document.getElementById("test-summary-card").classList.remove("hidden");
-      safeCreateIcons();
-    }
-
-    function openCharModal() {
-      document.getElementById("input-char-name").value = state.char.name || "";
-      document.getElementById("input-char-bday").value = state.char.bday || "2014-05-12";
-      document.getElementById("input-char-fav").value = state.char.fav || "";
-      document.getElementById("char-modal").classList.remove("hidden");
-      safeCreateIcons();
-    }
-
-    function closeCharModal() {
-      document.getElementById("char-modal").classList.add("hidden");
-    }
-
-    function saveCharacterProfile() {
-      const nameVal = document.getElementById("input-char-name").value.trim() || "レン";
-      const bdayVal = document.getElementById("input-char-bday").value || "2014-05-12";
-      const favVal  = document.getElementById("input-char-fav").value.trim() || "ドラゴン";
-      state.char = { name: nameVal, bday: bdayVal, fav: favVal };
-      saveState();
-      closeCharModal();
-      refreshAllUI();
-      showToast(`「${nameVal}」のマイキャラを反映しました！`);
-    }
-
-    function openResetModal() {
-      document.getElementById("reset-modal").classList.remove("hidden");
-      safeCreateIcons();
-    }
-
-    function closeResetModal() {
-      document.getElementById("reset-modal").classList.add("hidden");
-    }
-
-    function confirmResetData() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = {
-        mode: state.mode,
+      let state = {
+        mode: "elem",
         xp: 0,
-        char: { name: "レン", bday: "2014-05-12", fav: "ドラゴン" },
+        char: {
+          name: "レン",
+          bday: "2014-05-12",
+          fav: "ドラゴン"
+        },
         equipped: [],
         unlockedGear: [],
         basicCorrectCount: 0,
@@ -1804,16 +973,884 @@
           jhs: SUBJECTS.map(() => ({ total: 7, correct: 0 }))
         }
       };
-      basicIndex = 0;
-      closeResetModal();
-      refreshAllUI();
-      showToast("学習・育成データを初期化しました");
-    }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      refreshAllUI();
-    });
+      let basicFilter = "ALL";
+      let basicIndex = 0;
+      let currentAppliedThemeId = null;
+      let appliedAnswers = {};
+      let testQueue = [];
+      let testIndex = 0;
+      let testScore = 0;
+      let radarChart = null;
+      let toastTimer = null;
+
+      function safeCreateIcons() {
+        try {
+          if (window.lucide && typeof window.lucide.createIcons === "function") {
+            window.lucide.createIcons();
+          }
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast-banner");
+        const txt = document.getElementById("toast-text");
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add("hidden");
+        }, 2600);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign({}, state, parsed);
+            state.char = Object.assign({ name: "レン", bday: "2014-05-12", fav: "ドラゴン" }, parsed.char || {});
+            const normalizeStats = (arr) => SUBJECTS.map((_, i) => {
+              const item = Array.isArray(arr) && arr[i] ? arr[i] : {};
+              return {
+                total: Number.isFinite(Number(item.total)) ? Math.max(1, Number(item.total)) : 7,
+                correct: Number.isFinite(Number(item.correct)) ? Math.max(0, Number(item.correct)) : 0
+              };
+            });
+            state.subjStats = {
+              elem: normalizeStats(parsed.subjStats && parsed.subjStats.elem),
+              jhs: normalizeStats(parsed.subjStats && parsed.subjStats.jhs)
+            };
+            if (!Number.isFinite(Number(state.xp)) || Number(state.xp) < 0) state.xp = 0;
+            else state.xp = Math.floor(Number(state.xp));
+            if (!Array.isArray(state.unlockedGear)) state.unlockedGear = [];
+            if (!Array.isArray(state.equipped)) state.equipped = [];
+            if (!Array.isArray(state.appliedCleared)) state.appliedCleared = [];
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function getLevelFromXP(xp) {
+        return Math.floor(Math.max(0, xp) / 80) + 1;
+      }
+
+      function getStageIndex(lv) {
+        let idx = 0;
+        EVO_STAGES.forEach((st, i) => {
+          if (lv >= st.minLv) idx = i;
+        });
+        return idx;
+      }
+
+      function getElementFromBday(bdayStr) {
+        const str = String(bdayStr || "2014-05-12");
+        let sum = 0;
+        for (let i = 0; i < str.length; i++) {
+          sum += str.charCodeAt(i) * (i + 3);
+        }
+        return ELEMENTS[sum % ELEMENTS.length];
+      }
+
+      function getSpeciesFromFav(favStr) {
+        const s = String(favStr || "").toLowerCase();
+        if (s.includes("ドラ") || s.includes("りゅう") || s.includes("竜") || s.includes("dragon")) {
+          return { key: "dragon", label: "ドラゴン系" };
+        }
+        if (s.includes("ロボ") || s.includes("メカ") || s.includes("でんき") || s.includes("robot") || s.includes("mech")) {
+          return { key: "mech", label: "メカ・ストライカー系" };
+        }
+        if (s.includes("サッカー") || s.includes("野球") || s.includes("バスケ") || s.includes("スポーツ") || s.includes("soccer") || s.includes("baseball")) {
+          return { key: "ace", label: "アスリート・エース系" };
+        }
+        if (s.includes("ほし") || s.includes("星") || s.includes("うちゅう") || s.includes("宇宙") || s.includes("space")) {
+          return { key: "astro", label: "コスモ・ブレイバー系" };
+        }
+        return { key: "blade", label: "ブレード・ヒーロー系" };
+      }
+
+      function buildHeroSVG(lv, charInfo, equippedList) {
+        const el = getElementFromBday(charInfo.bday);
+        const sp = getSpeciesFromFav(charInfo.fav);
+        const stageIdx = getStageIndex(lv);
+
+        const hasVisor = equippedList.includes("visor");
+        const hasBlade = equippedList.includes("blade");
+        const hasWing  = equippedList.includes("wing");
+        const hasCrown = equippedList.includes("crown");
+
+        const rpgPlatform = `
+          <ellipse cx="100" cy="176" rx="56" ry="13" fill="#0f172a" opacity="0.72"/>
+          <ellipse cx="100" cy="174" rx="48" ry="10" fill="none" stroke="${el.secondary}" stroke-width="2.2" opacity="0.8"/>
+          <ellipse cx="100" cy="174" rx="34" ry="6.5" fill="${el.primary}" opacity="0.22"/>`;
+
+        const magicRing = stageIdx >= 1 ? `
+          <g class="aura-spin" opacity="0.55">
+            <circle cx="100" cy="104" r="76" fill="none" stroke="${el.secondary}" stroke-width="2" stroke-dasharray="7 7"/>
+            <circle cx="100" cy="28" r="4" fill="${el.secondary}"/>
+            <circle cx="100" cy="180" r="3" fill="${el.primary}"/>
+          </g>` : "";
+
+        const wingSVG = (stageIdx >= 2 || hasWing) ? `
+          <g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">
+            <path d="M74,116 Q30,78 16,104 Q32,126 68,136 Z" fill="${el.primary}"/>
+            <path d="M68,122 L30,102" stroke="${el.secondary}" stroke-width="2" fill="none"/>
+            <path d="M126,116 Q170,78 184,104 Q168,126 132,136 Z" fill="${el.primary}"/>
+            <path d="M132,122 L170,102" stroke="${el.secondary}" stroke-width="2" fill="none"/>
+          </g>` : `
+          <path d="M74,118 L54,158 L78,152 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>`;
+
+        const bladeSVG = (stageIdx >= 1 || hasBlade) ? `
+          <g transform="translate(152, 108) rotate(18)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="0,-46 7,-26 7,12 -7,12 -7,-26" fill="#f8fafc"/>
+            <line x1="0" y1="-38" x2="0" y2="8" stroke="${el.secondary}" stroke-width="2"/>
+            <rect x="-13" y="10" width="26" height="6" rx="2.5" fill="${el.primary}"/>
+            <rect x="-3.5" y="16" width="7" height="12" rx="2" fill="#92400e"/>
+            <circle cx="0" cy="30" r="4.5" fill="#facc15"/>
+          </g>` : "";
+
+        const crownSVG = (stageIdx >= 3 || hasCrown) ? `
+          <g stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">
+            <polygon points="72,50 78,24 92,40 100,20 108,40 122,24 128,50" fill="#facc15"/>
+            <circle cx="100" cy="39" r="4" fill="${el.primary}"/>
+            <circle cx="84" cy="43" r="2.6" fill="#38bdf8"/>
+            <circle cx="116" cy="43" r="2.6" fill="#38bdf8"/>
+          </g>` : "";
+
+        let backHairOrTail = "";
+        let frontHairOrCrest = "";
+
+        if (sp.key === "dragon") {
+          backHairOrTail = `
+            <path d="M122,148 Q154,154 158,134 Q162,120 148,118 Q152,132 140,136 Q130,138 122,138 Z"
+                  fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>`;
+          frontHairOrCrest = `
+            <path d="M72,66 L54,34 L82,54 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M128,66 L146,34 L118,54 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M62,72 Q100,44 138,72 Q124,58 100,62 Q76,58 62,72 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>`;
+        } else if (sp.key === "mech") {
+          frontHairOrCrest = `
+            <line x1="100" y1="48" x2="100" y2="22" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="100" y1="48" x2="100" y2="22" stroke="${el.secondary}" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="100" cy="20" r="6" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>
+            <polygon points="58,74 70,62 70,88 58,82" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>
+            <polygon points="142,74 130,62 130,88 142,82" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>`;
+        } else if (sp.key === "astro") {
+          backHairOrTail = `
+            <circle cx="100" cy="84" r="42" fill="${el.primary}" opacity="0.28"/>`;
+          frontHairOrCrest = `
+            <path d="M62,76 Q100,36 138,76 Q116,54 100,64 Q84,54 62,76 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>
+            <polygon points="100,24 104,34 114,34 106,40 109,50 100,44 91,50 94,40 86,34 96,34"
+                     fill="#facc15" stroke="#0f172a" stroke-width="1.8"/>`;
+        } else if (sp.key === "ace") {
+          frontHairOrCrest = `
+            <path d="M60,78 Q100,44 140,78 L134,62 Q100,40 66,62 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>
+            <polygon points="92,56 108,56 100,67" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>`;
+        } else {
+          backHairOrTail = `
+            <path d="M122,74 Q148,86 142,114 Q130,102 122,94 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2"/>`;
+          frontHairOrCrest = `
+            <path d="M62,76 L72,44 L88,60 L100,38 L112,60 L128,44 L138,76 Q100,56 62,76 Z"
+                  fill="${el.primary}" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>`;
+        }
+
+        const eyesSVG = hasVisor ? `
+          <rect x="70" y="82" width="60" height="17" rx="7" fill="#0f172a" stroke="${el.secondary}" stroke-width="2.5"/>
+          <line x1="76" y1="90.5" x2="124" y2="90.5" stroke="${el.secondary}" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="88" cy="90.5" r="2.2" fill="#ffffff"/>
+          <circle cx="112" cy="90.5" r="2.2" fill="#ffffff"/>` : `
+          <g>
+            <ellipse cx="83" cy="91" rx="8.5" ry="10.5" fill="#0f172a"/>
+            <ellipse cx="83" cy="93" rx="6.5" ry="7.5" fill="${el.primary}"/>
+            <ellipse cx="83" cy="94.5" rx="3.5" ry="4" fill="#0f172a"/>
+            <circle cx="80.5" cy="87.5" r="3.2" fill="#ffffff"/>
+            <circle cx="86" cy="93" r="1.5" fill="#ffffff"/>
+            <ellipse cx="117" cy="91" rx="8.5" ry="10.5" fill="#0f172a"/>
+            <ellipse cx="117" cy="93" rx="6.5" ry="7.5" fill="${el.primary}"/>
+            <ellipse cx="117" cy="94.5" rx="3.5" ry="4" fill="#0f172a"/>
+            <circle cx="114.5" cy="87.5" r="3.2" fill="#ffffff"/>
+            <circle cx="120" cy="93" r="1.5" fill="#ffffff"/>
+            <ellipse cx="71" cy="102" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>
+            <ellipse cx="129" cy="102" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>
+          </g>`;
+
+        const chestArmor = stageIdx >= 1 ? `
+          <path d="M74,122 L126,122 L122,154 L78,154 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round"/>
+          <polygon points="88,124 112,124 100,144" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="100" cy="132" r="3.5" fill="${el.secondary}"/>` : `
+          <path d="M76,124 L124,124 L120,152 L80,152 Z" fill="${el.primary}" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="100" cy="136" r="4.5" fill="#fef08a" stroke="#0f172a" stroke-width="1.6"/>`;
+
+        return `
+          <svg viewBox="0 0 200 200" class="w-44 h-44 select-none">
+            <defs>
+              <radialGradient id="heroAura2D_${stageIdx}_${el.key}" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="${el.secondary}" stop-opacity="0.34"/>
+                <stop offset="65%" stop-color="${el.primary}" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="${el.primary}" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="skinTone2D_${stageIdx}_${el.key}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#fcd34d"/>
+              </linearGradient>
+            </defs>
+
+            <circle cx="100" cy="104" r="84" fill="url(#heroAura2D_${stageIdx}_${el.key})"/>
+            ${rpgPlatform}
+            ${magicRing}
+            ${wingSVG}
+            ${backHairOrTail}
+
+            <g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">
+              <rect x="77" y="148" width="17" height="22" rx="6" fill="#1e293b"/>
+              <rect x="106" y="148" width="17" height="22" rx="6" fill="#1e293b"/>
+              <ellipse cx="84" cy="170" rx="12" ry="6.5" fill="${el.primary}"/>
+              <ellipse cx="116" cy="170" rx="12" ry="6.5" fill="${el.primary}"/>
+            </g>
+
+            <g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">
+              <rect x="72" y="118" width="56" height="34" rx="13" fill="#f8fafc"/>
+              ${chestArmor}
+              <path d="M72,123 L52,138 L60,147 L74,135 Z" fill="url(#skinTone2D_${stageIdx}_${el.key})"/>
+              <circle cx="55" cy="144" r="8" fill="${el.primary}"/>
+              <path d="M128,123 L148,138 L140,147 L126,135 Z" fill="url(#skinTone2D_${stageIdx}_${el.key})"/>
+              <circle cx="145" cy="144" r="8" fill="${el.primary}"/>
+            </g>
+
+            ${bladeSVG}
+
+            <g stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round">
+              <rect x="64" y="56" width="72" height="62" rx="28" fill="url(#skinTone2D_${stageIdx}_${el.key})"/>
+            </g>
+            ${frontHairOrCrest}
+            ${crownSVG}
+            ${eyesSVG}
+
+            <path d="M94,106 Q100,112 106,106" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`;
+      }
+
+      function setSchoolMode(mode) {
+        state.mode = mode;
+        basicIndex = 0;
+        currentAppliedThemeId = null;
+        document.getElementById("applied-sim-card").classList.add("hidden");
+        document.getElementById("applied-result-card").classList.add("hidden");
+        document.getElementById("test-runner-card").classList.add("hidden");
+        document.getElementById("test-summary-card").classList.add("hidden");
+        saveState();
+        refreshAllUI();
+        showToast(mode === "elem" ? "小学生モードに切り替えました" : "中学生モードに切り替えました");
+      }
+
+      function switchTab(tabName) {
+        ["dashboard", "basic", "applied", "test"].forEach(t => {
+          const sec = document.getElementById(`sec-${t}`);
+          const btn = document.getElementById(`tab-${t}`);
+          if (sec) sec.classList.toggle("hidden", t !== tabName);
+          if (btn) {
+            if (t === tabName) {
+              btn.classList.add("tab-active");
+              btn.classList.remove("text-slate-400");
+            } else {
+              btn.classList.remove("tab-active");
+              btn.classList.add("text-slate-400");
+            }
+          }
+        });
+        if (tabName === "dashboard") {
+          renderRadar();
+        } else if (tabName === "basic") {
+          renderBasicFilterButtons();
+          renderBasicQuestion();
+        } else if (tabName === "applied") {
+          renderAppliedThemes();
+        }
+        safeCreateIcons();
+      }
+
+      function refreshAllUI() {
+        try {
+          const body = document.getElementById("app-body");
+          body.classList.remove("mode-elem", "mode-jhs");
+          body.classList.add(state.mode === "elem" ? "mode-elem" : "mode-jhs");
+
+          const isElem = state.mode === "elem";
+          document.getElementById("btn-mode-elem").className = isElem
+            ? "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-amber-600 text-white"
+            : "px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+          document.getElementById("btn-mode-jhs").className = !isElem
+            ? "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-sky-600 text-white"
+            : "px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-400 hover:text-white";
+
+          const badge = document.getElementById("mode-badge");
+          badge.textContent = isElem ? "小学生モード" : "中学生モード";
+          badge.className = isElem
+            ? "text-xs bg-amber-950 text-amber-300 border border-amber-700 px-2.5 py-0.5 rounded-full font-bold"
+            : "text-xs bg-sky-950 text-sky-300 border border-sky-700 px-2.5 py-0.5 rounded-full font-bold";
+
+          const lv = getLevelFromXP(state.xp);
+          const stageIdx = getStageIndex(lv);
+          const stage = EVO_STAGES[stageIdx];
+          const el = getElementFromBday(state.char.bday);
+          const sp = getSpeciesFromFav(state.char.fav);
+
+          document.getElementById("char-level-badge").textContent = `Lv. ${lv}`;
+          document.getElementById("char-stage-pill").textContent = `${stage.stage}（Lv.${stage.minLv}〜）`;
+          document.getElementById("char-svg-box").innerHTML = buildHeroSVG(lv, state.char, state.equipped);
+          document.getElementById("char-display-name").textContent = state.char.name || "レン";
+          document.getElementById("char-evo-title").textContent = stage.title;
+          document.getElementById("char-desc").textContent = stage.desc;
+
+          document.getElementById("char-tags").innerHTML = `
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-200 font-bold">${el.name}</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-200 font-bold">${sp.label}</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 font-bold">好き: ${state.char.fav || "ドラゴン"}</span>
+          `;
+
+          const intoLv = state.xp % 80;
+          const pct = Math.round((intoLv / 80) * 100);
+          document.getElementById("xp-text").textContent = `${state.xp} XP（次Lvまで ${80 - intoLv} XP）`;
+          document.getElementById("xp-bar").style.width = `${pct}%`;
+
+          const nextStage = EVO_STAGES[stageIdx + 1];
+          if (nextStage) {
+            const needXP = (nextStage.minLv - 1) * 80;
+            document.getElementById("next-evo-label").textContent = `${nextStage.stage} (Lv.${nextStage.minLv})`;
+            document.getElementById("xp-remaining").textContent = `あと ${Math.max(0, needXP - state.xp)} XP`;
+          } else {
+            document.getElementById("next-evo-label").textContent = "最終形態 到達！";
+            document.getElementById("xp-remaining").textContent = "MAX";
+          }
+
+          document.getElementById("gear-count").textContent = `${state.unlockedGear.length} / ${GEAR_DEFS.length}`;
+          const gearBox = document.getElementById("gear-list");
+          gearBox.innerHTML = "";
+          GEAR_DEFS.forEach(g => {
+            const unlocked = state.unlockedGear.includes(g.id);
+            const isEquipped = state.equipped.includes(g.id);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = !unlocked;
+            btn.className = unlocked
+              ? `p-2.5 rounded-xl border text-left transition ${isEquipped ? "bg-purple-950/80 border-purple-500 text-purple-200 font-bold" : "bg-slate-900 border-slate-700 text-slate-300 hover:border-purple-400"}`
+              : "p-2.5 rounded-xl border border-slate-800/80 bg-slate-900/40 text-slate-500 text-left cursor-not-allowed";
+            btn.innerHTML = `
+              <div class="truncate">${unlocked ? (isEquipped ? "★ " : "") + g.name : "🔒 未解放"}</div>
+              <div class="text-[10px] opacity-75 truncate">${g.cond}</div>
+            `;
+            btn.addEventListener("click", () => toggleEquip(g.id));
+            gearBox.appendChild(btn);
+          });
+
+          document.getElementById("stat-basic-correct").textContent = state.basicCorrectCount;
+          document.getElementById("stat-applied-cleared").textContent = state.appliedCleared.length;
+          document.getElementById("stat-test-count").textContent = state.testCount;
+
+          renderRadar();
+          renderBasicFilterButtons();
+          renderBasicQuestion();
+          renderAppliedThemes();
+          safeCreateIcons();
+        } catch (err) {
+          console.error("refreshAllUI error:", err);
+        }
+      }
+
+      function toggleEquip(gearId) {
+        if (!state.unlockedGear.includes(gearId)) return;
+        if (state.equipped.includes(gearId)) {
+          state.equipped = state.equipped.filter(id => id !== gearId);
+        } else {
+          state.equipped.push(gearId);
+        }
+        saveState();
+        refreshAllUI();
+      }
+
+      function gainXP(amount) {
+        const oldLv = getLevelFromXP(state.xp);
+        const oldStageIdx = getStageIndex(oldLv);
+        state.xp += amount;
+        const newLv = getLevelFromXP(state.xp);
+        const newStageIdx = getStageIndex(newLv);
+        saveState();
+        refreshAllUI();
+        showToast(`+${amount} XP 獲得！（現在 Lv.${newLv}）`);
+
+        if (newStageIdx > oldStageIdx) {
+          const st = EVO_STAGES[newStageIdx];
+          document.getElementById("evo-modal-title").textContent = `${st.stage}「${st.title}」に進化！`;
+          document.getElementById("evo-modal-svg").innerHTML = buildHeroSVG(newLv, state.char, state.equipped);
+          document.getElementById("evo-modal-desc").textContent = st.desc;
+          document.getElementById("evo-modal").classList.remove("hidden");
+          safeCreateIcons();
+        }
+      }
+
+      function debugAddXP(amount) {
+        gainXP(amount);
+      }
+
+      function closeEvoModal() {
+        document.getElementById("evo-modal").classList.add("hidden");
+      }
+
+      function renderRadar() {
+        const canvas = document.getElementById("radarChart");
+        if (!canvas || typeof Chart === "undefined") return;
+        const stats = state.subjStats[state.mode];
+        const pcts = stats.map(s => Math.min(100, Math.round((s.correct / Math.max(1, s.total)) * 100)));
+        const avg = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
+        document.getElementById("overall-mastery").textContent = `総合習熟度: ${avg}%`;
+
+        let minIdx = 0;
+        pcts.forEach((v, i) => { if (v < pcts[minIdx]) minIdx = i; });
+        document.getElementById("coach-message").textContent =
+          `現在の注目教科は「${SUBJECTS[minIdx]}」（${pcts[minIdx]}%）です。基礎でコツをつかみ、応用演習(+60XP)や定期テストで一気にレベルアップしましょう！`;
+
+        const ctx = canvas.getContext("2d");
+        if (radarChart) radarChart.destroy();
+        const isElem = state.mode === "elem";
+        radarChart = new Chart(ctx, {
+          type: "radar",
+          data: {
+            labels: SUBJECTS,
+            datasets: [{
+              label: "習熟度 (%)",
+              data: pcts,
+              backgroundColor: isElem ? "rgba(245, 158, 11, 0.25)" : "rgba(56, 189, 248, 0.25)",
+              borderColor: isElem ? "#fbbf24" : "#38bdf8",
+              borderWidth: 2,
+              pointBackgroundColor: isElem ? "#f59e0b" : "#0ea5e9",
+              pointBorderColor: "#fff"
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              r: {
+                suggestedMin: 0,
+                suggestedMax: 100,
+                ticks: { stepSize: 25, color: "#94a3b8", backdropColor: "transparent", showLabelBackdrop: false },
+                grid: { color: "rgba(148,163,184,0.2)" },
+                angleLines: { color: "rgba(148,163,184,0.2)" },
+                pointLabels: { color: "#e2e8f0", font: { size: 12, family: "Noto Sans JP" } }
+              }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      function getFilteredBasicList() {
+        const bank = BASIC_BANK[state.mode];
+        if (basicFilter === "ALL") return bank;
+        return bank.filter(item => item.subj === basicFilter);
+      }
+
+      function renderBasicFilterButtons() {
+        const wrap = document.getElementById("basic-subject-filters");
+        wrap.innerHTML = "";
+        ["ALL", ...SUBJECTS].forEach(sub => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const active = basicFilter === sub;
+          btn.textContent = sub === "ALL" ? "全教科(35問)" : sub;
+          btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+            active ? "bg-emerald-600 border-emerald-500 text-white" : "bg-slate-950 border-slate-700 text-slate-300 hover:border-emerald-500"
+          }`;
+          btn.addEventListener("click", () => {
+            basicFilter = sub;
+            basicIndex = 0;
+            renderBasicFilterButtons();
+            renderBasicQuestion();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderBasicQuestion() {
+        const list = getFilteredBasicList();
+        if (basicIndex >= list.length) basicIndex = 0;
+        const item = list[basicIndex];
+        document.getElementById("basic-progress").textContent = `第 ${basicIndex + 1} / ${list.length} 問`;
+        document.getElementById("basic-subject-tag").textContent = item.subj;
+        document.getElementById("basic-question").textContent = item.q;
+        document.getElementById("basic-explanation").classList.add("hidden");
+
+        const optsBox = document.getElementById("basic-options");
+        optsBox.innerHTML = "";
+        item.opts.forEach((opt, idx) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "w-full text-left p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs md:text-sm text-slate-200 transition flex items-center gap-3";
+          b.innerHTML = `<span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-300">${idx + 1}</span><span>${opt}</span>`;
+          b.addEventListener("click", () => answerBasic(idx, item));
+          optsBox.appendChild(b);
+        });
+      }
+
+      function answerBasic(chosenIdx, item) {
+        const ok = chosenIdx === item.ans;
+        const subjIdx = SUBJECTS.indexOf(item.subj);
+        if (subjIdx >= 0) {
+          state.subjStats[state.mode][subjIdx].total += 1;
+          if (ok) state.subjStats[state.mode][subjIdx].correct += 1;
+        }
+
+        const badge = document.getElementById("basic-result-badge");
+        if (ok) {
+          state.basicCorrectCount += 1;
+          badge.className = "font-bold text-sm text-emerald-400";
+          badge.textContent = "⭕ 正解！基礎経験値 +10 XP 獲得";
+          saveState();
+          gainXP(10);
+        } else {
+          badge.className = "font-bold text-sm text-rose-400";
+          badge.textContent = `❌ おしい！正解は「${item.opts[item.ans]}」`;
+          saveState();
+          renderRadar();
+        }
+
+        document.getElementById("basic-explanation-text").textContent = item.exp;
+        document.getElementById("basic-explanation").classList.remove("hidden");
+      }
+
+      function nextBasicQuestion() {
+        const list = getFilteredBasicList();
+        basicIndex = (basicIndex + 1) % list.length;
+        renderBasicQuestion();
+      }
+
+      function renderAppliedThemes() {
+        const themes = APPLIED_BANK[state.mode];
+        const clearedInMode = state.appliedCleared.filter(id => id.startsWith(state.mode === "elem" ? "e" : "j")).length;
+        document.getElementById("applied-progress-count").textContent = `${clearedInMode} / ${themes.length}`;
+
+        const grid = document.getElementById("applied-theme-grid");
+        grid.innerHTML = "";
+        themes.forEach((th, idx) => {
+          const done = state.appliedCleared.includes(th.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `p-3.5 rounded-xl border text-left transition space-y-1 ${
+            done ? "bg-amber-950/40 border-amber-600/80 text-amber-200" : "bg-slate-950 border-slate-800 hover:border-amber-500 text-slate-200"
+          }`;
+          btn.innerHTML = `
+            <div class="flex justify-between items-center text-[11px]">
+              <span class="font-bold text-amber-400">${th.subj} #${idx + 1}</span>
+              <span>${done ? "✅ クリア" : "+60XP"}</span>
+            </div>
+            <div class="text-xs font-bold truncate">${th.title}</div>
+          `;
+          btn.addEventListener("click", () => openAppliedTheme(th.id));
+          grid.appendChild(btn);
+        });
+      }
+
+      function openAppliedTheme(themeId) {
+        const th = APPLIED_BANK[state.mode].find(t => t.id === themeId);
+        if (!th) return;
+        currentAppliedThemeId = themeId;
+        appliedAnswers = {};
+
+        document.getElementById("applied-badge").textContent = th.subj;
+        document.getElementById("applied-title").textContent = th.title;
+        document.getElementById("applied-desc").textContent = th.desc;
+
+        const qBox = document.getElementById("applied-questions-box");
+        qBox.innerHTML = "";
+        th.qs.forEach((qObj, qIdx) => {
+          const card = document.createElement("div");
+          card.className = "bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2.5";
+          const optsWrap = document.createElement("div");
+          optsWrap.className = "space-y-2";
+          qObj.opts.forEach((op, oIdx) => {
+            const optBtn = document.createElement("button");
+            optBtn.type = "button";
+            optBtn.className = `app-opt-${qIdx} w-full text-left p-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs md:text-sm text-slate-200 transition`;
+            optBtn.textContent = `${oIdx + 1}. ${op}`;
+            optBtn.addEventListener("click", () => pickAppliedOpt(qIdx, oIdx, optBtn));
+            optsWrap.appendChild(optBtn);
+          });
+          card.innerHTML = `<div class="text-sm font-bold text-white">Q${qIdx + 1}. ${qObj.q}</div>`;
+          card.appendChild(optsWrap);
+          qBox.appendChild(card);
+        });
+
+        document.getElementById("applied-sim-card").classList.remove("hidden");
+        document.getElementById("applied-result-card").classList.add("hidden");
+        document.getElementById("applied-sim-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function pickAppliedOpt(qIdx, oIdx, el) {
+        appliedAnswers[qIdx] = oIdx;
+        document.querySelectorAll(`.app-opt-${qIdx}`).forEach(b => {
+          b.classList.remove("border-amber-400", "bg-amber-950/50");
+          b.classList.add("border-slate-800", "bg-slate-900");
+        });
+        el.classList.remove("border-slate-800", "bg-slate-900");
+        el.classList.add("border-amber-400", "bg-amber-950/50");
+      }
+
+      function evaluateApplied() {
+        const th = APPLIED_BANK[state.mode].find(t => t.id === currentAppliedThemeId);
+        if (!th) return;
+        if (Object.keys(appliedAnswers).length < th.qs.length) {
+          showToast("すべての質問を選んでください");
+          return;
+        }
+
+        let okCount = 0;
+        const expBox = document.getElementById("applied-explanations-box");
+        expBox.innerHTML = "";
+        const subjIdx = SUBJECTS.indexOf(th.subj);
+
+        th.qs.forEach((qObj, idx) => {
+          const isOk = appliedAnswers[idx] === qObj.ans;
+          if (isOk) okCount++;
+          if (subjIdx >= 0) {
+            state.subjStats[state.mode][subjIdx].total += 1;
+            if (isOk) state.subjStats[state.mode][subjIdx].correct += 1;
+          }
+          const div = document.createElement("div");
+          div.className = `p-3.5 rounded-xl border text-xs ${isOk ? "bg-emerald-950/30 border-emerald-800 text-emerald-200" : "bg-rose-950/30 border-rose-800 text-rose-200"}`;
+          div.innerHTML = `
+            <div class="font-bold mb-1">Q${idx + 1}: ${isOk ? "正解" : "不正解（正解: " + qObj.opts[qObj.ans] + "）"}</div>
+            <div class="text-slate-300">${qObj.exp}</div>
+          `;
+          expBox.appendChild(div);
+        });
+
+        const header = document.getElementById("applied-result-header");
+        if (okCount === th.qs.length) {
+          if (!state.appliedCleared.includes(th.id)) state.appliedCleared.push(th.id);
+          header.className = "p-4 rounded-xl font-bold text-sm text-center bg-amber-950 text-amber-300 border border-amber-600";
+          header.textContent = `🎉 全問正解（${okCount}/${th.qs.length}）！応用ボーナス +60 XP 獲得！`;
+          saveState();
+          gainXP(60);
+        } else {
+          header.className = "p-4 rounded-xl font-bold text-sm text-center bg-rose-950 text-rose-300 border border-rose-700";
+          header.textContent = `${okCount}/${th.qs.length} 問正解。解説を確認して全問正解を目指そう！`;
+          saveState();
+          renderRadar();
+        }
+        renderAppliedThemes();
+        document.getElementById("applied-result-card").classList.remove("hidden");
+      }
+
+      function buildTestPool() {
+        const baseFromBasic = BASIC_BANK[state.mode];
+        const baseFromExtra = TEST_EXTRA_BANK[state.mode];
+        const baseFromApplied = APPLIED_BANK[state.mode].flatMap(th =>
+          th.qs.map(qObj => ({ subj: th.subj, q: qObj.q, opts: qObj.opts, ans: qObj.ans, exp: qObj.exp }))
+        );
+        return [...baseFromBasic, ...baseFromExtra, ...baseFromApplied];
+      }
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startPeriodicTest(count) {
+        const pool = shuffle(buildTestPool());
+        testQueue = pool.slice(0, Math.min(count, pool.length));
+        testIndex = 0;
+        testScore = 0;
+        document.getElementById("test-summary-card").classList.add("hidden");
+        document.getElementById("test-runner-card").classList.remove("hidden");
+        renderTestQuestion();
+      }
+
+      function renderTestQuestion() {
+        const item = testQueue[testIndex];
+        document.getElementById("test-progress-label").textContent = `定期テスト 第 ${testIndex + 1} / ${testQueue.length} 問`;
+        document.getElementById("test-current-score").textContent = `現在の正解: ${testScore}`;
+        document.getElementById("test-subject-label").textContent = `教科: ${item.subj}`;
+        document.getElementById("test-question-text").textContent = item.q;
+        document.getElementById("test-feedback-box").classList.add("hidden");
+
+        const box = document.getElementById("test-options-box");
+        box.innerHTML = "";
+        item.opts.forEach((op, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "w-full text-left p-3.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs md:text-sm text-slate-200 transition";
+          btn.textContent = `${idx + 1}. ${op}`;
+          btn.addEventListener("click", () => answerTestQuestion(idx, item));
+          box.appendChild(btn);
+        });
+      }
+
+      function answerTestQuestion(idx, item) {
+        const isOk = idx === item.ans;
+        const subjIdx = SUBJECTS.indexOf(item.subj);
+        if (subjIdx >= 0) {
+          state.subjStats[state.mode][subjIdx].total += 1;
+          if (isOk) state.subjStats[state.mode][subjIdx].correct += 1;
+        }
+        if (isOk) testScore++;
+
+        const title = document.getElementById("test-feedback-title");
+        title.className = isOk ? "text-sm font-bold text-emerald-400" : "text-sm font-bold text-rose-400";
+        title.textContent = isOk ? "⭕ 正解！" : `❌ 不正解（正解: ${item.opts[item.ans]}）`;
+        document.getElementById("test-feedback-exp").textContent = item.exp;
+        document.getElementById("test-feedback-box").classList.remove("hidden");
+      }
+
+      function nextTestQuestion() {
+        if (testIndex + 1 < testQueue.length) {
+          testIndex++;
+          renderTestQuestion();
+        } else {
+          finishPeriodicTest();
+        }
+      }
+
+      function finishPeriodicTest() {
+        document.getElementById("test-runner-card").classList.add("hidden");
+        const total = testQueue.length;
+        const rate = Math.round((testScore / total) * 100);
+        const scale = total >= 20 ? 2 : 1;
+        const rewardXP = (120 + testScore * 10) * scale;
+
+        state.testCount += 1;
+        const newlyUnlocked = [];
+
+        const unlock = (id, label) => {
+          if (!state.unlockedGear.includes(id)) {
+            state.unlockedGear.push(id);
+            state.equipped.push(id);
+            newlyUnlocked.push(label);
+          }
+        };
+
+        unlock("visor", "エナジー・バイザー");
+        if (rate >= 60) unlock("blade", "ブレイブ・ブレード");
+        if (rate >= 80) unlock("wing", "ソニック・ウイング");
+        if (rate === 100) unlock("crown", "スター・クラウン");
+
+        saveState();
+        gainXP(rewardXP);
+
+        document.getElementById("test-summary-title").textContent = `テスト結果: ${testScore} / ${total} 問正解（${rate}%）`;
+        document.getElementById("test-summary-detail").textContent = `定期テスト報酬として +${rewardXP} XP を獲得しました！`;
+
+        const rewardBox = document.getElementById("test-reward-unlocked");
+        if (newlyUnlocked.length > 0) {
+          rewardBox.innerHTML = `<div class="font-black">🎁 新しい装備をゲット＆自動装着！</div><div>${newlyUnlocked.join(" / ")}</div>`;
+        } else {
+          rewardBox.innerHTML = `<div>現在の所持装備数: ${state.unlockedGear.length} / ${GEAR_DEFS.length}</div>`;
+        }
+
+        document.getElementById("test-summary-card").classList.remove("hidden");
+        safeCreateIcons();
+      }
+
+      function openCharModal() {
+        document.getElementById("input-char-name").value = state.char.name || "";
+        document.getElementById("input-char-bday").value = state.char.bday || "2014-05-12";
+        document.getElementById("input-char-fav").value = state.char.fav || "";
+        document.getElementById("char-modal").classList.remove("hidden");
+        safeCreateIcons();
+      }
+
+      function closeCharModal() {
+        document.getElementById("char-modal").classList.add("hidden");
+      }
+
+      function saveCharacterProfile() {
+        const nameVal = document.getElementById("input-char-name").value.trim() || "レン";
+        const bdayVal = document.getElementById("input-char-bday").value || "2014-05-12";
+        const favVal  = document.getElementById("input-char-fav").value.trim() || "ドラゴン";
+        state.char = { name: nameVal, bday: bdayVal, fav: favVal };
+        saveState();
+        closeCharModal();
+        refreshAllUI();
+        showToast(`「${nameVal}」のマイキャラを反映しました！`);
+      }
+
+      function openResetModal() {
+        document.getElementById("reset-modal").classList.remove("hidden");
+        safeCreateIcons();
+      }
+
+      function closeResetModal() {
+        document.getElementById("reset-modal").classList.add("hidden");
+      }
+
+      function confirmResetData() {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = {
+          mode: state.mode,
+          xp: 0,
+          char: { name: "レン", bday: "2014-05-12", fav: "ドラゴン" },
+          equipped: [],
+          unlockedGear: [],
+          basicCorrectCount: 0,
+          appliedCleared: [],
+          testCount: 0,
+          subjStats: {
+            elem: SUBJECTS.map(() => ({ total: 7, correct: 0 })),
+            jhs: SUBJECTS.map(() => ({ total: 7, correct: 0 }))
+          }
+        };
+        basicIndex = 0;
+        closeResetModal();
+        refreshAllUI();
+        showToast("学習・育成データを初期化しました");
+      }
+
+      function bindGlobalDelegation() {
+        if (document.body.dataset.boundClicks === "1") return;
+        document.body.dataset.boundClicks = "1";
+        document.addEventListener("click", function(e) {
+          const btn = e.target.closest("button[data-action]");
+          if (!btn) return;
+          const action = btn.getAttribute("data-action");
+          const arg = btn.getAttribute("data-arg");
+          if (action === "setSchoolMode") setSchoolMode(arg);
+          else if (action === "switchTab") switchTab(arg);
+          else if (action === "openCharModal") openCharModal();
+          else if (action === "closeCharModal") closeCharModal();
+          else if (action === "saveCharacterProfile") saveCharacterProfile();
+          else if (action === "openResetModal") openResetModal();
+          else if (action === "closeResetModal") closeResetModal();
+          else if (action === "confirmResetData") confirmResetData();
+          else if (action === "closeEvoModal") closeEvoModal();
+          else if (action === "debugAddXP") debugAddXP(Number(arg || 80));
+          else if (action === "nextBasicQuestion") nextBasicQuestion();
+          else if (action === "evaluateApplied") evaluateApplied();
+          else if (action === "startPeriodicTest") startPeriodicTest(Number(arg || 10));
+          else if (action === "nextTestQuestion") nextTestQuestion();
+        });
+      }
+
+      function initApp() {
+        bindGlobalDelegation();
+        loadState();
+        refreshAllUI();
+      }
+
+      if (document.readyState === "loading") {
+        window.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
   </script>
 </body>
 </html>

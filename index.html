@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スタディ・エボリューション｜小・中学生 学習＆キャラ進化RPG</title>
+  <!-- Tailwind CSS, Lucide Icons, Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+    body { font-family: 'Noto Sans JP', sans-serif; }
+    .font-round { font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif; }
+    .tab-active-elem { border-bottom: 3px solid #38bdf8; color: #38bdf8; font-weight: 700; }
+    .tab-active-jhs  { border-bottom: 3px solid #a855f7; color: #c084fc; font-weight: 700; }
+    @keyframes floatChar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.35); }
+      50% { box-shadow: 0 0 32px rgba(250, 204, 21, 0.65); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spinReverseSlow {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .char-float { animation: floatChar 3.2s ease-in-out infinite; }
+    .char-aura  { animation: pulseGlow 3s ease-in-out infinite; }
+    .pop-in     { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .magic-ring-cw  { transform-origin: 70px 70px; animation: spinSlow 18s linear infinite; }
+    .magic-ring-ccw { transform-origin: 70px 70px; animation: spinReverseSlow 24s linear infinite; }
+    .sparkle-pulse  { animation: twinkle 2.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+
+  <!-- ヘッダー -->
+  <header id="app-header" class="bg-slate-800/95 backdrop-blur border-b border-slate-700 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+      <!-- タイトルロゴ -->
+      <div class="flex items-center space-x-3">
+        <div id="header-logo-bg" class="bg-gradient-to-br from-sky-500 to-emerald-500 p-2.5 rounded-xl text-white shadow-lg">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black tracking-wide text-white flex items-center gap-2 font-round">
+            スタディ・エボリューション
+            <span id="grade-badge" class="text-xs bg-sky-950 text-sky-300 border border-sky-700 px-2.5 py-0.5 rounded-full font-bold">小学生モード</span>
+          </h1>
+          <p class="text-[11px] text-slate-400">問題をといて経験値(XP)をため、キミだけの相棒を進化させよう！</p>
+        </div>
+      </div>
+
+      <!-- 右側コントロール：学年切替・キャラ作成・GitHub運用・リセット -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 学年モード切替スイッチ -->
+        <div class="bg-slate-950 p-1 rounded-xl border border-slate-700 flex items-center text-xs font-bold">
+          <button id="btn-mode-elem" onclick="setGradeMode('elem')" class="px-3 py-1.5 rounded-lg transition bg-sky-600 text-white shadow">
+            小学生
+          </button>
+          <button id="btn-mode-jhs" onclick="setGradeMode('jhs')" class="px-3 py-1.5 rounded-lg transition text-slate-400 hover:text-white">
+            中学生
+          </button>
+        </div>
+
+        <button onclick="openCharModal()" class="flex items-center gap-1.5 px-3 py-2 bg-amber-600/20 hover:bg-amber-600/40 text-amber-300 border border-amber-500/50 rounded-xl text-xs font-bold transition">
+          <i data-lucide="user-cog" class="w-4 h-4"></i>
+          <span>キャラ作成・変更</span>
+        </button>
+
+        <button onclick="openGithubModal()" class="flex items-center gap-1.5 px-3 py-2 bg-slate-700/80 hover:bg-slate-600 text-slate-200 border border-slate-500/60 rounded-xl text-xs font-bold transition" title="GitHub Pages 運用ガイド">
+          <i data-lucide="github" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">GitHub運用</span>
+        </button>
+
+        <button onclick="openResetModal()" class="flex items-center gap-1 px-2.5 py-2 bg-slate-700 hover:bg-red-900/50 hover:text-red-300 text-slate-300 border border-slate-600 rounded-xl text-xs transition" title="データ初期化">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- タブナビゲーション -->
+    <div class="max-w-7xl mx-auto px-4 flex border-t border-slate-700/60 text-xs sm:text-sm overflow-x-auto">
+      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="px-4 sm:px-5 py-3 flex items-center gap-2 transition whitespace-nowrap tab-active-elem">
+        <i data-lucide="award" class="w-4 h-4"></i>
+        マイキャラ & 5教科分析
+      </button>
+      <button onclick="switchTab('basic')" id="tab-basic" class="px-4 sm:px-5 py-3 flex items-center gap-2 transition whitespace-nowrap text-slate-400 hover:text-slate-200">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+        基礎トレーニング (+10 XP)
+      </button>
+      <button onclick="switchTab('applied')" id="tab-applied" class="px-4 sm:px-5 py-3 flex items-center gap-2 transition whitespace-nowrap text-slate-400 hover:text-slate-200">
+        <i data-lucide="brain" class="w-4 h-4"></i>
+        応用・思考力演習 (+60 XP)
+      </button>
+      <button onclick="switchTab('exam')" id="tab-exam" class="px-4 sm:px-5 py-3 flex items-center gap-2 transition whitespace-nowrap text-slate-400 hover:text-slate-200">
+        <i data-lucide="trophy" class="w-4 h-4"></i>
+        報酬付き定期テスト模擬
+      </button>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6">
+
+    <!-- 0. ダッシュボード（マイキャラ進化＆5教科レーダー） -->
+    <section id="sec-dashboard" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左カラム：キャラクター育成カード -->
+        <div class="lg:col-span-5 bg-slate-800 rounded-2xl p-6 border border-slate-700 shadow-xl flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+              <div class="flex items-center gap-2">
+                <span id="char-stage-badge" class="text-xs bg-amber-950 text-amber-300 border border-amber-700 px-2.5 py-0.5 rounded-full font-bold">
+                  第1形態
+                </span>
+                <span id="char-element-badge" class="text-xs bg-slate-900 text-sky-300 border border-slate-700 px-2.5 py-0.5 rounded-full font-bold">
+                  星の属性
+                </span>
+              </div>
+              <span id="char-level-badge" class="text-sm bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 px-3 py-0.5 rounded-full font-black font-round">
+                Lv. 1
+              </span>
+            </div>
+
+            <!-- キャラクター表示エリア -->
+            <div class="mt-5 flex flex-col items-center text-center space-y-3">
+              <div id="char-visual-frame" class="w-48 h-48 rounded-full bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900 border-2 border-sky-400/80 flex items-center justify-center relative char-aura overflow-visible shadow-inner">
+                <div class="absolute inset-2 rounded-full border border-dashed border-white/10 pointer-events-none"></div>
+                <div id="char-svg-container" class="char-float w-44 h-44 flex items-center justify-center">
+                  <!-- SVG動的描画 -->
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[11px] text-slate-400" id="char-profile-sub">誕生日・好きなものから生まれた相棒</div>
+                <h2 id="char-name-display" class="text-2xl font-black text-white tracking-wide font-round mt-0.5">ルーキー</h2>
+                <p id="char-title-display" class="text-xs font-bold text-amber-400 mt-0.5">見習いチャレンジャー</p>
+                <p id="char-desc-display" class="text-xs text-slate-300 mt-2 leading-relaxed px-2">
+                  勉強の冒険を始めたばかり！まずは基礎トレーニングで経験値をためよう。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 経験値ゲージ -->
+          <div class="space-y-2 bg-slate-900/90 p-4 rounded-xl border border-slate-700">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-300">累計経験値 (XP)</span>
+              <span id="xp-progress-text" class="text-amber-400">0 / 100 XP</span>
+            </div>
+            <div class="w-full bg-slate-950 h-3.5 rounded-full overflow-hidden border border-slate-800 p-0.5">
+              <div id="xp-progress-bar" class="bg-gradient-to-r from-sky-500 via-emerald-400 to-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400 pt-0.5">
+              <span>次の進化まで: <b id="next-evo-name" class="text-slate-200">第2形態（Lv.3）</b></span>
+              <span id="next-xp-remaining">あと 100 XP</span>
+            </div>
+          </div>
+
+          <!-- 獲得済み定期テスト報酬（装備） -->
+          <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-700/80 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
+                <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i> 獲得した定期テスト報酬（クリックで装着切替）
+              </span>
+              <span id="reward-count-text" class="text-[11px] text-slate-400">0 / 4 個</span>
+            </div>
+            <div id="unlocked-rewards-list" class="flex flex-wrap gap-2 text-xs">
+              <span class="text-[11px] text-slate-500">まだ報酬がありません。定期テスト模擬に挑戦しよう！</span>
+            </div>
+          </div>
+
+          <!-- 学習統計ミニカード -->
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700/80">
+              <span class="text-slate-400 block text-[11px]">基礎クイズ正解</span>
+              <span id="stat-basic-count" class="text-lg font-black text-sky-400">0 問</span>
+            </div>
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700/80">
+              <span class="text-slate-400 block text-[11px]">応用テーマクリア</span>
+              <span id="stat-applied-count" class="text-lg font-black text-amber-400">0 / 20</span>
+            </div>
+            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-700/80">
+              <span class="text-slate-400 block text-[11px]">定期テスト最高点</span>
+              <span id="stat-exam-best" class="text-lg font-black text-purple-400">- 点</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右カラム：5教科習熟度レーダーチャート＆進化ロードマップ -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 shadow-xl flex flex-col justify-between space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+              <h2 id="radar-section-title" class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="pie-chart" class="text-sky-400 w-5 h-5"></i>
+                小学生 5教科 習熟度レーダーチャート
+              </h2>
+              <span id="overall-mastery" class="text-xs bg-slate-900 border border-slate-700 text-emerald-400 px-3 py-1 rounded-lg font-bold">
+                総合理解度: 0%
+              </span>
+            </div>
+
+            <div class="relative w-full aspect-square max-h-[300px] mx-auto flex items-center justify-center">
+              <canvas id="radarChart"></canvas>
+            </div>
+
+            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 text-xs space-y-1.5 text-slate-300">
+              <p class="font-bold text-amber-400 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> <span id="advice-speaker">相棒からの学習アドバイス</span>
+              </p>
+              <p id="radar-feedback-text" class="leading-relaxed">
+                基礎トレーニングや応用演習を解くと、教科ごとの得意・不得意がレーダーチャートに反映されます！
+              </p>
+            </div>
+          </div>
+
+          <!-- 4段階進化ステップ一覧 -->
+          <div class="bg-slate-800 rounded-2xl p-5 border border-slate-700 shadow-xl space-y-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+              キャラクター進化ロードマップ（4段階）
+            </h3>
+            <div id="evolution-roadmap" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <!-- JSで動的生成 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 基礎トレーニング タブ（+10 XP） -->
+    <section id="sec-basic" class="hidden space-y-6">
+      <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs bg-sky-950 text-sky-300 border border-sky-700 px-2.5 py-0.5 rounded-full font-bold">基礎固め</span>
+            <span class="text-xs text-slate-400">1問正解ごとに +10 XP</span>
+          </div>
+          <h2 id="quiz-header-title" class="text-lg font-bold text-white mt-1">小学生 5教科 基礎スピードクイズ</h2>
+          <p id="quiz-header-desc" class="text-sm text-slate-400">教科ごとの大切なきほんをテンポよく確認しよう！（全35問）</p>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-700 text-xs">
+          <div>
+            <span class="text-slate-400 block">連続正解</span>
+            <span id="quiz-streak-count" class="text-lg font-black text-amber-400">0 連続</span>
+          </div>
+          <div class="border-r border-slate-700 h-8"></div>
+          <div>
+            <span class="text-slate-400 block">累計正解数</span>
+            <span id="quiz-total-correct" class="text-lg font-black text-emerald-400">0 問</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 教科フィルター -->
+      <div class="flex flex-wrap gap-2" id="quiz-subject-filters">
+        <!-- JS生成 -->
+      </div>
+
+      <!-- クイズカード -->
+      <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 shadow-lg space-y-5">
+        <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+          <span id="quiz-progress" class="text-xs font-bold px-3 py-1 bg-slate-700 rounded-full text-slate-200">第 1 / 35 問</span>
+          <span id="quiz-category" class="text-xs font-bold text-sky-400">国語</span>
+        </div>
+
+        <h3 id="quiz-question" class="text-base md:text-lg font-bold text-white leading-relaxed">
+          問題文を読み込んでいます...
+        </h3>
+
+        <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <div id="quiz-explanation" class="hidden bg-slate-900 border border-slate-700 p-4 rounded-xl space-y-3">
+          <div id="quiz-result-badge" class="font-bold text-sm"></div>
+          <p id="quiz-explanation-text" class="text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+          <div class="pt-1 flex justify-end">
+            <button onclick="nextBasicQuiz()" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-sm flex items-center gap-1.5 transition shadow">
+              次の問題へ <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 応用・思考力演習 タブ（+60 XP） -->
+    <section id="sec-applied" class="hidden space-y-6">
+      <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs bg-amber-950 text-amber-300 border border-amber-700 px-2.5 py-0.5 rounded-full font-bold">高経験値チャレンジ</span>
+            <span class="text-xs text-amber-400 font-bold">全問正解クリアで +60 XP！</span>
+          </div>
+          <h2 id="applied-header-title" class="text-lg font-bold text-white mt-1">応用・思考力シナリオ演習（全20テーマ・40問）</h2>
+          <p id="applied-header-desc" class="text-sm text-slate-400">文章題・実験考察・資料読み取りなど、テストで差がつく思考力問題に挑戦！</p>
+        </div>
+        <div class="bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-700 text-xs">
+          <span class="text-slate-400 block">クリア済みテーマ</span>
+          <span id="applied-completion-count" class="text-lg font-black text-amber-400">0 / 20 テーマ</span>
+        </div>
+      </div>
+
+      <!-- 教科・テーマ選択 -->
+      <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 space-y-4">
+        <h3 class="text-sm font-bold text-slate-200 border-b border-slate-700 pb-2 flex items-center gap-2">
+          <i data-lucide="layers" class="w-4 h-4 text-amber-400"></i> 1. 挑戦する教科とテーマを選ぼう
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3" id="applied-subject-grid"></div>
+
+        <div id="applied-theme-area" class="hidden pt-4 border-t border-slate-700 space-y-3">
+          <div class="text-xs font-bold text-slate-300">演習テーマを選択（1テーマ2問連続）：</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="applied-theme-list"></div>
+        </div>
+      </div>
+
+      <!-- 演習問題カード -->
+      <div id="applied-problem-card" class="hidden bg-slate-800 rounded-2xl p-6 border border-slate-700 space-y-6 shadow-xl">
+        <div class="border-b border-slate-700 pb-3">
+          <span id="applied-badge" class="text-xs bg-amber-950 text-amber-300 border border-amber-700 px-2.5 py-0.5 rounded font-bold">応用演習</span>
+          <h3 id="applied-title" class="text-base font-bold text-white mt-1.5">テーマタイトル</h3>
+        </div>
+
+        <div class="bg-slate-900 border-l-4 border-amber-500 p-4 rounded-r-xl space-y-1.5">
+          <span class="text-xs font-bold text-amber-400 flex items-center gap-1">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> 問題資料・シチュエーション
+          </span>
+          <p id="applied-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></p>
+        </div>
+
+        <div id="applied-questions-container" class="space-y-5"></div>
+
+        <button type="button" onclick="evaluateAppliedAnswers()" class="w-full py-3.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2">
+          <i data-lucide="check-circle" class="w-5 h-5"></i> 答え合わせをする（クリアで +60 XP）
+        </button>
+      </div>
+
+      <!-- 結果表示カード -->
+      <div id="applied-result-card" class="hidden bg-slate-800 rounded-2xl p-6 border border-slate-700 space-y-5">
+        <div id="applied-result-header" class="p-4 rounded-xl text-center font-bold text-sm"></div>
+        <div id="applied-explanations-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 3. 報酬付き定期テスト模擬 タブ -->
+    <section id="sec-exam" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-slate-800 via-purple-950/40 to-slate-800 rounded-2xl p-6 border border-purple-700/50 shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs bg-purple-900 text-purple-200 border border-purple-500 px-2.5 py-0.5 rounded-full font-bold">本番形式 5教科総合</span>
+            <span class="text-xs text-amber-300 font-bold">クリアで +150〜420 XP ＋ キャラ限定装備！</span>
+          </div>
+          <h2 id="exam-header-title" class="text-xl font-black text-white mt-1 font-round">小学生 5教科 定期テスト模擬チャレンジ</h2>
+          <p class="text-sm text-slate-300 mt-0.5">専用テスト問題を含む全問題プールから毎回ランダム出題！出題数を選んで挑戦しよう。</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="startTermExam(10)" class="px-4 py-3 bg-slate-700 hover:bg-purple-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+            <i data-lucide="play" class="w-4 h-4"></i> 標準10問テスト
+          </button>
+          <button onclick="startTermExam(20)" class="px-5 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-black rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5">
+            <i data-lucide="flame" class="w-4 h-4"></i> 本格20問テスト (+XP増量)
+          </button>
+        </div>
+      </div>
+
+      <!-- 報酬一覧ガイド -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="exam-rewards-preview">
+        <!-- JSで報酬カード描画 -->
+      </div>
+
+      <!-- テスト受験エリア -->
+      <div id="exam-active-area" class="hidden bg-slate-800 rounded-2xl p-6 border border-purple-600/50 space-y-6 shadow-xl">
+        <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+          <span id="exam-paper-title" class="text-sm font-bold text-purple-300 flex items-center gap-2">
+            <i data-lucide="pen-tool" class="w-4 h-4"></i> 定期テスト解答用紙（全10問）
+          </span>
+          <span id="exam-answered-count" class="text-xs bg-slate-900 px-3 py-1 rounded-full text-slate-300 border border-slate-700">
+            解答済み: 0 / 10 問
+          </span>
+        </div>
+
+        <div id="exam-questions-list" class="space-y-6"></div>
+
+        <button onclick="submitTermExam()" class="w-full py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black rounded-xl text-base shadow-lg transition flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-5 h-5"></i> テストを提出して採点＆報酬を受け取る！
+        </button>
+      </div>
+
+      <!-- テスト結果・報酬獲得モーダル風カード -->
+      <div id="exam-result-area" class="hidden bg-slate-800 rounded-2xl p-6 border border-amber-500/60 space-y-6 shadow-2xl">
+        <div id="exam-score-banner" class="p-6 rounded-2xl text-center space-y-2"></div>
+        <div id="exam-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- オリジナルキャラクター作成モーダル -->
+  <div id="char-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-800 border border-slate-600 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 my-8">
+      <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+        <h3 class="text-lg font-black text-white flex items-center gap-2 font-round">
+          <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+          キミだけのオリジナル相棒を作成！
+        </h3>
+        <button onclick="closeCharModal()" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        <b>名前・生年月日・好きなもの</b>を入力すると、キミだけの属性（カラー）と種族デザインのキャラクターが誕生します！（現在の経験値やレベルは引き継がれます）
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+        <!-- リアルタイムプレビュー -->
+        <div class="sm:col-span-5 flex flex-col items-center bg-slate-950 p-4 rounded-xl border border-slate-700 space-y-2 shadow-inner">
+          <div id="preview-char-svg" class="w-36 h-36 flex items-center justify-center char-float"></div>
+          <span id="preview-char-type" class="text-[11px] font-bold text-amber-300 text-center">星のアニマル族</span>
+        </div>
+
+        <!-- 入力フォーム -->
+        <div class="sm:col-span-7 space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">1. 相棒の名前（ニックネーム）</label>
+            <input type="text" id="input-char-name" maxlength="12" placeholder="例：レオ、ルナ、ポチ丸" oninput="updateCharPreview()" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-white focus:border-sky-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">2. キミの生年月日（属性・カラーが決まる）</label>
+            <input type="date" id="input-char-birth" onchange="updateCharPreview()" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-white focus:border-sky-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">3. 好きなもの（見た目モチーフが決まる）</label>
+            <input type="text" id="input-char-like" maxlength="20" placeholder="例：サッカー、ねこ、恐竜、ケーキ、魔法" oninput="updateCharPreview()" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-white focus:border-sky-500 focus:outline-none">
+            <div class="flex flex-wrap gap-1 mt-1.5">
+              <button type="button" onclick="setQuickLike('ねこ')" class="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-[10px]">ねこ</button>
+              <button type="button" onclick="setQuickLike('ドラゴン')" class="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-[10px]">ドラゴン</button>
+              <button type="button" onclick="setQuickLike('ロボット')" class="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-[10px]">ロボット</button>
+              <button type="button" onclick="setQuickLike('サッカー')" class="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-[10px]">サッカー</button>
+              <button type="button" onclick="setQuickLike('スイーツ')" class="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-[10px]">スイーツ</button>
+              <button type="button" onclick="setQuickLike('魔法')" class="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-[10px]">魔法</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-2 border-t border-slate-700">
+        <button onclick="closeCharModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl text-xs font-bold">閉じる</button>
+        <button onclick="saveCharacterProfile()" class="px-5 py-2 bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 rounded-xl text-xs font-black shadow-lg">
+          このキャラで決定する！
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 進化お祝い演出モーダル -->
+  <div id="evo-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-amber-400 rounded-3xl max-w-md w-full p-7 text-center shadow-2xl space-y-5 pop-in">
+      <div class="text-xs font-black tracking-widest text-amber-300 uppercase">CONGRATULATIONS!</div>
+      <h3 class="text-2xl font-black text-white font-round">おめでとう！相棒が進化した！</h3>
+      <div id="evo-modal-svg" class="w-40 h-40 mx-auto bg-slate-950 rounded-full border-2 border-amber-400 flex items-center justify-center char-aura"></div>
+      <div class="space-y-1">
+        <span id="evo-modal-stage" class="text-xs bg-amber-500 text-slate-950 font-black px-3 py-0.5 rounded-full">第2形態へ進化</span>
+        <h4 id="evo-modal-title" class="text-xl font-black text-amber-300 font-round pt-1">成長期チャレンジャー</h4>
+        <p id="evo-modal-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+      </div>
+      <button onclick="closeEvoModal()" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-sm shadow-lg transition">
+        やったね！冒険をつづける
+      </button>
+    </div>
+  </div>
+
+  <!-- リセット確認モーダル -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3 text-red-400">
+        <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        <h3 class="text-lg font-bold text-white">学習データの初期化</h3>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        キャラクターのレベル・経験値・獲得した定期テスト報酬・学習記録をすべてリセットしますか？
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-xl text-sm">キャンセル</button>
+        <button onclick="confirmResetAllData()" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-sm font-bold">初期化する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Pages 運用ガイドモーダル -->
+  <div id="github-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-800 border border-slate-600 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 my-8">
+      <div class="flex justify-between items-center border-b border-slate-700 pb-3">
+        <h3 class="text-lg font-black text-white flex items-center gap-2 font-round">
+          <i data-lucide="github" class="w-5 h-5 text-sky-400"></i>
+          GitHub Pages での無料公開・運用手順
+        </h3>
+        <button onclick="closeGithubModal()" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="text-xs text-slate-300 space-y-3 leading-relaxed">
+        <p>このアプリは<b class="text-sky-300">サーバー不要の1ファイル完結型HTML</b>のため、GitHub Pages にアップロードするだけでスマホ・タブレット・PCからURLアクセスして利用できます。</p>
+        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700 space-y-2">
+          <div class="font-bold text-amber-300">公開ステップ（約2分）</div>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-200">
+            <li>GitHubで新しいリポジトリ（例：<code class="bg-slate-800 px-1.5 py-0.5 rounded text-sky-300">study-evolution</code>）を作成します。</li>
+            <li>このHTMLファイルを <code class="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-300">index.html</code> という名前でアップロード（コミット）します。</li>
+            <li>リポジトリの <b>Settings ＞ Pages</b> を開き、Branch を <code class="bg-slate-800 px-1.5 py-0.5 rounded">main</code> / <code class="bg-slate-800 px-1.5 py-0.5 rounded">/ (root)</code> に設定して Save します。</li>
+            <li>発行された <code class="bg-slate-800 px-1.5 py-0.5 rounded text-amber-300">https://ユーザー名.github.io/study-evolution/</code> にアクセスするとすぐ使えます！</li>
+          </ol>
+        </div>
+        <p class="text-[11px] text-slate-400">※学習データ・キャラクター育成状態はお使いの端末のブラウザ（localStorage）に自動保存されます。</p>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-slate-700">
+        <button onclick="closeGithubModal()" class="px-5 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知（alert代替） -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden bg-slate-800 border border-sky-500 text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2">
+    <i data-lucide="info" class="w-4 h-4 text-sky-400"></i>
+    <span id="toast-message">メッセージ</span>
+  </div>
+
+  <footer class="bg-slate-950 border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+    スタディ・エボリューション｜小・中学生 学習＆キャラ進化シミュレーター &copy; 2026
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. アプリ状態・永続化キー・定数定義
+    // =========================================================================
+    const STORAGE_KEY = "study_evo_v2_state";
+
+    const DEFAULT_STATE = {
+      grade: "elem", // "elem" (小学生) | "jhs" (中学生)
+      xp: 0,
+      charProfile: {
+        name: "ルーキー",
+        birthdate: "2014-04-01",
+        like: "星と冒険"
+      },
+      unlockedRewards: [], // ["badge_wisdom", "shield_courage", "wings_sky", "crown_master"]
+      equippedReward: null,
+      stats: {
+        elem: {
+          subjectCorrect: [0, 0, 0, 0, 0], // 国語, 算数, 理科, 社会, 英語
+          subjectTotal:   [7, 7, 7, 7, 7],
+          basicSolved: 0,
+          appliedCleared: [],
+          examBest: null
+        },
+        jhs: {
+          subjectCorrect: [0, 0, 0, 0, 0], // 国語, 数学, 理科, 社会, 英語
+          subjectTotal:   [7, 7, 7, 7, 7],
+          basicSolved: 0,
+          appliedCleared: [],
+          examBest: null
+        }
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let radarChartInstance = null;
+
+    // 基礎クイズ用状態
+    let currentQuizFilter = "all";
+    let currentQuizIdx = 0;
+    let quizStreak = 0;
+
+    // 応用演習用状態
+    let selectedAppliedSub = null;
+    let selectedAppliedThemeIdx = null;
+    let currentAppliedQuestions = [];
+    let appliedUserAnswers = {};
+
+    // 定期テスト用状態
+    let examQuestions = [];
+    let examUserAnswers = {};
+
+    // 進化段階テーブル（4段階進化）
+    const EVOLUTION_STAGES = [
+      {
+        stageNum: 1,
+        stageName: "第1形態（タマゴ・見習い期）",
+        minXP: 0,
+        title: "見習いチャレンジャー",
+        desc: "まだ小さな姿だけど、学ぶたびにエネルギーを吸収して成長するよ！"
+      },
+      {
+        stageNum: 2,
+        stageName: "第2形態（成長期）",
+        minXP: 120,
+        title: "ひらめきパートナー",
+        desc: "基礎の力が身につき、耳や角・パーツが進化した！新しい知識をどんどん吸収中。"
+      },
+      {
+        stageNum: 3,
+        stageName: "第3形態（成熟期）",
+        minXP: 350,
+        title: "知識のガーディアン",
+        desc: "応用問題にも立ち向かえる頼もしい姿に進化！背中にオーラと翼が芽生えた。"
+      },
+      {
+        stageNum: 4,
+        stageName: "最終形態（覚醒マスター）",
+        minXP: 750,
+        title: "レジェンド・マスター",
+        desc: "5教科の知恵を極めた究極進化！黄金の輝きをまとい、どんな難問も切り開く！"
+      }
+    ];
+
+    // 定期テスト報酬定義
+    const EXAM_REWARDS = [
+      { id: "badge_wisdom",   minScore: 50,  name: "知恵のスターバッジ", icon: "star",   desc: "50点以上で獲得！胸に輝く星の紋章。" },
+      { id: "shield_courage", minScore: 70,  name: "勇気のクリスタル盾", icon: "shield", desc: "70点以上で獲得！ケアレスミスを防ぐ光の盾。" },
+      { id: "wings_sky",      minScore: 85,  name: "天空のフェザー翼",   icon: "feather",desc: "85点以上で獲得！高みへ羽ばたく白い翼。" },
+      { id: "crown_master",   minScore: 100, name: "満点王者の王冠",     icon: "crown",  desc: "100点満点で獲得！伝説のゴールデン王冠。" }
+    ];
+
+    const SUBJECTS = {
+      elem: ["国語", "算数", "理科", "社会", "英語"],
+      jhs:  ["国語", "数学", "理科", "社会", "英語"]
+    };
+
+    // =========================================================================
+    // 2. 問題データベース（基礎35問×2モード / 応用20テーマ40問×2モード / 定期テスト専用20問×2モード）
+    // =========================================================================
+    const BASIC_QUIZ_DB = {
+      elem: [
+        // 国語 (0) - 7問
+        { subIdx: 0, q: "「雨降って地（　）」の（　）に入る正しい言葉はどれ？", opts: ["固まる", "ぬれる", "かわく", "流れる"], ans: 0, exp: "「雨降って地固まる」は、困ったことやもめごとの後は、かえって以前よりも良い状態になるという意味のことわざです。" },
+        { subIdx: 0, q: "次のうち、反対の意味を表す組み合わせ（対義語）として正しいものはどれ？", opts: ["増加 － 減少", "開始 － 出発", "発見 － 発明", "努力 － 協力"], ans: 0, exp: "「増加（ふえること）」と「減少（へること）」は反対の意味を表す対義語です。" },
+        { subIdx: 0, q: "「ぼくは昨日、図書館で本を借りた。」の主語はどれ？", opts: ["ぼくは", "昨日", "図書館で", "借りた"], ans: 0, exp: "「だれが・何が」にあたる言葉が主語です。「ぼくは」が主語、「借りた」が述語になります。" },
+        { subIdx: 0, q: "「さるも木から（　）」の（　）に入る正しい言葉はどれ？", opts: ["落ちる", "のぼる", "とぶ", "かくす"], ans: 0, exp: "「さるも木から落ちる」は、どんなに得意なことでも、ときには失敗することがあるという意味です。" },
+        { subIdx: 0, q: "同じ読み方をする漢字の使い分けとして正しいものはどれ？「音楽を（　）く」", opts: ["聴（き）く", "利（き）く", "効（き）く", "機（き）く"], ans: 0, exp: "音楽や話を注意深くきくときは「聴く」、たずねるときは「聞く」を使います。" },
+        { subIdx: 0, q: "「美しい花が咲いた。」の「美しい」は、どの言葉（文節）をくわしくしていますか？", opts: ["花が", "咲いた", "花", "ない"], ans: 0, exp: "「どんな花か」をくわしく説明しているので、修飾語「美しい」は「花が」にかかります。" },
+        { subIdx: 0, q: "「犬も歩けば（　）に当たる」の（　）に入る言葉はどれ？", opts: ["ぼう", "いし", "ねこ", "かぜ"], ans: 0, exp: "「犬も歩けば棒に当たる」は、何か行動を起こせば思いがけない幸運に出会うことがある（または災難にあう）という意味です。" },
+        // 算数 (1) - 7問
+        { subIdx: 1, q: "1個120円のりんごを4個買い、1000円札を出しました。おつりはいくら？", opts: ["520円", "480円", "620円", "580円"], ans: 0, exp: "120 × 4 ＝ 480円。1000 － 480 ＝ 520円がおつりになります。" },
+        { subIdx: 1, q: "三角形の3つの角の大きさの和（合計）は何度ですか？", opts: ["180度", "90度", "360度", "270度"], ans: 0, exp: "どんな形の三角形でも、3つの内角をすべて足すと必ず180度になります。" },
+        { subIdx: 1, q: "時速60kmで走る自動車が、2時間30分に進む道のりは何kmですか？", opts: ["150km", "120km", "130km", "180km"], ans: 0, exp: "2時間30分 ＝ 2.5時間。道のり ＝ 速さ × 時間 なので、60 × 2.5 ＝ 150km です。" },
+        { subIdx: 1, q: "3/4 ＋ 1/2 を計算した答えとして正しいものはどれ？", opts: ["1と1/4（5/4）", "4/6", "2/3", "1と1/2"], ans: 0, exp: "通分すると 3/4 ＋ 2/4 ＝ 5/4（1と1/4）になります。" },
+        { subIdx: 1, q: "半径5cmの円の円周の長さは何cmですか？（円周率は3.14とします）", opts: ["31.4cm", "15.7cm", "78.5cm", "25cm"], ans: 0, exp: "円周 ＝ 直径 × 3.14 です。半径5cmなので直径は10cm。10 × 3.14 ＝ 31.4cm になります。" },
+        { subIdx: 1, q: "12と18の最大公約数はいくつですか？", opts: ["6", "3", "36", "2"], ans: 0, exp: "12の約数は(1,2,3,4,6,12)、18の約数は(1,2,3,6,9,18)。共通する一番大きい数は6です。" },
+        { subIdx: 1, q: "底辺8cm、高さ5cmの三角形の面積は何㎠ですか？", opts: ["20㎠", "40㎠", "13㎠", "80㎠"], ans: 0, exp: "三角形の面積 ＝ 底辺 × 高さ ÷ 2 ＝ 8 × 5 ÷ 2 ＝ 20㎠ です。" },
+        // 理科 (2) - 7問
+        { subIdx: 2, q: "植物の葉に日光が当たると、葉の中に作られる養分（デンプン）を調べる薬品はどれ？", opts: ["ヨウ素液", "石灰水", "リトマス紙", "BTB液"], ans: 0, exp: "ヨウ素液はデンプンに反応して「青むらさき色」に変化します。" },
+        { subIdx: 2, q: "水がふっとうして水蒸気になる温度（1気圧のもと）は約何度ですか？", opts: ["100℃", "0℃", "50℃", "80℃"], ans: 0, exp: "水は0℃でこおり始め、100℃でふっとうして気体（水蒸気）になります。" },
+        { subIdx: 2, q: "昆虫の体のつくりで、あしは何本生えていますか？", opts: ["6本", "4本", "8本", "10本"], ans: 0, exp: "昆虫の体は「頭・むね・はら」の3つに分かれ、むねから6本のあしが生えています（クモは8本なので昆虫ではありません）。" },
+        { subIdx: 2, q: "太陽は1日のうち、どの方角からのぼってどの方角へしずみますか？", opts: ["東からのぼり、西へしずむ", "西からのぼり、東へしずむ", "南からのぼり、北へしずむ", "北からのぼり、南へしずむ"], ans: 0, exp: "太陽は東の空からのぼり、昼ごろ南の空を高く通り、西の空へしずみます。" },
+        { subIdx: 2, q: "乾電池2個を「直列つなぎ」にすると、1個のときと比べて豆電球の明るさはどうなる？", opts: ["明るくなる", "変わらない", "暗くなる", "消えてしまう"], ans: 0, exp: "直列つなぎは電池2個分のパワー（電圧）で電流を流すため、豆電球は明るくなります。" },
+        { subIdx: 2, q: "魚が水中で呼吸するために使っている器官はどこですか？", opts: ["えら", "はい", "ひれ", "うろこ"], ans: 0, exp: "メダカなどの魚は、口から水を取りこみ「えら」で水中の酸素を取り入れて呼吸しています。" },
+        { subIdx: 2, q: "鉄やアルミニウムなどの金属を熱したとき、熱はどのように伝わりますか？", opts: ["熱した部分から近いところへ順々に伝わる", "全体が一瞬で同じ温度になる", "まったく伝わらない", "下から上へだけ伝わる"], ans: 0, exp: "金属は熱した場所から、まわりの部分へとじわじわ順番に熱が伝わっていきます（伝導）。" },
+        // 社会 (3) - 7問
+        { subIdx: 3, q: "日本の都道府県の中で、面積がいちばん広いのはどこですか？", opts: ["北海道", "岩手県", "長野県", "新潟県"], ans: 0, exp: "北海道は日本の総面積の約22％を占める、もっとも広い都道府県です。" },
+        { subIdx: 3, q: "日本国憲法の3つの基本原理は「国民主権」「基本的人権の尊重」と、あと1つは何？", opts: ["平和主義", "三権分立", "地方自治", "義務教育"], ans: 0, exp: "日本国憲法の3大原則は「国民主権」「基本的人権の尊重」「平和主義」です。" },
+        { subIdx: 3, q: "江戸幕府を開いた初代将軍はだれですか？", opts: ["徳川家康", "織田信長", "豊臣秀吉", "源頼朝"], ans: 0, exp: "1603年に徳川家康が征夷大将軍に任命され、江戸幕府を開きました。" },
+        { subIdx: 3, q: "日本でいちばん長い川は次のうちどれですか？", opts: ["信濃川", "利根川", "石狩川", "四万十川"], ans: 0, exp: "長野県から新潟県を通って日本海にそそぐ「信濃川（長さ367km）」が日本一長い川です。" },
+        { subIdx: 3, q: "火縄銃（鉄砲）が日本に初めて伝えられた場所はどこですか？", opts: ["種子島", "出島", "沖縄本島", "佐渡島"], ans: 0, exp: "1543年、ポルトガル人が乗った船が鹿児島県の種子島に漂着し、鉄砲が伝えられました。" },
+        { subIdx: 3, q: "日本の国会は「衆議院」と、もう1つは何という議院で成り立っていますか？", opts: ["参議院", "貴族院", "最高裁判所", "内閣府"], ans: 0, exp: "日本の国会は「衆議院」と「参議院」の二院制をとっています。" },
+        { subIdx: 3, q: "米づくりがさかんな「庄内平野」や「越後平野」があるのは日本のどの地域ですか？", opts: ["東北・北陸地方（日本海側）", "四国地方", "九州地方南部", "沖縄地方"], ans: 0, exp: "雪どけ水や大きな川にめぐまれた東北・北陸地方の平野では稲作がとてもさかんです。" },
+        // 英語 (4) - 7問
+        { subIdx: 4, q: "「私はテニスをするのが好きです。」を英語で表すとどれ？", opts: ["I like playing tennis.", "I play tennis yesterday.", "I am a tennis.", "Do you like tennis?"], ans: 0, exp: "「～することが好き」は I like ～ing で表します。" },
+        { subIdx: 4, q: "「水曜日」を表す英単語はどれですか？", opts: ["Wednesday", "Tuesday", "Thursday", "Saturday"], ans: 0, exp: "Wednesday（ウェンズデイ）が水曜日です。Tuesdayは火曜日、Thursdayは木曜日です。" },
+        { subIdx: 4, q: "「What time is it now?」と聞かれたときの正しい答え方はどれ？", opts: ["It's seven thirty.", "I'm fine, thank you.", "Yes, it is.", "I'm from Japan."], ans: 0, exp: "「今何時ですか？」という質問なので、「7時30分です（It's seven thirty.）」と時刻を答えます。" },
+        { subIdx: 4, q: "「あなたはピアノをひくことができますか？」を英語で表すとどれ？", opts: ["Can you play the piano?", "Do you play piano yesterday?", "Are you piano?", "What is piano?"], ans: 0, exp: "「～できますか？」とたずねるときは Can you ～? を使います。楽器の前には the をつけます。" },
+        { subIdx: 4, q: "「8月」を表す英単語はどれですか？", opts: ["August", "April", "October", "January"], ans: 0, exp: "August（オーガスト）が8月です。Aprilは4月、Octoberは10月、Januaryは1月です。" },
+        { subIdx: 4, q: "「How many apples do you have?」と聞かれたときの正しい答え方はどれ？", opts: ["I have three apples.", "It is red.", "Yes, I am.", "At the park."], ans: 0, exp: "How many ～? は「いくつ（何個）持っていますか？」という数をたずねる表現です。" },
+        { subIdx: 4, q: "「おなかがすきました。」を表す英語表現はどれですか？", opts: ["I'm hungry.", "I'm sleepy.", "I'm happy.", "I'm cold."], ans: 0, exp: "hungry（ハングリー）は「おなかがすいた」、sleepy は「ねむい」という意味です。" }
+      ],
+      jhs: [
+        // 国語 (0) - 7問
+        { subIdx: 0, q: "『枕草子』の冒頭「春はあけぼの。やうやう白くなりゆく山ぎは…」の筆者として正しい人物は？", opts: ["清少納言", "紫式部", "鴨長明", "吉田兼好"], ans: 0, exp: "『枕草子』は平安時代に清少納言が書いた随筆です。紫式部は『源氏物語』の作者です。" },
+        { subIdx: 0, q: "「彼はまるで風のように走った。」で使われている表現技法（修辞法）はどれ？", opts: ["直喩（比喩）", "擬人法", "倒置法", "体言止め"], ans: 0, exp: "「～のように」「～みたいだ」を使ってたとえる表現技法を直喩（ちょくゆ）といいます。" },
+        { subIdx: 0, q: "次の漢字の読みとして正しいものはどれ？『矛盾』", opts: ["むじゅん", "むとん", "ぼじゅん", "ほこたて"], ans: 0, exp: "『矛盾（むじゅん）』は、つじつまが合わないことを意味する故事成語由来の熟語です。" },
+        { subIdx: 0, q: "動詞「書く」の未然形（「～ない」に続く形）はどれですか？", opts: ["書か", "書き", "書く", "書け"], ans: 0, exp: "五段活用動詞「書く」は「書か（ない）・書き（ます）・書く・書く（とき）・書け（ば）・書け」と活用します。" },
+        { subIdx: 0, q: "『竹取物語』の冒頭「今は昔、竹取の翁といふものありけり。」の「けり」の意味として適切なものは？", opts: ["過去・詠嘆（～たそうだ）", "打消（～ない）", "推量（～だろう）", "禁止（～するな）"], ans: 0, exp: "助動詞「けり」は物語の冒頭などで過去や伝聞・詠嘆（～たということだ）を表します。" },
+        { subIdx: 0, q: "次の熟語の構成として「同じような意味の漢字を重ねたもの」はどれ？", opts: ["岩石", "読書", "高低", "頭痛"], ans: 0, exp: "「岩」も「石」も同じような意味の漢字です。「高低」は反対の意味、「読書」は動詞＋目的語の関係です。" },
+        { subIdx: 0, q: "人間以外のものを人間にたとえて表現する修辞法（「花が笑う」など）はどれ？", opts: ["擬人法", "体言止め", "反復法", "倒置法"], ans: 0, exp: "人間でないものを人のように表現する技法を擬人法といいます。" },
+        // 数学 (1) - 7問
+        { subIdx: 1, q: "方程式 3x - 7 = 2x + 5 の解（xの値）を求めなさい。", opts: ["x = 12", "x = -2", "x = 2", "x = -12"], ans: 0, exp: "文字の項を左辺、数の項を右辺に移項すると 3x - 2x = 5 + 7 より x = 12 となります。" },
+        { subIdx: 1, q: "(-3)² - (-2 × 4) を計算した結果として正しいものはどれ？", opts: ["17", "-1", "1", "-17"], ans: 0, exp: "(-3)² = +9、(-2 × 4) = -8。よって 9 - (-8) = 9 + 8 = 17 になります。" },
+        { subIdx: 1, q: "1次関数 y = -2x + 6 について、xの値が1から4まで増加したときのyの増加量は？", opts: ["-6", "6", "-2", "-8"], ans: 0, exp: "変化の割合は -2。xの増加量は 4 - 1 = 3 なので、yの増加量 ＝ (-2) × 3 ＝ -6 です。" },
+        { subIdx: 1, q: "x² - 5x + 6 を因数分解した式として正しいものはどれ？", opts: ["(x - 2)(x - 3)", "(x + 2)(x + 3)", "(x - 1)(x - 6)", "(x + 1)(x - 6)"], ans: 0, exp: "足して -5、かけて +6 になる2つの数は -2 と -3 です。" },
+        { subIdx: 1, q: "√18 ＋ √8 を簡単にした答えとして正しいものはどれ？", opts: ["5√2", "√26", "6√2", "13√2"], ans: 0, exp: "√18 = 3√2、√8 = 2√2 なので、3√2 + 2√2 = 5√2 となります。" },
+        { subIdx: 1, q: "2個のさいころを同時に投げるとき、出る目の和が 7 になる確率はいくらですか？", opts: ["1/6", "1/12", "5/36", "7/36"], ans: 0, exp: "全36通りのうち和が7になるのは (1,6)(2,5)(3,4)(4,3)(5,2)(6,1) の6通り。6/36 ＝ 1/6 です。" },
+        { subIdx: 1, q: "直角三角形で、直角をはさむ2辺の長さが 3cm と 4cm のとき、斜辺の長さは何cm？", opts: ["5cm", "7cm", "6cm", "25cm"], ans: 0, exp: "三平方の定理より 3² + 4² = 9 + 16 = 25。斜辺の長さは √25 = 5cm です。" },
+        // 理科 (2) - 7問
+        { subIdx: 2, q: "炭酸水素ナトリウムを加熱したときに発生する、石灰水を白くにごらせる気体はどれ？", opts: ["二酸化炭素", "水素", "酸素", "アンモニア"], ans: 0, exp: "炭酸水素ナトリウムを熱分解すると、炭酸ナトリウム・水・二酸化炭素に分かれます。" },
+        { subIdx: 2, q: "電流の大きさを測る「電流計」を回路につなぐときの正しいつなぎ方はどれ？", opts: ["測りたい部分に直列につなぐ", "測りたい部分に並列につなぐ", "電源に直接つなぐ", "プラス端子とマイナス端子を逆につなぐ"], ans: 0, exp: "電流計は直列つなぎ、電圧計は並列つなぎにします。また、最初は一番大きいマイナス端子（5Aなど）からつなぎます。" },
+        { subIdx: 2, q: "地震が発生したとき、はじめに届く小さなゆれ（初期微動）を起こす波を何というか？", opts: ["P波", "S波", "表面波", "津波"], ans: 0, exp: "速く伝わるP波（Primary wave）が初期微動を起こし、遅れて伝わるS波（Secondary wave）が主要動を起こします。" },
+        { subIdx: 2, q: "植物の細胞にだけ見られ、光合成を行う緑色の粒を何というか？", opts: ["葉緑体", "核", "液胞", "細胞膜"], ans: 0, exp: "植物細胞には動物細胞にない「細胞壁」「葉緑体」「発達した液胞」があります。" },
+        { subIdx: 2, q: "6Ωの抵抗に 3V の電圧を加えたとき、回路に流れる電流の大きさは何Aですか？", opts: ["0.5 A", "2.0 A", "18 A", "3.0 A"], ans: 0, exp: "オームの法則：電流(A) ＝ 電圧(V) ÷ 抵抗(Ω) ＝ 3 ÷ 6 ＝ 0.5A です。" },
+        { subIdx: 2, q: "塩酸（HCl）と水酸化ナトリウム水溶液（NaOH）を混ぜたときにできる塩（えん）の化学式は？", opts: ["NaCl", "H2O", "CO2", "Na2CO3"], ans: 0, exp: "酸とアルカリの中和反応により、水（H2O）と塩化ナトリウム（NaCl：食塩）ができます。" },
+        { subIdx: 2, q: "日本の天気で、春や秋に西から東へ移動性高気圧と低気圧が交互に通る原因となる風は？", opts: ["偏西風", "季節風", "貿易風", "海陸風"], ans: 0, exp: "日本付近の上空では1年中西から東へ「偏西風」が吹いているため、天気も西から東へ変化します。" },
+        // 社会 (3) - 7問
+        { subIdx: 3, q: "1192年（または1185年）に鎌倉幕府を開き、御恩と奉公による封建制度を築いた人物は？", opts: ["源頼朝", "足利尊氏", "北条時宗", "平清盛"], ans: 0, exp: "源頼朝は守護・地頭を設置し、武士による最初の本格的政権である鎌倉幕府を開きました。" },
+        { subIdx: 3, q: "日本の国会が「国権の最高機関」であり「唯一の立法機関」であると定められている理由は？", opts: ["国民の選挙で選ばれた代表者で構成されているから", "内閣総理大臣がすべての法律を決めるから", "最高裁判所の裁判官が国会にいるから", "都道府県知事が集まって会議をするから"], ans: 0, exp: "主権者である国民から直接選挙で選ばれた議員で構成されるため、国権の最高機関とされています。" },
+        { subIdx: 3, q: "世界の経度0度の基準となっている「本初子午線」が通っている都市はどこか？", opts: ["ロンドン", "パリ", "ニューヨーク", "東京"], ans: 0, exp: "イギリスのロンドン（旧グリニッジ天文台）を通る経線が経度0度の本初子午線です。" },
+        { subIdx: 3, q: "645年に中大兄皇子と中臣鎌足が蘇我氏を倒して始めた政治改革を何というか？", opts: ["大化の改新", "建武の新政", "享保の改革", "明治維新"], ans: 0, exp: "645年の大化の改新により、土地や人民を国家が直接支配する公地公民制が目指されました。" },
+        { subIdx: 3, q: "商品の価格が「需要量」と「供給量」が一致するところで決まる価格を何というか？", opts: ["均衡価格", "独占価格", "公共料金", "定価"], ans: 0, exp: "買いたい量（需要）と売りたい量（供給）が釣り合う点の価格を均衡価格といいます。" },
+        { subIdx: 3, q: "聖徳太子が役人の心構えを示し、「和を以て貴しと為す」で始まるきまりはどれ？", opts: ["十七条の憲法", "冠位十二階", "御成敗式目", "武家諸法度"], ans: 0, exp: "604年に聖徳太子が制定した十七条の憲法は、豪族たちに天皇中心の政治への協力を求めました。" },
+        { subIdx: 3, q: "地球温暖化の原因となる温室効果ガスの中で、もっとも割合が大きい気体はどれか？", opts: ["二酸化炭素", "酸素", "窒素", "アルゴン"], ans: 0, exp: "化石燃料の燃焼などにより増加している二酸化炭素（CO2）が地球温暖化の主な原因です。" },
+        // 英語 (4) - 7問
+        { subIdx: 4, q: "「彼女はその手紙をすでに書いてしまいました。」（現在完了形）の正しい英文はどれ？", opts: ["She has already written the letter.", "She have already wrote the letter.", "She is already writing the letter.", "She already writes the letter."], ans: 0, exp: "主語がShe（三人称単数）なので has を使い、write の過去分詞 written を続けます。" },
+        { subIdx: 4, q: "「この本は多くの人々に読まれています。」（受け身・受動態）の正しい形はどれ？", opts: ["This book is read by many people.", "This book reads by many people.", "This book was reading by many people.", "Many people is read this book."], ans: 0, exp: "受動態は「be動詞 + 過去分詞 + by ～」で表します。read の過去分詞は read（レッド）です。" },
+        { subIdx: 4, q: "「もし明日晴れなら、私たちは公園へ行きます。」を表す正しい接続詞はどれ？", opts: ["If it is sunny tomorrow, we will go to the park.", "Because it is sunny tomorrow, we go.", "When it was sunny tomorrow, we went.", "That it is sunny tomorrow, we go."], ans: 0, exp: "「もし～ならば」は接続詞 if を使います。時や条件を表す副詞節の中では未来のことでも現在形（is）を使います。" },
+        { subIdx: 4, q: "「私は東京に住んでいる男の子を知っています。」（関係代名詞 who）の正しい文はどれ？", opts: ["I know a boy who lives in Tokyo.", "I know a boy which lives in Tokyo.", "I know a boy who live in Tokyo.", "I know a boy whom living in Tokyo."], ans: 0, exp: "先行詞が人（a boy）で単数なので関係代名詞 who を使い、動詞には三単現の s をつけて lives とします。" },
+        { subIdx: 4, q: "「彼は昨日、とても忙しかったですか？」と過去形でたずねる文はどれ？", opts: ["Was he very busy yesterday?", "Did he very busy yesterday?", "Is he very busy yesterday?", "Were he very busy yesterday?"], ans: 0, exp: "busy は形容詞なので be動詞の過去形（he には Was）を文頭に出して疑問文を作ります。" },
+        { subIdx: 4, q: "「私は宿題を終えたところです。」（現在完了・完了用法）で「ちょうど～したところ」を表す副詞は？", opts: ["just", "yet", "ever", "since"], ans: 0, exp: "I have just finished my homework. のように、just を過去分詞の前に置きます。" },
+        { subIdx: 4, q: "「向こうを走っているあの少女は私の妹です。」（現在分詞の修飾）を表す正しい英語はどれ？", opts: ["The girl running over there is my sister.", "The girl runs over there is my sister.", "The running over there girl is my sister.", "The girl ran over there is my sister."], ans: 0, exp: "2語以上の句（running over there）で名詞を修飾するときは、後ろから修飾（後置修飾）します。" }
+      ]
+    };
+
+    // 応用・思考力シナリオ演習（各モード 5教科×4テーマ = 20テーマ・全40問）
+    const APPLIED_SCENARIO_DB = {
+      elem: {
+        0: {
+          subName: "国語", icon: "book",
+          themes: [
+            {
+              title: "テーマ1：説明文の要旨と接続語の読み取り",
+              desc: "【文章メモ】\n「ロボットは人間の代わりに危険な場所で働くことができます。（ ア ）、人間の気持ちをくみ取ってやさしく声をかけることはまだ苦手です。つまり、ロボットと人間がそれぞれの得意なことを生かして協力することが大切なのです。」",
+              questions: [
+                { text: "問1：（ ア ）に入るもっとも適切な接続語はどれ？", correct: "しかし", distractors: ["だから", "たとえば", "そのうえ"], exp: "前の文（できること）と後ろの文（苦手なこと）で反対の内容をつないでいるので「しかし」が入ります。" },
+                { text: "問2：筆者がこの文章でいちばん伝えたいこと（要旨）はどれ？", correct: "ロボットと人間が互いの長所を生かして協力すべきだということ。", distractors: ["ロボットは危険な場所で働くべきではないということ。", "ロボットはいずれ人間と同じ気持ちを持つようになること。"], exp: "「つまり、～」の後ろに筆者のいちばん伝えたいまとめが書かれています。" }
+              ]
+            },
+            {
+              title: "テーマ2：手紙・敬語と場面に合わせた言葉づかい",
+              desc: "【場面】\n社会科見学でお世話になった工場の工場長さんへ、クラス代表でお礼の手紙を書くことになりました。",
+              questions: [
+                { text: "問1：「工場を見せてくれてありがとう」をていねいな敬語に直すとどれ？", correct: "工場を見学させていただき、ありがとうございました。", distractors: ["工場を見てあげて、ありがとうございました。", "工場をご覧になっていただき、ありがとう。"], exp: "自分がさせてもらう行動には謙譲語「～させていただく」を使うのが適切です。" },
+                { text: "問2：手紙の最初に書く「拝啓（はいけい）」とセットで最後に書く結びの言葉は？", correct: "敬具（けいぐ）", distractors: ["以上（いじょう）", "さようなら", "失礼（しつれい）"], exp: "手紙の頭語「拝啓」には、結語「敬具」を対応させて書きます。" }
+              ]
+            },
+            {
+              title: "テーマ3：物語文の心情変化と情景描写",
+              desc: "【物語メモ】\n「リレーのバトンを落としてしまった朝、空はどんよりと曇っていた。けれど、クラスの仲間が『ドンマイ！次があるよ』と肩をたたいてくれた瞬間、雲の切れ間からまぶしい光がさしこんできた。」",
+              questions: [
+                { text: "問1：「雲の切れ間からまぶしい光がさしこんできた」という天気の変化は、主人公のどんな気持ちを表していますか？", correct: "落ちこんでいた気持ちが晴れ、前向きな元気を取りもどした気持ち。", distractors: ["雨がふりそうで早く家に帰りたい気持ち。", "仲間に声をかけられて恥ずかしくなった気持ち。"], exp: "物語文では、空や天気などの自然のようす（情景描写）が登場人物の心の変化と重ねて描かれます。" },
+                { text: "問2：主人公の気持ちが変化した直接のきっかけは何ですか？", correct: "クラスの仲間が励ましの言葉をかけて肩をたたいてくれたこと。", distractors: ["太陽が急に出てきてあたたかくなったこと。", "リレーで1位になって優勝したこと。"], exp: "仲間のやさしい声かけが心の支えになっています。" }
+              ]
+            },
+            {
+              title: "テーマ4：話し合いの司会進行と意見のまとめ方",
+              desc: "【学級会メモ】\n文化祭の出し物について「劇をやりたい」「迷路をやりたい」の2つの意見が出ました。司会のユイさんは両方の意見のよいところを整理しようとしています。",
+              questions: [
+                { text: "問1：司会として意見をまとめる発言でもっとも適切なものはどれ？", correct: "劇はみんなで協力でき、迷路はお客さんが楽しめます。両方の良さを生かせる工夫を考えましょう。", distractors: ["迷路は準備が大変なので、劇に決めてしまいましょう。", "意見が分かれたので、今日の話し合いは中止にします。"], exp: "司会は自分の好みで決めつけず、双方の賛成理由（メリット）を整理して合意形成をうながします。" },
+                { text: "問2：話し合いで他人の意見に反対するときに気をつけるべきマナーはどれ？", correct: "相手の意見の良い点を認めたうえで、理由をそえて自分の考えを伝える。", distractors: ["大きな声で「それはぜったいダメだ」と言い切る。", "黙って下を向き、あとで文句を言う。"], exp: "相手を否定するのではなく、理由と代案を伝えることで建設的な話し合いになります。" }
+              ]
+            }
+          ]
+        },
+        1: {
+          subName: "算数", icon: "calculator",
+          themes: [
+            {
+              title: "テーマ1：割合と割引の買い物シミュレーション",
+              desc: "【買い物メモ】\n定価2,000円のバックパックが、タイムセールで「20％引き」になっています。さらに、レジでクーポンを使うと「割引後のねだんから100円引き」になります。",
+              questions: [
+                { text: "問1：まず「20％引き」になったときのねだんはいくらですか？", correct: "1,600円", distractors: ["1,800円", "400円", "1,500円"], exp: "20％引きは定価の80％（0.8倍）なので、2000 × 0.8 ＝ 1,600円です。" },
+                { text: "問2：クーポンを使ったあと、2,000円を出したときのおつりはいくら？", correct: "500円", distractors: ["400円", "300円", "600円"], exp: "1,600円からさらに100円引きで代金は1,500円。2,000 － 1,500 ＝ 500円がおつりです。" }
+              ]
+            },
+            {
+              title: "テーマ2：複合図形の面積と工夫した求め方",
+              desc: "【図形の条件】\nたて10cm、横12cmの長方形の紙のすみから、たて4cm、横5cmの小さな長方形を切り取りました。",
+              questions: [
+                { text: "問1：残ったL字型の紙の面積は何㎠ですか？", correct: "100㎠", distractors: ["120㎠", "80㎠", "110㎠"], exp: "全体の面積 10×12＝120㎠ から、切り取った部分 4×5＝20㎠ を引くと 100㎠ になります。" },
+                { text: "問2：このL字型のまわりの長さ（周の長さ）は、切り取る前と比べてどうなりましたか？", correct: "変わらない（44cmのまま）", distractors: ["18cm短くなった", "9cm短くなった", "18cm長くなった"], exp: "角を切り取った場合、へこんだ辺を移動させると元の長方形の周の長さとぴったり同じになります。" }
+              ]
+            },
+            {
+              title: "テーマ3：平均とデータ分析（テストの目標点）",
+              desc: "【テスト記録】\nハルカさんはこれまでの算数のテスト4回で、75点、80点、85点、80点をとりました。次の5回目のテストで5回の平均点を82点にしたいと考えています。",
+              questions: [
+                { text: "問1：これまでの4回のテストの平均点は何点ですか？", correct: "80点", distractors: ["82点", "78点", "85点"], exp: "(75 + 80 + 85 + 80) ÷ 4 ＝ 320 ÷ 4 ＝ 80点です。" },
+                { text: "問2：5回の平均点を82点にするには、次の5回目のテストで何点とる必要がありますか？", correct: "90点", distractors: ["82点", "85点", "95点"], exp: "5回の合計目標は 82 × 5 ＝ 410点。これまでの合計320点を引くと、410 － 320 ＝ 90点が必要です。" }
+              ]
+            },
+            {
+              title: "テーマ4：立体の体積と水の深さの変化",
+              desc: "【水そう実験】\nたて20cm、横30cm、高さ25cmの直方体の水そうに、水を 9,000㎤ 入れました。（1L ＝ 1,000㎤）",
+              questions: [
+                { text: "問1：このとき水そうに入った水の深さは何cmですか？", correct: "15cm", distractors: ["10cm", "20cm", "18cm"], exp: "底面積は 20 × 30 ＝ 600㎠。深さ ＝ 体積 ÷ 底面積 ＝ 9,000 ÷ 600 ＝ 15cm です。" },
+                { text: "問2：この水そうを満水（高さ25cm）にするには、あと何L（リットル）の水を入れればよいですか？", correct: "6 L", distractors: ["6,000 L", "9 L", "15 L"], exp: "満水の体積は 20×30×25 ＝ 15,000㎤。あと 6,000㎤ ＝ 6L 必要です。" }
+              ]
+            }
+          ]
+        },
+        2: {
+          subName: "理科", icon: "flask-conical",
+          themes: [
+            {
+              title: "テーマ1：ふりこのきまりと実験条件の制御",
+              desc: "【実験記録】\nふりこが1往復する時間を調べるため、①ふりこの長さ25cm・おもりの重さ20g・ふれはば10度で実験したところ、1往復1.0秒でした。",
+              questions: [
+                { text: "問1：次に「おもりの重さだけを40g（2倍）」に変えると、1往復する時間はどうなる？", correct: "変わらない（1.0秒のまま）", distractors: ["2倍の2.0秒になる", "半分の0.5秒になる"], exp: "ふりこの1往復する時間は「ふりこの長さ」だけで決まり、おもりの重さやふれはばを変えても変わりません。" },
+                { text: "問2：1往復する時間を「2.0秒（2倍）」にしたいとき、ふりこの長さは何cmにすればよい？", correct: "100cm（4倍）", distractors: ["50cm（2倍）", "200cm（8倍）"], exp: "1往復する時間を2倍にするには、ふりこの長さを 2×2＝4倍（100cm）にする必要があります。" }
+              ]
+            },
+            {
+              title: "テーマ2：水溶液の性質を見分ける実験",
+              desc: "【実験メモ】\n見た目が同じ無色透明な3つの水溶液A・B・C（食塩水・炭酸水・うすい塩酸）があります。それぞれを蒸発皿にとって熱しました。",
+              questions: [
+                { text: "問1：水を蒸発させたあと、皿に白い固体が残ったのはどの水溶液？", correct: "A（食塩水）", distractors: ["B（炭酸水）", "C（うすい塩酸）"], exp: "食塩水は固体（食塩）がとけているので白い結晶が残ります。炭酸水や塩酸は気体がとけているので何も残りません。" },
+                { text: "問2：アルミニウムはくを入れると、あわを出してとかす性質があるのはどれ？", correct: "C（うすい塩酸）", distractors: ["A（食塩水）", "B（炭酸水）"], exp: "うすい塩酸は金属（アルミニウムや鉄）をとかして水素のあわを発生させます。" }
+              ]
+            },
+            {
+              title: "テーマ3：てこのつり合いと支点・力点・作用点",
+              desc: "【実験装置】\nてんびんのうでの左がわの「支点から20cm」のところに、30gのおもりを1個つるしました。",
+              questions: [
+                { text: "問1：右がわの「支点から30cm」のところにおもりをつるして水平につり合わせるには、何gのおもりが必要？", correct: "20g", distractors: ["30g", "45g", "10g"], exp: "左のうでの力（20cm × 30g ＝ 600）と右のうでの力（30cm × ？g）が等しくなるときつり合うので、600 ÷ 30 ＝ 20g です。" },
+                { text: "問2：重い石を小さな力で持ち上げたいとき、てこの「支点」はどこに置くのがよいですか？", correct: "作用点（石）にできるだけ近い位置に置く", distractors: ["力点（手をかける場所）にできるだけ近い位置に置く", "どこに置いても必要な力は変わらない"], exp: "支点から作用点までの距離を短くし、支点から力点までの距離を長くすると小さな力で持ち上げられます。" }
+              ]
+            },
+            {
+              title: "テーマ4：ものの燃え方と気体のはたらき",
+              desc: "【燃焼実験】\n集気びんの中に火のついたろうそくを入れ、ふたをするとしばらくして火が消えました。",
+              questions: [
+                { text: "問1：火が消えたあと、びんの中の気体に石灰水を入れてふると白くにごりました。何という気体が増えましたか？", correct: "二酸化炭素", distractors: ["酸素", "ちっ素", "水蒸気"], exp: "ろうそく（木や油などの有機物）が燃えると、酸素が使われて二酸化炭素が発生します。" },
+                { text: "問2：びんの中でろうそくを燃やし続けるために必要な空気の流れはどれ？", correct: "下から新しい空気が入り、上からあたたまった空気が出ていく流れ", distractors: ["びんの口をぴったり密閉する", "上だけをふさいで下もふさぐ"], exp: "酸素をふくむ新鮮な空気が下から入り、燃えたあとの空気が上から抜けることで燃え続けます。" }
+              ]
+            }
+          ]
+        },
+        3: {
+          subName: "社会", icon: "globe",
+          themes: [
+            {
+              title: "テーマ1：日本の工業地帯と貿易の特色",
+              desc: "【資料データ】\n日本の四大工業地帯のうち、愛知県・静岡県を中心に広がり、自動車などの「機械工業」の割合がとくに高い工業地帯があります。",
+              questions: [
+                { text: "問1：この工業地帯の名前はどれですか？", correct: "中京工業地帯", distractors: ["京浜工業地帯", "阪神工業地帯", "北九州工業地帯"], exp: "名古屋市を中心に愛知県・三重県・岐阜県などに広がる中京工業地帯は、製造品出荷額が日本一です。" },
+                { text: "問2：自動車工場が海外や港の近くに工場を建てる理由としてもっとも適切なものは？", correct: "部品の輸入や完成した自動車の輸出に便利だから。", distractors: ["雪がたくさん降って涼しいから。", "近くに大きな山があって材料がとれるから。"], exp: "原料の輸入や製品の輸出を効率よく行うため、多くの工業地帯は太平洋側の港沿い（太平洋ベルト）に発達しました。" }
+              ]
+            },
+            {
+              title: "テーマ2：地図記号と防災・ハザードマップの活用",
+              desc: "【地域学習】\n町のハザードマップを見て、川の近くにある避難場所（小・中学校）と、そこに集まる危険箇所を確認しています。",
+              questions: [
+                { text: "問1：地図記号で「文」を丸で囲んだ記号が表している施設はどれ？", correct: "高等学校（高校）", distractors: ["小学校・中学校", "市役所", "郵便局"], exp: "「文」だけは小・中学校、丸で囲んだ「文」は高等学校を表します。" },
+                { text: "問2：大雨で川の水があふれそうなとき、ハザードマップで真っ先に確認すべきことは？", correct: "浸水する深さ（エリア）と、安全に歩ける避難経路・避難場所。", distractors: ["近くのコンビニのお菓子のねだん。", "川で釣れる魚の種類。"], exp: "自分の家や通学路の浸水想定区域と、水につかる前に移動できる安全な避難ルートを確認することが命を守ります。" }
+              ]
+            },
+            {
+              title: "テーマ3：日本の食料自給率と農業の工夫",
+              desc: "【農業資料】\n日本の食料自給率（カロリーベース）は約38％前後で、多くの食料を外国からの輸入にたよっています。一方、北海道や東北では大規模農業が行われています。",
+              questions: [
+                { text: "問1：冷涼な気候を生かして、夏でもレタスやキャベツなどをつくる「高冷地農業」がさかんな県はどれ？", correct: "長野県（野辺山原など）", distractors: ["沖縄県", "大阪府", "香川県"], exp: "標高が高く夏でも涼しい長野県などでは、出荷時期をずらして高く売る高冷地農業がさかんです。" },
+                { text: "問2：日本の農業で課題となっている「後継者不足・高齢化」を解決するための新しい取り組みはどれ？", correct: "ドローンやGPSトラクターを使ったスマート農業の導入", distractors: ["すべての田んぼをなくして輸入だけにする", "農作業をすべて手作業にもどす"], exp: "ICTやロボット技術を活用したスマート農業により、少ない人手でも効率よく農作物を作れるよう工夫されています。" }
+              ]
+            },
+            {
+              title: "テーマ4：戦国時代から天下統一への歩み",
+              desc: "【歴史年表】\n織田信長・豊臣秀吉・徳川家康の3人の武将は、戦国時代の世の中を統一し、新しい時代のしくみを作りました。",
+              questions: [
+                { text: "問1：豊臣秀吉が全国の田畑の広さや収穫量を正確に調べるために行った政策はどれ？", correct: "太閤検地（たいこうけんち）", distractors: ["刀狩（かたながり）", "楽市・楽座", "参勤交代"], exp: "太閤検地によりものさしやますを統一し、農民が納める年貢の基準をはっきりさせました。" },
+                { text: "問2：江戸幕府が3代将軍・徳川家光のときに完成させた、大名を1年おきに江戸と領地に行き来させる制度は？", correct: "参勤交代（さんきんこうたい）", distractors: ["鎖国（さこく）", "五人組", "御恩と奉公"], exp: "参勤交代によって大名に大きな費用を使わせ、幕府に反抗する力を弱めました。" }
+              ]
+            }
+          ]
+        },
+        4: {
+          subName: "英語", icon: "languages",
+          themes: [
+            {
+              title: "テーマ1：道案内と施設を表す英語表現",
+              desc: "【会話シーン】\n外国人旅行者：Excuse me. Where is the station?（すみません、駅はどこですか？）\nあなた：Go straight for two blocks, and turn left.（2ブロックまっすぐ進んで、左に曲がってください。）",
+              questions: [
+                { text: "問1：「turn left」はどちらに曲がるという意味ですか？", correct: "左に曲がる", distractors: ["右に曲がる", "後ろにもどる", "まっすぐ進む"], exp: "left は「左」、right は「右」、go straight は「まっすぐ進む」です。" },
+                { text: "問2：旅行者が「Thank you very much!」と言ったときの自然な返答はどれ？", correct: "You're welcome.", distractors: ["See you tomorrow.", "I'm hungry.", "Good night."], exp: "「ありがとう」に対する「どういたしまして」は You're welcome. を使います。" }
+              ]
+            },
+            {
+              title: "テーマ2：自己紹介スピーチと将来の夢",
+              desc: "【スピーチ原稿】\nHello, everyone. My name is Ken. I like science very much. I want to be a doctor in the future.",
+              questions: [
+                { text: "問1：Kenくんが「とても好き」と言っている教科はどれ？", correct: "理科（science）", distractors: ["算数（math）", "音楽（music）", "体育（P.E.）"], exp: "science は「理科・科学」を表す単語です。" },
+                { text: "問2：「I want to be a doctor in the future.」の意味として正しいものは？", correct: "私は将来、医者になりたいです。", distractors: ["私は昨日、病院へ行きました。", "私の父は医者です。"], exp: "want to be ～ で「～になりたい」、in the future で「将来」という意味になります。" }
+              ]
+            },
+            {
+              title: "テーマ3：夏休みの思い出（過去形の表現）",
+              desc: "【日記メモ】\nI went to Okinawa last summer. I swam in the blue sea and ate delicious mango ice cream. It was very fun!",
+              questions: [
+                { text: "問1：「I swam in the blue sea」で、作者は青い海で何をしましたか？", correct: "泳いだ（swimの過去形）", distractors: ["走った", "釣りをした", "寝ていた"], exp: "swam は swim（泳ぐ）の過去形です。" },
+                { text: "問2：「ate delicious mango ice cream」の意味として正しいものは？", correct: "おいしいマンゴーアイスクリームを食べた", distractors: ["マンゴーアイスクリームを買った", "マンゴーアイスクリームを作った"], exp: "ate は eat（食べる）の過去形、delicious は「おいしい」です。" }
+              ]
+            },
+            {
+              title: "テーマ4：レストランでの注文と買い物の会話",
+              desc: "【お店での会話】\n店員：What would you like?（何になさいますか？）\nあなた：I'd like a hamburger and orange juice, please.",
+              questions: [
+                { text: "問1：あなたが注文したものはどれですか？", correct: "ハンバーガー1つとオレンジジュース", distractors: ["カレーライスと水", "ピザとコーラ"], exp: "I'd like ～, please. は「～をお願いします（注文します）」というていねいな表現です。" },
+                { text: "問2：ねだんをたずねるときに使う英語フレーズはどれ？", correct: "How much is it?", distractors: ["How old are you?", "Where are you from?", "What color do you like?"], exp: "How much is it? で「それはいくらですか？」と値段を聞くことができます。" }
+              ]
+            }
+          ]
+        }
+      },
+      jhs: {
+        0: {
+          subName: "国語", icon: "book",
+          themes: [
+            {
+              title: "テーマ1：古文の歴史的仮名遣いと主語の補い",
+              desc: "【古文読解】\n「ある人、弓射ることを習ふに、もろ矢を手挟みて的に向かふ。」（徒然草 第九十二段）\n※もろ矢＝2本の矢",
+              questions: [
+                { text: "問1：「習ふ」「向かふ」を現代仮名遣いに直したときの正しい読みはどれ？", correct: "ならう・むかう", distractors: ["ならふ・むかふ", "ならお・むかお", "ならう・むかふ"], exp: "語中・語尾のハ行（は・ひ・ふ・へ・ほ）はワ行（わ・い・う・え・お）に直します。" },
+                { text: "問2：このあと師匠が「初心の人は2本の矢を持つべきではない」と戒めた理由は？", correct: "「2本目がある」と油断して、1本目を大切に射なくなるから。", distractors: ["矢が重すぎて遠くまで飛ばなくなるから。", "矢がもったいないから。"], exp: "後の矢を頼みにする心があると、一矢一矢に全力を注げなくなるという教訓です。" }
+              ]
+            },
+            {
+              title: "テーマ2：論説文の論理構成と対比構造",
+              desc: "【評論文要旨】\n「デジタル情報があふれる現代では、検索すればすぐに『答え』が見つかる。一方で、答えが一つに決まらない『問い』を立て、自分の頭で考え抜く力は、むしろ意識的に鍛えなければ失われてしまう。」",
+              questions: [
+                { text: "問1：この文章で筆者が対比（比較）している2つのものは何か？", correct: "検索ですぐ見つかる『答え』と、自分で考え抜く『問い』", distractors: ["昔の学校と今の学校", "パソコンとスマートフォン"], exp: "「一方で」を境に、すぐ手に入る「答え」と、自ら立てるべき「問い」を対比させています。" },
+                { text: "問2：筆者の主張としてもっとも適切なものはどれ？", correct: "便利な検索時代だからこそ、自ら問いを立てて思考する力を意識的に養うべきだ。", distractors: ["インターネット検索は思考力を奪うので禁止すべきだ。", "すべての問題には必ず一つの正しい答えが存在する。"], exp: "「むしろ意識的に鍛えなければ失われてしまう」という表現から筆者の主張を読み取ります。" }
+              ]
+            },
+            {
+              title: "テーマ3：漢文の訓読（レ点・一二点）の書き下し",
+              desc: "【漢文訓読】\n「温故知新」や「不言実行」のような四字熟語を漢文として訓読する際、返り点のルールに従って上から下へ読み下します。",
+              questions: [
+                { text: "問1：漢文で「一字だけ下から上へすぐ返って読む」ときに使う返り点はどれ？", correct: "レ点", distractors: ["一二点", "上下点", "ハイフン"], exp: "「レ点」はすぐ下の1字を読んでから直上の1字に返る記号です。" },
+                { text: "問2：「読書百遍義自見」で「義自ラ見（あらわ）ル」と読むとき、「自」の送り仮名と読みとして正しいものは？", correct: "おのずから（自然と・ひとりでに）", distractors: ["みずから（自分自身で）", "じぶんから"], exp: "「自（おのずか）ら」は自然と・ひとりでにという意味を表します。" }
+              ]
+            },
+            {
+              title: "テーマ4：文法の識別（助動詞「れる・られる」の意味）",
+              desc: "【文法問題】\n文脈によって「受け身・尊敬・可能・自発」の4つの意味をもつ助動詞「れる・られる」を見分けます。",
+              questions: [
+                { text: "問1：「先生がこの本を書かれた。」の「れ」の意味はどれですか？", correct: "尊敬", distractors: ["受け身", "可能", "自発"], exp: "主語が「先生」であり、先生の動作を高めて表現しているので「尊敬」です。" },
+                { text: "問2：「故郷のことが自然に思い出される。」の「れる」の意味はどれですか？", correct: "自発", distractors: ["受け身", "尊敬", "可能"], exp: "「思う・感じる・思い出す」などの心情を表す動詞につき、自然とそうなる意味を表すのが「自発」です。" }
+              ]
+            }
+          ]
+        },
+        1: {
+          subName: "数学", icon: "calculator",
+          themes: [
+            {
+              title: "テーマ1：連立方程式の文章題（速さと時間）",
+              desc: "【問題設定】\nA町から峠を越えてB町まで行くのに、全体で14kmの道のりがあります。A町から峠までは時速3km、峠からB町までは時速5kmで歩いたところ、全体で3時間20分かかりました。",
+              questions: [
+                { text: "問1：A町から峠までを x km、峠からB町までを y km としたとき、「時間」についての正しい方程式は？", correct: "x/3 + y/5 = 10/3", distractors: ["3x + 5y = 3.2", "x/3 + y/5 = 3.2", "x + y = 14"], exp: "3時間20分 ＝ 3と1/3時間 ＝ 10/3時間。時間＝道のり÷速さ なので x/3 + y/5 = 10/3 となります。" },
+                { text: "問2：この連立方程式（x + y = 14 と x/3 + y/5 = 10/3）を解いたとき、峠からB町までの距離 y は何km？", correct: "10 km", distractors: ["4 km", "7 km", "9 km"], exp: "両辺を15倍すると 5x + 3y = 50。x = 14 - y を代入すると 5(14 - y) + 3y = 50 → 70 - 2y = 50 → y = 10km となります。" }
+              ]
+            },
+            {
+              title: "テーマ2：図形の証明（三角形の合同条件）",
+              desc: "【証明メモ】\n平行四辺形ABCDの対角線BD上に、BE = DF となる2点E, Fをとるとき、△ABE ≡ △CDF であることを証明します。",
+              questions: [
+                { text: "問1：平行四辺形の性質から言える「AB = CD」のほかに、等しいと言える角（錯角）はどれ？", correct: "∠ABE = ∠CDF", distractors: ["∠AEB = ∠CFD", "∠BAE = ∠DCF", "∠ABC = ∠ADC"], exp: "AB // DC より、平行線の錯角は等しいので ∠ABE = ∠CDF が成り立ちます。" },
+                { text: "問2：このとき、△ABE ≡ △CDF を導くために使う合同条件はどれ？", correct: "2組の辺とその間の角がそれぞれ等しい", distractors: ["3組の辺がそれぞれ等しい", "1組の辺とその両端の角がそれぞれ等しい"], exp: "AB = CD、BE = DF、その間の角 ∠ABE = ∠CDF が等しいので「2組の辺とその間の角」を使います。" }
+              ]
+            },
+            {
+              title: "テーマ3：2次関数 y = ax² の変域と変化の割合",
+              desc: "【関数問題】\n関数 y = 2x² について、x の変域が -3 ≦ x ≦ 2 のときの y の変域と変化の割合を調べます。",
+              questions: [
+                { text: "問1：x の変域が -3 ≦ x ≦ 2 のとき、y の変域として正しいものはどれ？", correct: "0 ≦ y ≦ 18", distractors: ["8 ≦ y ≦ 18", "-18 ≦ y ≦ 8", "0 ≦ y ≦ 8"], exp: "x の変域に 0 を含む場合、y の最小値は 0 になります。最大値は x = -3 のときの y = 2×(-3)² = 18 です。" },
+                { text: "問2：x の値が 1 から 4 まで増加するときの変化の割合はいくらですか？", correct: "10", distractors: ["2", "5", "30"], exp: "y = ax² で x が p から q まで増加するときの変化の割合は a(p + q) ＝ 2 × (1 + 4) ＝ 10 です。" }
+              ]
+            },
+            {
+              title: "テーマ4：円の性質（円周角の定理と中心角）",
+              desc: "【図形問題】\n円Oの円周上に3点A, B, Cがあり、中心角 ∠BOC = 110° です（点Aは優弧BC上にあります）。",
+              questions: [
+                { text: "問1：弧BCに対する円周角 ∠BAC の大きさは何度ですか？", correct: "55°", distractors: ["110°", "220°", "70°"], exp: "同じ弧に対する円周角は中心角の半分なので、110° ÷ 2 ＝ 55° です。" },
+                { text: "問2：線分BCが円Oの直径であるとき、円周角 ∠BAC の大きさは必ず何度になりますか？", correct: "90°", distractors: ["60°", "45°", "180°"], exp: "半円の弧に対する円周角は、中心角180°の半分で必ず90°（直角）になります。" }
+              ]
+            }
+          ]
+        },
+        2: {
+          subName: "理科", icon: "flask-conical",
+          themes: [
+            {
+              title: "テーマ1：化学変化と質量保存の法則（酸化銅の実験）",
+              desc: "【実験データ】\n銅の粉末をステンレス皿で十分に加熱すると、空気中の酸素と結びついて黒色の酸化銅ができます。銅 4.0g を完全に加熱すると酸化銅 5.0g ができました。",
+              questions: [
+                { text: "問1：このとき銅と結びついた酸素の質量は何gですか？また、銅と酸素の質量比は？", correct: "酸素 1.0g（質量比 4 : 1）", distractors: ["酸素 5.0g（質量比 4 : 5）", "酸素 2.0g（質量比 2 : 1）"], exp: "5.0g - 4.0g = 1.0g が化合した酸素の質量です。よって 銅 : 酸素 ＝ 4 : 1 です。" },
+                { text: "問2：銅 6.0g を用意して加熱したところ、全体の質量が 7.2g になりました。まだ酸素と反応していない銅は何g残っていますか？", correct: "1.2 g", distractors: ["0.3 g", "1.5 g", "0.8 g"], exp: "増えた質量 7.2 - 6.0 = 1.2g が酸素。質量比 4:1 より反応した銅は 1.2 × 4 = 4.8g。残った銅は 6.0 - 4.8 = 1.2g です。" }
+              ]
+            },
+            {
+              title: "テーマ2：仕事と仕事率・滑車の仕組み",
+              desc: "【物理実験】\n質量 10kg（重さ 100N）の荷物を、定滑車または動滑車を使って 2.0m の高さまで引き上げます。",
+              questions: [
+                { text: "問1：動滑車1個を使って荷物を 2.0m 引き上げるとき、ひもを引く力とひもを引く長さはそれぞれどうなる？", correct: "力：50N（半分）、長さ：4.0m（2倍）", distractors: ["力：100N、長さ：2.0m", "力：50N、長さ：2.0m", "力：200N、長さ：1.0m"], exp: "動滑車を使うと引く力は半分（50N）になりますが、ひもを引く距離は2倍（4.0m）になり、仕事の大きさ（200J）は変わりません（仕事の原理）。" },
+                { text: "問2：この 200J の仕事を 5秒間かけて行ったときの「仕事率（W）」はいくらですか？", correct: "40 W", distractors: ["1000 W", "20 W", "100 W"], exp: "仕事率(W) ＝ 仕事(J) ÷ 時間(秒) ＝ 200 ÷ 5 ＝ 40W です。" }
+              ]
+            },
+            {
+              title: "テーマ3：遺伝の規則性とメンデルの法則",
+              desc: "【遺伝実験】\nエンドウの種子の形には「丸（顕性形質：A）」と「しわ（潜性形質：a）」があります。純系の丸い種子（AA）としわの種子（aa）をかけ合わせました。",
+              questions: [
+                { text: "問1：子（第1代）にできる種子の遺伝子型と、見た目の形質はすべてどうなりますか？", correct: "遺伝子型 Aa で、すべて「丸い種子」になる", distractors: ["遺伝子型 aa で、すべて「しわの種子」になる", "丸としわが 1 : 1 で現れる"], exp: "顕性の法則により、Aa の組み合わせでは顕性形質である「丸」だけが現れます。" },
+                { text: "問2：さらに子（Aa）どうしを自家受粉させて孫（第2代）を作ったとき、「丸い種子 : しわの種子」の数の比はどうなりますか？", correct: "3 : 1", distractors: ["1 : 1", "2 : 1", "4 : 0"], exp: "AA : Aa : aa ＝ 1 : 2 : 1 となるため、丸（AA, Aa）としわ（aa）の比は 3 : 1 になります。" }
+              ]
+            },
+            {
+              title: "テーマ4：飽和水蒸気量と露点・湿度の計算",
+              desc: "【気象観測】\n気温20℃の部屋の空気1㎥中に、水蒸気が 8.6g ふくまれています。20℃の飽和水蒸気量は 17.2g/㎥、10℃の飽和水蒸気量は 9.4g/㎥ です。",
+              questions: [
+                { text: "問1：この部屋の現在の湿度（％）はいくらですか？", correct: "50％", distractors: ["86％", "25％", "60％"], exp: "湿度(％) ＝ (実際の水蒸気量 ÷ その気温の飽和水蒸気量) × 100 ＝ (8.6 ÷ 17.2) × 100 ＝ 50％ です。" },
+                { text: "問2：この空気を冷やしていき、水蒸気が水滴になり始める温度を何といいますか？", correct: "露点（ろてん）", distractors: ["沸点", "融点", "凝固点"], exp: "空気中の水蒸気が飽和して水滴（結露）になり始める温度を露点といいます。" }
+              ]
+            }
+          ]
+        },
+        3: {
+          subName: "社会", icon: "globe",
+          themes: [
+            {
+              title: "テーマ1：明治維新と富国強兵・近代化政策",
+              desc: "【歴史資料】\n1868年に成立した明治新政府は、欧米列強に追いつくため「富国強兵」「殖産興業」をスローガンに大きな改革を断行しました。",
+              questions: [
+                { text: "問1：全国一律に地価の3％を現金で納めさせ、政府の財政を安定させた税制改革を何というか？", correct: "地租改正", distractors: ["版籍奉還", "廃藩置県", "太閤検地"], exp: "1873年の地租改正により、収穫量に応じた米納から、地価に応じた金納へと改められました。" },
+                { text: "問2：1889年に発布され、アジア初の近代的憲法となった憲法はどれか？", correct: "大日本帝国憲法", distractors: ["日本国憲法", "十七条の憲法", "五箇条の御誓文"], exp: "伊藤博文らが中心となって起草し、天皇に主権がある大日本帝国憲法が発布されました。" }
+              ]
+            },
+            {
+              title: "テーマ2：三権分立とチェック・アンド・バランス",
+              desc: "【公民図解】\n国の権力が一か所に集中して国民の権利が侵害されるのを防ぐため、立法（国会）・行政（内閣）・司法（裁判所）が互いに抑制し均衡を保っています。",
+              questions: [
+                { text: "問1：内閣が国会に対して行使できる抑制の仕組みはどれか？", correct: "衆議院の解散の決定", distractors: ["内閣総理大臣の指名", "違憲審査権の行使", "弾劾裁判所の設置"], exp: "国会（衆議院）は内閣不信任決議を行え、これに対して内閣は衆議院を解散することができます。" },
+                { text: "問2：裁判所が法律や内閣の命令が憲法に違反していないかを審査する権限を何というか？", correct: "違憲審査権（違憲立法審査権）", distractors: ["国政調査権", "行政権", "条約締結権"], exp: "裁判所は「憲法の番人」と呼ばれ、違憲審査権によって国会や内閣をチェックします。" }
+              ]
+            },
+            {
+              title: "テーマ3：時差の計算（世界の地理）",
+              desc: "【地理計算】\n日本の標準時は東経135度（兵庫県明石市）を基準としています。一方、イギリス（ロンドン）は経度0度を基準としています（経度15度ごとに1時間の時差）。",
+              questions: [
+                { text: "問1：日本（東経135度）とイギリス（経度0度）の時差は何時間ですか？", correct: "9時間（日本の方が進んでいる）", distractors: ["9時間（イギリスの方が進んでいる）", "15時間", "6時間"], exp: "135 ÷ 15 ＝ 9時間。東にある日本の方が日付・時刻が9時間早く進んでいます。" },
+                { text: "問2：日本が 11月28日の午後8時（20時）のとき、ロンドンは何日の何時ですか？", correct: "11月28日の午前11時", distractors: ["11月29日の午前5時", "11月28日の午前8時", "11月27日の午後11時"], exp: "日本の20時から9時間戻すので、20 － 9 ＝ 11時（同日の午前11時）になります。" }
+              ]
+            },
+            {
+              title: "テーマ4：日本銀行の金融政策と景気対策",
+              desc: "【経済公民】\n日本銀行は「発券銀行」「銀行の銀行」「政府の銀行」の3つの役割をもち、公開市場操作（オペレーション）によって世の中のお金の量を調整しています。",
+              questions: [
+                { text: "問1：不景気のとき、日本銀行が世の中に出回るお金の量を増やすために行う操作はどれか？", correct: "買いオペレーション（銀行から国債などを買い取る）", distractors: ["売りオペレーション（銀行に国債などを売る）", "消費税の引き上げ"], exp: "日本銀行が金融機関から国債を買うと、代わりの現金が銀行に供給されて企業へ貸し出しやすくなります。" },
+                { text: "問2：好景気が行きすぎて物価が継続的に上がり続ける現象を何というか？", correct: "インフレーション（インフレ）", distractors: ["デフレーション（デフレ）", "スタグフレーション", "円高"], exp: "物価が上がりお金の価値が下がる現象をインフレーション、逆に物価が下がり続ける現象をデフレーションといいます。" }
+              ]
+            }
+          ]
+        },
+        4: {
+          subName: "英語", icon: "languages",
+          themes: [
+            {
+              title: "テーマ1：不定詞の3用法の識別と長文読解",
+              desc: "【英文メモ】\nKen went to the library ( A ) to study English. He likes ( B ) to read books about space.",
+              questions: [
+                { text: "問1：( A )「to study English」は何的用法で、どのような意味になりますか？", correct: "副詞的用法（英語を勉強するために）", distractors: ["名詞的用法（英語を勉強すること）", "形容詞的用法（勉強するための英語）"], exp: "動詞 went to the library の目的を表しているので副詞的用法「～するために」になります。" },
+                { text: "問2：( B )「to read books」と同じ意味になるように書き換えるとき、正しい形はどれ？", correct: "reading books", distractors: ["read books", "reads books", "to reading books"], exp: "like の目的語になる不定詞（名詞的用法）は、動名詞（～ing）に書き換えることができます。" }
+              ]
+            },
+            {
+              title: "テーマ2：比較級・最上級を使ったデータ比較",
+              desc: "【比較データ】\n・Mt. Fuji: 3,776m\n・Mt. Kita: 3,193m\n・Mt. Takao: 599m",
+              questions: [
+                { text: "問1：「富士山は北岳よりも高い」を英語で表すとどれ？", correct: "Mt. Fuji is higher than Mt. Kita.", distractors: ["Mt. Fuji is highest than Mt. Kita.", "Mt. Fuji is more high than Mt. Kita.", "Mt. Kita is higher than Mt. Fuji."], exp: "2つのものを比べるときは「形容詞の比較級(-er) + than」を使います。" },
+                { text: "問2：「富士山は日本でいちばん高い山です」を表す最上級の文はどれ？", correct: "Mt. Fuji is the highest mountain in Japan.", distractors: ["Mt. Fuji is higher mountain in Japan.", "Mt. Fuji is a most high mountain in Japan.", "Mt. Fuji is highest mountain of Japan."], exp: "最上級には必ず「the + -est」をつけ、場所・範囲を表すときは in Japan とします。" }
+              ]
+            },
+            {
+              title: "テーマ3：間接疑問文と tell / ask + 人 + to ～",
+              desc: "【会話長文】\nA: Do you know ( A ) where Ken lives?\nB: Yes, I do. He asked me ( B ) to help his homework yesterday.",
+              questions: [
+                { text: "問1：( A )「Do you know where Ken lives?」の語順ルールとして正しい説明はどれ？", correct: "疑問詞の後ろは「主語 + 動詞（疑問文ではない普通の語順）」にする", distractors: ["疑問詞の後ろに必ず does を入れる", "動詞の原形をそのまま並べる"], exp: "文の一部に組みこまれた疑問詞節（間接疑問文）は「疑問詞 + S + V」の語順になります。" },
+                { text: "問2：( B )「He asked me to help his homework」の日本語訳として正しいものは？", correct: "彼は私に宿題を手伝うように頼んだ。", distractors: ["彼は私に宿題とは何かとたずねた。", "私は彼に宿題を教えた。"], exp: "ask + 人 + to + 動詞の原形 で「人に～するよう頼む」という意味になります。" }
+              ]
+            },
+            {
+              title: "テーマ4：仮定法過去（If I were ～, I could ～）",
+              desc: "【スピーチ文】\nIf I were a bird, I could fly to you right now. I wish I had more free time to practice the guitar.",
+              questions: [
+                { text: "問1：「If I were a bird, I could fly to you.」の意味として正しいものは？", correct: "もし私が鳥だったら、今すぐあなたのところへ飛んでいけるのに。", distractors: ["私は以前鳥だったので、飛ぶことができた。", "もし明日鳥になったら、飛んでいくでしょう。"], exp: "現在の事実と反対の仮定を表す仮定法過去では、If節の動詞を過去形（be動詞はwere）にし、帰結節に would/could を使います。" },
+                { text: "問2：「I wish I had more free time」が表している気持ちはどれ？", correct: "（実際は時間が足りないけれど）もっと自由な時間があればいいのになあ。", distractors: ["昨日たくさん自由な時間があってよかった。", "明日からはもう自由な時間はいらない。"], exp: "I wish + 過去形 で「（今）～ならいいのになあ」という実現しにくい願望を表します。" }
+              ]
+            }
+          ]
+        }
+      }
+    };
+
+    // 定期テスト模擬専用の追加プール（各モード20問ずつ・5教科×4問）
+    const EXTRA_EXAM_POOL = {
+      elem: [
+        { subIdx: 0, levelTag: "テスト演習", q: "「五十歩百歩（ごじっぽひゃっぽ）」の意味として正しいものはどれ？", opts: ["にたりよったりで、大したちがいがないこと", "100歩あるくと健康になること", "少しずつ努力を続けること", "とても遠くまで旅をすること"], ans: 0, exp: "50歩にげた者も100歩にげた者もにげたことに変わりはないという故事から、大きな差がないことを表します。" },
+        { subIdx: 0, levelTag: "テスト演習", q: "次のうち、送り仮名のつけ方が正しいものはどれ？", opts: ["新しい", "新らしい", "新い", "新ししい"], ans: 0, exp: "形容詞「新しい」の送り仮名は「しい」です。" },
+        { subIdx: 0, levelTag: "テスト演習", q: "「本を読む」の「本を」のように、動作の対象を表す言葉はどれ？", opts: ["修飾語（連用修飾語）", "主語", "述語", "接続語"], ans: 0, exp: "「何を（読む）」と述語をくわしくしているので修飾語になります。" },
+        { subIdx: 0, levelTag: "テスト演習", q: "季節のあいさつで「立春（2月ごろ）」のころに使う言葉はどれ？", opts: ["早春の候", "盛夏の候", "晩秋の候", "厳冬の候"], ans: 0, exp: "2月ごろは春の始まりなので「早春（そうしゅん）」を使います。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "0.25 をもっとも簡単な分数で表すとどれになりますか？", opts: ["1/4", "1/25", "2/5", "1/5"], ans: 0, exp: "0.25 ＝ 25/100。分母と分子を25でわると 1/4 になります。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "1から10までの整数をすべて足すと（1+2+3+…+10）いくつになりますか？", opts: ["55", "50", "45", "60"], ans: 0, exp: "(1 + 10) × 10 ÷ 2 ＝ 55 です。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "時速4kmで歩く人が、30分間に進む道のりは何kmですか？", opts: ["2km", "120km", "8km", "1.5km"], ans: 0, exp: "30分 ＝ 0.5時間。4 × 0.5 ＝ 2km です。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "正六角形の1つの内角の大きさは何度ですか？", opts: ["120度", "108度", "135度", "90度"], ans: 0, exp: "六角形の内角の和は 180 × (6 - 2) ＝ 720度。720 ÷ 6 ＝ 120度です。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "ヒトの体で、食べたものの栄養分を主に吸収する器官はどこですか？", opts: ["小腸", "胃", "食道", "大腸"], ans: 0, exp: "胃で消化された食べ物は、主に小腸の柔毛（じゅうもう）から栄養分が吸収されます。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "月の満ち欠けで、新月から満月になるまでにかかる日数は約何日ですか？", opts: ["約15日", "約7日", "約30日", "約1日"], ans: 0, exp: "新月から約15日で満月になり、約30日（29.5日）でもとの新月にもどります。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "電磁石の磁力（鉄を引きつける力）を強くする方法として正しいものはどれ？", opts: ["コイルのまき数をふやす", "電流を弱くする", "中の鉄しんをぬく", "導線を細く長くする"], ans: 0, exp: "コイルのまき数をふやす、または流す電流を大きくすると電磁石の磁力は強くなります。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "リトマス紙の「青色リトマス紙」を赤色に変える水溶液の性質は何性ですか？", opts: ["酸性", "アルカリ性", "中性", "磁性"], ans: 0, exp: "「青が赤に変わる＝酸性（あかさん）」と覚えます。アルカリ性は赤色リトマス紙を青色に変えます。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "日本の国会で、内閣総理大臣を選ぶ（指名する）のはどこですか？", opts: ["国会", "最高裁判所", "都道府県知事", "日本銀行"], ans: 0, exp: "内閣総理大臣は国会議員の中から国会の議決によって指名されます。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "奈良の大仏（東大寺）をつくるように命令した奈良時代の天皇はだれですか？", opts: ["聖武天皇", "天智天皇", "桓武天皇", "明治天皇"], ans: 0, exp: "聖武天皇は仏教の力で国を安定させようと、全国に国分寺を建て奈良に大仏をつくりました。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "日本で47都道府県のうち、もっとも南にある県はどこですか？", opts: ["沖縄県", "鹿児島県", "宮崎県", "高知県"], ans: 0, exp: "沖縄県は日本最南端および最西端の県です。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "世界遺産にも登録されている「白川郷（岐阜県）」の伝統的な家のつくりを何というか？", opts: ["合掌造り（がっしょうづくり）", "寝殿造り", "書院造り", "校倉造り"], ans: 0, exp: "雪が屋根から落ちやすいように急な傾きにしたかやぶき屋根の「合掌造り」が有名です。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「私の誕生日は5月10日です。」を英語で表すとどれ？", opts: ["My birthday is May 10th.", "My birthday is May 10 o'clock.", "I am May 10.", "My birthday has May 10."], ans: 0, exp: "日付を表すときは序数（10th）を使います。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「Where is my bag?」と聞かれたときの正しい答え方はどれ？", opts: ["It's under the desk.", "Yes, it is.", "I'm twelve.", "It's sunny."], ans: 0, exp: "「私のかばんはどこですか？」という場所の質問なので「机の下にあります（It's under the desk.）」と答えます。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「朝食を食べる」を表す正しい英語表現はどれですか？", opts: ["eat breakfast", "drink breakfast", "play breakfast", "watch breakfast"], ans: 0, exp: "breakfast（朝食）は eat breakfast または have breakfast で表します。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「ありがとう、助かります！」と感謝を伝える表現はどれ？", opts: ["Thank you. That helps!", "Excuse me.", "See you later.", "I'm sorry."], ans: 0, exp: "That helps! は「助かります！」という便利な日常表現です。" }
+      ],
+      jhs: [
+        { subIdx: 0, levelTag: "テスト演習", q: "夏目漱石の代表作で、主人公の教師が四国の中学校に赴任する小説はどれ？", opts: ["坊っちゃん", "走れメロス", "羅生門", "銀河鉄道の夜"], ans: 0, exp: "『坊っちゃん』は夏目漱石の作品です。『走れメロス』は太宰治、『羅生門』は芥川龍之介です。" },
+        { subIdx: 0, levelTag: "テスト演習", q: "「静かだ」「きれいだ」のように、言い切りの形が「だ」で終わる自立語を何というか？", opts: ["形容動詞", "形容詞", "動詞", "副詞"], ans: 0, exp: "言い切りが「～い」なら形容詞、「～だ」なら形容動詞です。" },
+        { subIdx: 0, levelTag: "テスト演習", q: "手紙やビジネスメールで「貴社（きしゃ）」と「御社（おんしゃ）」の使い分けとして正しいものは？", opts: ["書き言葉では「貴社」、話し言葉では「御社」を使う", "どちらも話し言葉専用である", "どちらも自分の会社を指す言葉である", "目下の人に対して使う言葉である"], ans: 0, exp: "相手の会社を敬うとき、履歴書や手紙（書き言葉）では「貴社」、面接（話し言葉）では「御社」を使います。" },
+        { subIdx: 0, levelTag: "テスト演習", q: "次の四字熟語のうち、「最初に心に決めた志を最後まで貫き通すこと」を表すものはどれ？", opts: ["初志貫徹", "五里霧中", "右往左往", "付和雷同"], ans: 0, exp: "「初志貫徹」は最初に心に決めた志を最後まで貫き通すことです。「付和雷同」は定見なく他人に同調することです。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "連続する3つの整数の和は、必ず何の倍数になりますか？", opts: ["3の倍数", "2の倍数", "5の倍数", "6の倍数"], ans: 0, exp: "真ん中の整数を n とすると (n-1) + n + (n+1) ＝ 3n となり、必ず3の倍数になります。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "反比例 y = -12 / x のグラフ上にある点の座標はどれですか？", opts: ["(3, -4)", "(3, 4)", "(-3, -4)", "(2, 6)"], ans: 0, exp: "x × y ＝ -12 になる組を探します。3 × (-4) ＝ -12 なので (3, -4) がグラフ上の点です。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "多角形の「外角の和」は、何角形であっても必ず何度になりますか？", opts: ["360°", "180°", "540°", "720°"], ans: 0, exp: "三角形でも十角形でも、多角形の外角の和は常に360°です。" },
+        { subIdx: 1, levelTag: "テスト演習", q: "2次方程式 x² - 9 = 0 の解をすべて求めなさい。", opts: ["x = ±3", "x = 3 のみ", "x = 9", "x = ±9"], ans: 0, exp: "x² = 9 より、2乗して9になる数は +3 と -3 の2つ（x = ±3）です。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "光の屈折で、光が「空気中からガラスや水の中」へ斜めに進むとき、屈折角は入射角と比べてどうなる？", opts: ["入射角より小さくなる", "入射角より大きくなる", "入射角と常に等しい", "必ず90度になる"], ans: 0, exp: "空気から水・ガラスへ進むときは、入射角 ＞ 屈折角 となります。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "セキツイ動物のうち、一生えら呼吸を行い、卵生で変温動物であるなかまはどれ？", opts: ["魚類", "両生類", "は虫類", "ほ乳類"], ans: 0, exp: "魚類は水中生活でえら呼吸・卵生・変温動物です。両生類は幼生がえら呼吸、成体が肺と皮膚呼吸です。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "食塩や塩化銅のように水に溶けて電離し、電流が流れる物質を何というか？", opts: ["電解質", "非電解質", "単体", "混合物"], ans: 0, exp: "水に溶けて陽イオンと陰イオンに分かれ電流を通す物質を電解質、砂糖やエタノールのように流れない物質を非電解質といいます。" },
+        { subIdx: 2, levelTag: "テスト演習", q: "金星が真夜中に見ることができない理由として正しいものはどれか？", opts: ["金星は地球よりも内側（太陽に近い軌道）を公転しているから", "金星は自ら光を出していないから", "金星の公転周期が100年だから", "金星には大気がないから"], ans: 0, exp: "内惑星である金星は太陽と同じ方向にしか見えないため、明け方（明けの明星）か夕方（よいの明星）にしか観察できません。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "1945年の第二次世界大戦終結後、世界の平和と安全を維持するために設立された国際機関は？", opts: ["国際連合（国連）", "国際連盟", "欧州連合（EU）", "北大西洋条約機構（NATO）"], ans: 0, exp: "第一次世界大戦後は「国際連盟」、第二次世界大戦後は「国際連合（UN）」が設立されました。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "日本国憲法が保障する「基本的人権」のうち、国や地方公共団体に人間らしい最低限度の生活を保障させる権利は？", opts: ["社会権（生存権）", "自由権", "参政権", "平等権"], ans: 0, exp: "憲法第25条の「すべて国民は、健康で文化的な最低限度の生活を営む権利を有する」は社会権（生存権）です。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "東南アジアの多くの国々が加盟し、経済発展や地域の安定を目指して協力している地域機構はどれ？", opts: ["ASEAN（東南アジア諸国連合）", "EU（欧州連合）", "APEC", "OPEC"], ans: 0, exp: "ASEANはインドネシア・タイ・ベトナム・シンガポールなど東南アジア10か国が加盟する地域協力機構です。" },
+        { subIdx: 3, levelTag: "テスト演習", q: "室町時代後期に京都を中心に栄え、銀閣（慈照寺）や書院造り・水墨画などが発展した文化は？", opts: ["東山文化", "北山文化", "元禄文化", "化政文化"], ans: 0, exp: "8代将軍・足利義政のころに栄えたわび・さびを重んじる文化を東山文化といいます（金閣は3代義満の北山文化）。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「あなたはどのくらいの間、日本に住んでいますか？」と期間をたずねる疑問詞はどれ？", opts: ["How long", "How often", "How many", "How old"], ans: 0, exp: "How long have you lived in Japan? のように、期間を聞くときは How long を使います。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「その知らせを聞いて、私はとてもうれしかった。」（感情の原因を表す不定詞）の正しい文は？", opts: ["I was very happy to hear the news.", "I was very happy hear the news.", "I was very happy hearing the news.", "To hear the news was very happy me."], ans: 0, exp: "感情を表す形容詞（happy, sad, surprisedなど）の後ろに to + 動詞の原形 を置くと「～して（うれしい・悲しい）」と原因を表します。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「私にその塩を取っていただけませんか？」とていねいに依頼する表現はどれ？", opts: ["Could you pass me the salt?", "Must you pass me the salt?", "Shall I pass you the salt?", "Do I pass you the salt?"], ans: 0, exp: "Could you ～?（または Would you ～?）は相手にていねいにお願いするときの表現です。" },
+        { subIdx: 4, levelTag: "テスト演習", q: "「彼はその川で泳ぐべきではありません。」（助動詞 should の否定）の正しい英文は？", opts: ["He shouldn't swim in the river.", "He doesn't should swim in the river.", "He not should swim in the river.", "He shouldn't to swim in the river."], ans: 0, exp: "助動詞 should の否定は should not (shouldn't) + 動詞の原形 です。" }
+      ]
+    };
+
+    // =========================================================================
+    // 3. オリジナルキャラクター生成エンジン（名前・生年月日・好きなもの）
+    // =========================================================================
+    function analyzeCharacterTraits(profile) {
+      const birthStr = profile.birthdate || "2014-04-01";
+      const parts = birthStr.split("-");
+      const month = parseInt(parts[1] || "4", 10);
+      const day = parseInt(parts[2] || "1", 10);
+      const seedNum = (month * 31 + day + (profile.name || "").length) % 6;
+
+      // 生年月日から属性と立体カラーパレットを決定
+      const elements = [
+        { name: "炎の属性", light: "#fed7aa", primary: "#f97316", dark: "#9a3412", secondary: "#fde047", accent: "#ef4444", eye: "#dc2626", glow: "#fb923c" },
+        { name: "水の属性", light: "#bae6fd", primary: "#0ea5e9", dark: "#075985", secondary: "#7dd3fc", accent: "#2563eb", eye: "#0284c7", glow: "#38bdf8" },
+        { name: "風の属性", light: "#a7f3d0", primary: "#10b981", dark: "#065f46", secondary: "#6ee7b7", accent: "#059669", eye: "#047857", glow: "#34d399" },
+        { name: "雷の属性", light: "#fef08a", primary: "#eab308", dark: "#854d0e", secondary: "#fef9c3", accent: "#f59e0b", eye: "#b45309", glow: "#facc15" },
+        { name: "星の属性", light: "#ddd6fe", primary: "#8b5cf6", dark: "#4c1d95", secondary: "#c4b5fd", accent: "#7c3aed", eye: "#6d28d9", glow: "#a78bfa" },
+        { name: "光の属性", light: "#fbcfe8", primary: "#ec4899", dark: "#831843", secondary: "#fce7f3", accent: "#db2777", eye: "#be185d", glow: "#f472b6" }
+      ];
+      const element = elements[seedNum];
+
+      // 好きなものキーワードから種族モチーフを決定
+      const like = (profile.like || "").toLowerCase();
+      let species = "animal";
+      let speciesLabel = "アニマル族";
+
+      if (like.includes("竜") || like.includes("ドラゴン") || like.includes("恐竜") || like.includes("怪獣") || like.includes("dragon")) {
+        species = "dragon";
+        speciesLabel = "ドラゴン族";
+      } else if (like.includes("ロボ") || like.includes("メカ") || like.includes("車") || like.includes("電車") || like.includes("ゲーム") || like.includes("パソコン") || like.includes("robot")) {
+        species = "robot";
+        speciesLabel = "サイバーロボ族";
+      } else if (like.includes("サッカー") || like.includes("野球") || like.includes("バスケ") || like.includes("スポーツ") || like.includes("走る") || like.includes("テニス")) {
+        species = "sport";
+        speciesLabel = "アスリート族";
+      } else if (like.includes("ケーキ") || like.includes("アイス") || like.includes("チョコ") || like.includes("お菓子") || like.includes("スイーツ") || like.includes("いちご")) {
+        species = "sweet";
+        speciesLabel = "スイーツ精霊族";
+      } else if (like.includes("魔法") || like.includes("星") || like.includes("宇宙") || like.includes("本") || like.includes("音楽") || like.includes("magic")) {
+        species = "magic";
+        speciesLabel = "マジカル族";
+      }
+
+      return { element, species, speciesLabel };
+    }
+
+    // 進化段階(1~4)・種族・属性・装備に応じた高精細SVGイラスト生成
+    function buildCharacterSVG(profile, stageNum, equippedId) {
+      const { element, species } = analyzeCharacterTraits(profile);
+      const uid = `${species}_${stageNum}_${Math.floor(Math.random() * 100000)}`;
+
+      const defs = `
+        <defs>
+          <radialGradient id="bodyGrad_${uid}" cx="35%" cy="28%" r="70%">
+            <stop offset="0%" stop-color="${element.light}" />
+            <stop offset="48%" stop-color="${element.primary}" />
+            <stop offset="100%" stop-color="${element.dark}" />
+          </radialGradient>
+          <linearGradient id="accentGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${element.secondary}" />
+            <stop offset="50%" stop-color="${element.accent}" />
+            <stop offset="100%" stop-color="${element.dark}" />
+          </linearGradient>
+          <linearGradient id="goldGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="50%" stop-color="#facc15" />
+            <stop offset="100%" stop-color="#b45309" />
+          </linearGradient>
+          <linearGradient id="wingGrad_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="${element.secondary}" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="${element.primary}" stop-opacity="0.7" />
+          </linearGradient>
+          <radialGradient id="eyeGrad_${uid}" cx="50%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#0f172a" />
+            <stop offset="65%" stop-color="${element.eye}" />
+            <stop offset="100%" stop-color="${element.secondary}" />
+          </radialGradient>
+          <filter id="glow_${uid}" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="2.6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+      `;
+
+      let bgAuraLayer = "";
+      let backWingLayer = "";
+      let tailAndCapeLayer = "";
+      let bodyLayer = "";
+      let headGearLayer = "";
+      let faceLayer = "";
+      let frontGearLayer = "";
+      let equipLayer = "";
+
+      // 1. 背景魔法陣＆パーティクル（進化段階ごとに豪華に）
+      if (stageNum >= 2) {
+        bgAuraLayer += `
+          <g class="magic-ring-cw" opacity="0.55">
+            <circle cx="70" cy="72" r="54" fill="none" stroke="${element.secondary}" stroke-width="1.2" stroke-dasharray="5 4" />
+            <circle cx="70" cy="18" r="2.5" fill="${element.secondary}" />
+            <circle cx="70" cy="126" r="2.5" fill="${element.secondary}" />
+          </g>
+        `;
+      }
+      if (stageNum >= 3) {
+        bgAuraLayer += `
+          <g class="magic-ring-ccw" opacity="0.7" filter="url(#glow_${uid})">
+            <polygon points="70,12 120,98 20,98" fill="none" stroke="${element.glow}" stroke-width="1" />
+            <polygon points="70,132 120,46 20,46" fill="none" stroke="${element.secondary}" stroke-width="1" />
+          </g>
+        `;
+      }
+      if (stageNum >= 4) {
+        bgAuraLayer += `
+          <circle cx="70" cy="70" r="62" fill="none" stroke="url(#goldGrad_${uid})" stroke-width="2.5" filter="url(#glow_${uid})" />
+          <g class="sparkle-pulse" fill="#fef08a">
+            <polygon points="22,26 24,31 29,33 24,35 22,40 20,35 15,33 20,31" />
+            <polygon points="118,24 120,29 125,31 120,33 118,38 116,33 111,31 116,29" />
+            <polygon points="18,104 20,108 24,110 20,112 18,116 16,112 12,110 16,108" />
+            <polygon points="122,102 124,106 128,108 124,110 122,114 120,110 116,108 120,106" />
+          </g>
+        `;
+      }
+
+      // 2. 進化段階3以上の背中の翼・オーラ羽衣
+      if (stageNum === 3) {
+        backWingLayer += `
+          <g filter="url(#glow_${uid})">
+            <path d="M44 68 Q10 38 16 64 Q24 72 38 74 Q18 82 28 90 Q40 86 48 80 Z" fill="url(#wingGrad_${uid})" stroke="#fff" stroke-width="1" />
+            <path d="M96 68 Q130 38 124 64 Q116 72 102 74 Q122 82 112 90 Q100 86 92 80 Z" fill="url(#wingGrad_${uid})" stroke="#fff" stroke-width="1" />
+          </g>
+        `;
+      } else if (stageNum >= 4) {
+        backWingLayer += `
+          <g filter="url(#glow_${uid})">
+            <path d="M44 64 Q2 22 10 56 Q22 66 36 68 Q8 76 18 92 Q32 88 42 82 Q24 96 36 104 Q46 94 50 86 Z" fill="url(#wingGrad_${uid})" stroke="url(#goldGrad_${uid})" stroke-width="1.4" />
+            <path d="M96 64 Q138 22 130 56 Q118 66 104 68 Q132 76 122 92 Q108 88 98 82 Q116 96 104 104 Q94 94 90 86 Z" fill="url(#wingGrad_${uid})" stroke="url(#goldGrad_${uid})" stroke-width="1.4" />
+          </g>
+        `;
+      }
+
+      // 3. マント（Lv.2以上でスカーフ、Lv.4で英雄マント）
+      if (stageNum >= 4) {
+        tailAndCapeLayer += `<path d="M42 84 L24 124 Q70 132 116 124 L98 84 Z" fill="url(#accentGrad_${uid})" stroke="url(#goldGrad_${uid})" stroke-width="1.5" />`;
+      }
+
+      // 4. 種族ごとのシルエット・耳・ツノ・しっぽ・アーマー造形
+      if (species === "dragon") {
+        // ドラゴン族：かっこいいツノ・トゲしっぽ・胸当て
+        tailAndCapeLayer += `<path d="M90 96 Q118 94 122 72 Q112 78 106 74 Q112 86 88 88 Z" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />`;
+        const hornScale = stageNum >= 2 ? 1.25 : 0.9;
+        headGearLayer += `
+          <g transform="translate(70,46) scale(${hornScale}) translate(-70,-46)">
+            <path d="M48 44 Q32 22 42 14 Q52 26 56 40 Z" fill="url(#goldGrad_${uid})" stroke="#78350f" stroke-width="1.2" />
+            <path d="M92 44 Q108 22 98 14 Q88 26 84 40 Z" fill="url(#goldGrad_${uid})" stroke="#78350f" stroke-width="1.2" />
+            ${stageNum >= 3 ? `<polygon points="65,36 70,18 75,36" fill="url(#accentGrad_${uid})" stroke="#fff" stroke-width="1" />` : ""}
+          </g>
+        `;
+        bodyLayer += `
+          <!-- ころんとした二頭身ボディ＋手足 -->
+          <ellipse cx="52" cy="106" rx="9" ry="7" fill="${element.dark}" />
+          <ellipse cx="88" cy="106" rx="9" ry="7" fill="${element.dark}" />
+          <path d="M44 74 Q32 82 38 92 Q46 90 50 84 Z" fill="url(#bodyGrad_${uid})" />
+          <path d="M96 74 Q108 82 102 92 Q94 90 90 84 Z" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="70" cy="88" rx="${22 + stageNum}" ry="${18 + stageNum}" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+          <ellipse cx="70" cy="91" rx="13" ry="12" fill="${element.light}" opacity="0.9" />
+          <!-- 頭部 -->
+          <ellipse cx="70" cy="58" rx="27" ry="23" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+        `;
+      } else if (species === "robot") {
+        // サイバーロボ族：SFバイザー・アンテナ・ブースター
+        headGearLayer += `
+          <line x1="70" y1="34" x2="70" y2="${stageNum >= 2 ? 14 : 21}" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="70" cy="${stageNum >= 2 ? 13 : 20}" r="5.5" fill="url(#goldGrad_${uid})" filter="url(#glow_${uid})" />
+          <rect x="36" y="48" width="8" height="22" rx="4" fill="#475569" stroke="${element.secondary}" stroke-width="1.2" />
+          <rect x="96" y="48" width="8" height="22" rx="4" fill="#475569" stroke="${element.secondary}" stroke-width="1.2" />
+          ${stageNum >= 3 ? `<path d="M48 36 L40 24 L56 32 Z M92 36 L100 24 L84 32 Z" fill="url(#accentGrad_${uid})" />` : ""}
+        `;
+        bodyLayer += `
+          <rect x="49" y="102" width="14" height="11" rx="5" fill="#334155" />
+          <rect x="77" y="102" width="14" height="11" rx="5" fill="#334155" />
+          <rect x="33" y="75" width="11" height="18" rx="5.5" fill="#64748b" />
+          <rect x="96" y="75" width="11" height="18" rx="5.5" fill="#64748b" />
+          <rect x="46" y="74" width="48" height="32" rx="14" fill="url(#bodyGrad_${uid})" stroke="${element.secondary}" stroke-width="1.5" />
+          <circle cx="70" cy="90" r="8" fill="#0f172a" stroke="${element.secondary}" stroke-width="1.5" />
+          <circle cx="70" cy="90" r="4" fill="${element.glow}" filter="url(#glow_${uid})" />
+          <!-- 頭部ヘルメット -->
+          <rect x="42" y="34" width="56" height="44" rx="20" fill="url(#bodyGrad_${uid})" stroke="#e2e8f0" stroke-width="1.5" />
+          <rect x="48" y="45" width="44" height="22" rx="10" fill="#0f172a" stroke="${element.secondary}" stroke-width="1.2" />
+        `;
+      } else if (species === "sport") {
+        // アスリート族：なびくハチマキ・スターユニフォーム
+        headGearLayer += `
+          <path d="M42 46 Q70 36 98 46" stroke="#ef4444" stroke-width="6.5" fill="none" stroke-linecap="round" />
+          <circle cx="70" cy="41" r="5" fill="url(#goldGrad_${uid})" />
+          <path d="M97 46 L116 36 L111 48 L120 53 L98 51 Z" fill="#ef4444" />
+        `;
+        bodyLayer += `
+          <ellipse cx="53" cy="106" rx="9" ry="6.5" fill="#1e293b" />
+          <ellipse cx="87" cy="106" rx="9" ry="6.5" fill="#1e293b" />
+          <ellipse cx="39" cy="83" rx="7" ry="10" transform="rotate(25 39 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="101" cy="83" rx="7" ry="10" transform="rotate(-25 101 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="70" cy="89" rx="22" ry="18" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+          <polygon points="70,79 73,86 80,86 74,91 76,98 70,94 64,98 66,91 60,86 67,86" fill="#fff" opacity="0.9" />
+          <ellipse cx="70" cy="58" rx="27" ry="23" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+        `;
+      } else if (species === "sweet") {
+        // スイーツ精霊族：ふわふわホイップ・チェリー・フリル
+        headGearLayer += `
+          <path d="M45 43 Q52 26 70 25 Q88 26 95 43 Q82 39 70 43 Q58 39 45 43 Z" fill="#fff" stroke="#fbcfe8" stroke-width="1.5" />
+          <circle cx="70" cy="21" r="${stageNum >= 2 ? 7 : 5.5}" fill="#ef4444" />
+          <path d="M70 16 Q76 10 81 13" stroke="#16a34a" stroke-width="2" fill="none" stroke-linecap="round" />
+          <circle cx="68" cy="19" r="1.8" fill="#fff" opacity="0.85" />
+        `;
+        bodyLayer += `
+          <ellipse cx="54" cy="106" rx="8" ry="6" fill="${element.accent}" />
+          <ellipse cx="86" cy="106" rx="8" ry="6" fill="${element.accent}" />
+          <ellipse cx="40" cy="83" rx="7" ry="9" transform="rotate(20 40 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="100" cy="83" rx="7" ry="9" transform="rotate(-20 100 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="70" cy="89" rx="23" ry="18" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+          <path d="M48 86 Q59 94 70 86 Q81 94 92 86" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <ellipse cx="70" cy="58" rx="27" ry="23" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+        `;
+      } else if (species === "magic") {
+        // マジカル族：魔法使いの星帽子・浮遊オーブ
+        headGearLayer += `
+          <ellipse cx="70" cy="42" rx="36" ry="7" fill="#1e1b4b" stroke="url(#goldGrad_${uid})" stroke-width="1.5" />
+          <path d="M44 41 Q58 14 76 10 Q72 24 94 41 Z" fill="#1e1b4b" stroke="url(#goldGrad_${uid})" stroke-width="1.5" />
+          <polygon points="66,23 68,28 73,28 69,31 70,36 66,33 62,36 63,31 59,28 64,28" fill="url(#goldGrad_${uid})" />
+          <circle cx="112" cy="46" r="5" fill="${element.glow}" filter="url(#glow_${uid})" />
+        `;
+        bodyLayer += `
+          <ellipse cx="54" cy="106" rx="8" ry="6" fill="${element.dark}" />
+          <ellipse cx="86" cy="106" rx="8" ry="6" fill="${element.dark}" />
+          <ellipse cx="40" cy="83" rx="7" ry="9" transform="rotate(20 40 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="100" cy="83" rx="7" ry="9" transform="rotate(-20 100 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="70" cy="89" rx="22" ry="18" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+          <ellipse cx="70" cy="58" rx="27" ry="23" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+        `;
+      } else {
+        // アニマル族（デフォルト）：大きなネコミミ＆ふわふわしっぽ
+        const earTopY = stageNum >= 2 ? 15 : 22;
+        tailAndCapeLayer += `<path d="M90 95 Q116 92 114 70 Q112 60 104 65 Q100 72 104 80 Q105 88 88 89 Z" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />`;
+        headGearLayer += `
+          <polygon points="44,47 38,${earTopY} 60,38" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+          <polygon points="46,44 43,${earTopY + 6} 56,39" fill="#fbcfe8" />
+          <polygon points="96,47 102,${earTopY} 80,38" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+          <polygon points="94,44 97,${earTopY + 6} 84,39" fill="#fbcfe8" />
+        `;
+        bodyLayer += `
+          <ellipse cx="54" cy="106" rx="8.5" ry="6.5" fill="${element.dark}" />
+          <ellipse cx="86" cy="106" rx="8.5" ry="6.5" fill="${element.dark}" />
+          <ellipse cx="39" cy="83" rx="7" ry="9.5" transform="rotate(22 39 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="101" cy="83" rx="7" ry="9.5" transform="rotate(-22 101 83)" fill="url(#bodyGrad_${uid})" />
+          <ellipse cx="70" cy="89" rx="22" ry="18" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+          <ellipse cx="70" cy="91" rx="13" ry="11" fill="${element.light}" opacity="0.9" />
+          <ellipse cx="70" cy="58" rx="27" ry="23" fill="url(#bodyGrad_${uid})" stroke="${element.dark}" stroke-width="1.2" />
+        `;
+      }
+
+      // 5. 胸元スカーフ・ネクタイ（Lv.2以上でかっこよさUP）
+      if (stageNum >= 2) {
+        frontGearLayer += `
+          <path d="M52 75 Q70 83 88 75 L84 82 Q70 89 56 82 Z" fill="url(#accentGrad_${uid})" stroke="#fff" stroke-width="0.9" />
+          <circle cx="70" cy="81" r="4.5" fill="url(#goldGrad_${uid})" />
+        `;
+      }
+
+      // 6. 表情パーツ（うるうる大きな瞳＋ハイライト＋チーク＋かわいい口元）
+      if (species === "robot") {
+        faceLayer = `
+          <ellipse cx="57" cy="56" rx="5.5" ry="6" fill="#38bdf8" filter="url(#glow_${uid})" />
+          <ellipse cx="83" cy="56" rx="5.5" ry="6" fill="#38bdf8" filter="url(#glow_${uid})" />
+          <circle cx="55.5" cy="53.5" r="2" fill="#fff" />
+          <circle cx="81.5" cy="53.5" r="2" fill="#fff" />
+          <path d="M64 62 Q70 67 76 62" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        `;
+      } else {
+        faceLayer = `
+          <!-- 左目（虹彩グラデーション＋大小ハイライト） -->
+          <ellipse cx="56" cy="58" rx="6.2" ry="7.2" fill="url(#eyeGrad_${uid})" />
+          <circle cx="54" cy="55" r="2.4" fill="#ffffff" />
+          <circle cx="58.2" cy="60.5" r="1.2" fill="#ffffff" opacity="0.9" />
+          <!-- 右目 -->
+          <ellipse cx="84" cy="58" rx="6.2" ry="7.2" fill="url(#eyeGrad_${uid})" />
+          <circle cx="82" cy="55" r="2.4" fill="#ffffff" />
+          <circle cx="86.2" cy="60.5" r="1.2" fill="#ffffff" opacity="0.9" />
+          <!-- ふっくらほっぺ（チーク） -->
+          <ellipse cx="47" cy="64" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.65" />
+          <ellipse cx="93" cy="64" rx="4.2" ry="2.4" fill="#fb7185" opacity="0.65" />
+          <!-- かわいい猫口・笑顔 -->
+          <path d="M64 64 Q67 68 70 64 Q73 68 76 64" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        `;
+      }
+
+      // 7. 第1形態限定のタマゴ殻ボトム（ちびキャラの愛らしさ演出）
+      if (stageNum === 1) {
+        frontGearLayer += `
+          <path d="M47 94 L53 89 L59 95 L65 89 L70 95 L75 89 L81 95 L87 89 L93 94 Q92 113 70 113 Q48 113 47 94 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3" />
+        `;
+      }
+
+      // 8. 定期テスト報酬装備アイテム
+      if (equippedId === "badge_wisdom") {
+        equipLayer = `<polygon points="70,84 73,90 80,91 75,96 76,103 70,99 64,103 65,96 60,91 67,90" fill="url(#goldGrad_${uid})" stroke="#fff" stroke-width="1" filter="url(#glow_${uid})" />`;
+      } else if (equippedId === "shield_courage") {
+        equipLayer = `<path d="M22 68 L40 68 L40 84 Q31 95 22 84 Z" fill="#38bdf8" stroke="#fff" stroke-width="1.8" filter="url(#glow_${uid})" />`;
+      } else if (equippedId === "wings_sky") {
+        equipLayer = `
+          <path d="M36 62 Q4 30 16 70 Q6 80 34 78 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5" filter="url(#glow_${uid})" />
+          <path d="M104 62 Q136 30 124 70 Q134 80 106 78 Z" fill="#ffffff" stroke="#38bdf8" stroke-width="1.5" filter="url(#glow_${uid})" />
+        `;
+      } else if (equippedId === "crown_master") {
+        equipLayer = `<polygon points="50,33 54,15 62,26 70,11 78,26 86,15 90,33" fill="url(#goldGrad_${uid})" stroke="#92400e" stroke-width="1.4" filter="url(#glow_${uid})" />`;
+      }
+
+      return `<svg viewBox="0 0 140 140" class="w-full h-full overflow-visible drop-shadow-xl">
+        ${defs}
+        ${bgAuraLayer}
+        ${backWingLayer}
+        ${tailAndCapeLayer}
+        ${bodyLayer}
+        ${headGearLayer}
+        ${faceLayer}
+        ${frontGearLayer}
+        ${equipLayer}
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 4. 初期化・状態管理・レベル＆進化判定
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppState();
+      applyGradeTheme();
+      refreshDashboard();
+      renderQuizSubjectFilters();
+      renderBasicQuiz();
+      renderAppliedSubjects();
+      renderExamRewardsPreview();
+      lucide.createIcons();
+    });
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...DEFAULT_STATE, ...parsed };
+          if (!appState.stats) appState.stats = JSON.parse(JSON.stringify(DEFAULT_STATE.stats));
+        }
+      } catch (e) {
+        console.warn("State load fallback", e);
+      }
+    }
+
+    function saveAppState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function getLevelFromXP(xp) {
+      return Math.floor(xp / 50) + 1;
+    }
+
+    function getEvolutionStage(xp) {
+      let current = EVOLUTION_STAGES[0];
+      let next = EVOLUTION_STAGES[1];
+      for (let i = 0; i < EVOLUTION_STAGES.length; i++) {
+        if (xp >= EVOLUTION_STAGES[i].minXP) {
+          current = EVOLUTION_STAGES[i];
+          next = EVOLUTION_STAGES[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
+
+    function gainXP(amount, reasonText) {
+      const prevStage = getEvolutionStage(appState.xp).current;
+      appState.xp += amount;
+      const newStage = getEvolutionStage(appState.xp).current;
+      saveAppState();
+      refreshDashboard();
+
+      showToast(`${reasonText} (+${amount} XP 獲得！)`);
+
+      // 進化しきい値を超えたらお祝いモーダル表示
+      if (newStage.stageNum > prevStage.stageNum) {
+        openEvoModal(newStage);
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      const text = document.getElementById("toast-message");
+      text.innerText = msg;
+      banner.classList.remove("hidden");
+      lucide.createIcons();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 5. 学年モード切替 & タブ切替
+    // =========================================================================
+    window.setGradeMode = function(mode) {
+      appState.grade = mode;
+      currentQuizFilter = "all";
+      currentQuizIdx = 0;
+      selectedAppliedSub = null;
+      selectedAppliedThemeIdx = null;
+      saveAppState();
+
+      applyGradeTheme();
+      refreshDashboard();
+      renderQuizSubjectFilters();
+      renderBasicQuiz();
+      renderAppliedSubjects();
+      document.getElementById("applied-theme-area").classList.add("hidden");
+      document.getElementById("applied-problem-card").classList.add("hidden");
+      document.getElementById("applied-result-card").classList.add("hidden");
+      document.getElementById("exam-active-area").classList.add("hidden");
+      document.getElementById("exam-result-area").classList.add("hidden");
+
+      showToast(mode === "elem" ? "小学生モードに切り替えました！" : "中学生モードに切り替えました！");
+    };
+
+    function applyGradeTheme() {
+      const isElem = appState.grade === "elem";
+      const btnElem = document.getElementById("btn-mode-elem");
+      const btnJhs = document.getElementById("btn-mode-jhs");
+      const badge = document.getElementById("grade-badge");
+      const logoBg = document.getElementById("header-logo-bg");
+
+      if (isElem) {
+        btnElem.className = "px-3 py-1.5 rounded-lg transition bg-sky-600 text-white shadow";
+        btnJhs.className = "px-3 py-1.5 rounded-lg transition text-slate-400 hover:text-white";
+        badge.className = "text-xs bg-sky-950 text-sky-300 border border-sky-700 px-2.5 py-0.5 rounded-full font-bold";
+        badge.innerText = "小学生モード";
+        logoBg.className = "bg-gradient-to-br from-sky-500 to-emerald-500 p-2.5 rounded-xl text-white shadow-lg";
+        document.getElementById("radar-section-title").innerHTML = `<i data-lucide="pie-chart" class="text-sky-400 w-5 h-5"></i> 小学生 5教科 習熟度レーダーチャート`;
+        document.getElementById("quiz-header-title").innerText = "小学生 5教科 基礎スピードクイズ";
+        document.getElementById("applied-header-title").innerText = "小学生 応用・思考力シナリオ演習（全20テーマ・40問）";
+        document.getElementById("exam-header-title").innerText = "小学生 5教科 定期テスト模擬チャレンジ";
+      } else {
+        btnJhs.className = "px-3 py-1.5 rounded-lg transition bg-purple-600 text-white shadow";
+        btnElem.className = "px-3 py-1.5 rounded-lg transition text-slate-400 hover:text-white";
+        badge.className = "text-xs bg-purple-950 text-purple-300 border border-purple-700 px-2.5 py-0.5 rounded-full font-bold";
+        badge.innerText = "中学生モード";
+        logoBg.className = "bg-gradient-to-br from-indigo-500 to-purple-600 p-2.5 rounded-xl text-white shadow-lg";
+        document.getElementById("radar-section-title").innerHTML = `<i data-lucide="pie-chart" class="text-purple-400 w-5 h-5"></i> 中学生 5教科 習熟度レーダーチャート`;
+        document.getElementById("quiz-header-title").innerText = "中学生 5教科 基礎スピードクイズ";
+        document.getElementById("applied-header-title").innerText = "中学生 応用・思考力シナリオ演習（全20テーマ・40問）";
+        document.getElementById("exam-header-title").innerText = "中学生 5教科 定期テスト模擬チャレンジ";
+      }
+      lucide.createIcons();
+    }
+
+    window.switchTab = function(tabName) {
+      const tabs = ["dashboard", "basic", "applied", "exam"];
+      const activeClass = appState.grade === "elem" ? "tab-active-elem" : "tab-active-jhs";
+
+      tabs.forEach(t => {
+        const sec = document.getElementById(`sec-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove("tab-active-elem", "tab-active-jhs", "text-slate-400");
+        if (t === tabName) {
+          sec.classList.remove("hidden");
+          btn.classList.add(activeClass);
+        } else {
+          sec.classList.add("hidden");
+          btn.classList.add("text-slate-400");
+        }
+      });
+
+      if (tabName === "dashboard") {
+        refreshDashboard();
+      }
+    };
+
+    // =========================================================================
+    // 6. ダッシュボード描画 & レーダーチャート
+    // =========================================================================
+    function refreshDashboard() {
+      const xp = appState.xp;
+      const level = getLevelFromXP(xp);
+      const { current, next } = getEvolutionStage(xp);
+      const traits = analyzeCharacterTraits(appState.charProfile);
+
+      document.getElementById("char-stage-badge").innerText = `第${current.stageNum}形態`;
+      document.getElementById("char-element-badge").innerText = `${traits.element.name}・${traits.speciesLabel}`;
+      document.getElementById("char-level-badge").innerText = `Lv. ${level}`;
+      document.getElementById("char-name-display").innerText = appState.charProfile.name;
+      document.getElementById("char-title-display").innerText = `${current.title}`;
+      document.getElementById("char-desc-display").innerText = current.desc;
+      document.getElementById("char-profile-sub").innerText = `誕生日: ${appState.charProfile.birthdate} ／ 好き: ${appState.charProfile.like}`;
+
+      // キャラSVG描画
+      document.getElementById("char-svg-container").innerHTML = buildCharacterSVG(
+        appState.charProfile,
+        current.stageNum,
+        appState.equippedReward
+      );
+
+      // 経験値バー
+      if (next) {
+        const span = next.minXP - current.minXP;
+        const gained = xp - current.minXP;
+        const pct = Math.min(100, Math.max(0, Math.round((gained / span) * 100)));
+        document.getElementById("xp-progress-text").innerText = `${xp} / ${next.minXP} XP`;
+        document.getElementById("xp-progress-bar").style.width = `${pct}%`;
+        document.getElementById("next-evo-name").innerText = `第${next.stageNum}形態`;
+        document.getElementById("next-xp-remaining").innerText = `あと ${next.minXP - xp} XP`;
+      } else {
+        document.getElementById("xp-progress-text").innerText = `${xp} XP (MAX進化)`;
+        document.getElementById("xp-progress-bar").style.width = "100%";
+        document.getElementById("next-evo-name").innerText = "最終形態到達！";
+        document.getElementById("next-xp-remaining").innerText = "MASTER";
+      }
+
+      // 進化ロードマップ描画
+      const roadmapEl = document.getElementById("evolution-roadmap");
+      roadmapEl.innerHTML = "";
+      EVOLUTION_STAGES.forEach(st => {
+        const unlocked = xp >= st.minXP;
+        const card = document.createElement("div");
+        card.className = `p-3 rounded-xl border text-center space-y-1 transition ${
+          unlocked
+            ? "bg-slate-900 border-amber-500/60 text-white"
+            : "bg-slate-950/60 border-slate-800 text-slate-500 opacity-65"
+        }`;
+        card.innerHTML = `
+          <div class="text-[10px] font-bold ${unlocked ? "text-amber-400" : "text-slate-500"}">第${st.stageNum}形態 (${st.minXP}XP~)</div>
+          <div class="w-12 h-12 mx-auto">${buildCharacterSVG(appState.charProfile, st.stageNum, null)}</div>
+          <div class="font-bold text-[11px] truncate">${unlocked ? st.title : "？？？"}</div>
+        `;
+        roadmapEl.appendChild(card);
+      });
+
+      // 獲得済み報酬リスト描画
+      const rewardListEl = document.getElementById("unlocked-rewards-list");
+      document.getElementById("reward-count-text").innerText = `${appState.unlockedRewards.length} / ${EXAM_REWARDS.length} 個`;
+      if (appState.unlockedRewards.length === 0) {
+        rewardListEl.innerHTML = `<span class="text-[11px] text-slate-500">まだ報酬がありません。定期テスト模擬に挑戦しよう！</span>`;
+      } else {
+        rewardListEl.innerHTML = "";
+        appState.unlockedRewards.forEach(rId => {
+          const rObj = EXAM_REWARDS.find(r => r.id === rId);
+          if (!rObj) return;
+          const isEquipped = appState.equippedReward === rId;
+          const btn = document.createElement("button");
+          btn.className = `px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition ${
+            isEquipped
+              ? "bg-amber-500 text-slate-950 border-amber-300 shadow"
+              : "bg-slate-800 text-slate-200 border-slate-600 hover:border-amber-400"
+          }`;
+          btn.innerHTML = `<i data-lucide="${rObj.icon}" class="w-3 h-3"></i> ${rObj.name} ${isEquipped ? "(装着中)" : ""}`;
+          btn.onclick = () => {
+            appState.equippedReward = isEquipped ? null : rId;
+            saveAppState();
+            refreshDashboard();
+          };
+          rewardListEl.appendChild(btn);
+        });
+      }
+
+      // 学年別統計
+      const gStats = appState.stats[appState.grade];
+      document.getElementById("stat-basic-count").innerText = `${gStats.basicSolved} 問`;
+      document.getElementById("stat-applied-count").innerText = `${gStats.appliedCleared.length} / 20`;
+      document.getElementById("stat-exam-best").innerText = gStats.examBest !== null ? `${gStats.examBest} 点` : "- 点";
+
+      document.getElementById("advice-speaker").innerText = `${appState.charProfile.name}からのアドバイス`;
+      renderRadarChart();
+      lucide.createIcons();
+    }
+
+    function renderRadarChart() {
+      const gStats = appState.stats[appState.grade];
+      const labels = SUBJECTS[appState.grade];
+      const percentages = gStats.subjectCorrect.map((c, idx) => {
+        const tot = gStats.subjectTotal[idx] || 7;
+        return Math.min(100, Math.round((c / tot) * 100));
+      });
+      const avg = Math.round(percentages.reduce((a, b) => a + b, 0) / 5);
+      document.getElementById("overall-mastery").innerText = `総合理解度: ${avg}%`;
+
+      const minVal = Math.min(...percentages);
+      const minIdx = percentages.indexOf(minVal);
+      const feedbackEl = document.getElementById("radar-feedback-text");
+
+      if (avg === 0) {
+        feedbackEl.innerText = `「${appState.charProfile.name}」と一緒に勉強をはじめよう！まずは基礎トレーニングで5教科をバランスよく解いてみてね。`;
+      } else {
+        feedbackEl.innerText = `いま一番のびしろがある教科は「${labels[minIdx]}」（理解度 ${minVal}%）だよ！基礎クイズで教科を選んで復習すると一気にレベルアップできるよ！`;
+      }
+
+      const canvas = document.getElementById("radarChart");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (radarChartInstance) radarChartInstance.destroy();
+
+      const isElem = appState.grade === "elem";
+      radarChartInstance = new Chart(ctx, {
+        type: "radar",
+        data: {
+          labels: labels,
+          datasets: [{
+            label: "習熟度 (%)",
+            data: percentages,
+            backgroundColor: isElem ? "rgba(56, 189, 248, 0.25)" : "rgba(168, 85, 247, 0.25)",
+            borderColor: isElem ? "rgba(56, 189, 248, 0.95)" : "rgba(168, 85, 247, 0.95)",
+            borderWidth: 2.5,
+            pointBackgroundColor: isElem ? "#38bdf8" : "#c084fc",
+            pointBorderColor: "#fff"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              angleLines: { color: "rgba(255,255,255,0.14)" },
+              grid: { color: "rgba(255,255,255,0.14)" },
+              pointLabels: { color: "#e2e8f0", font: { size: 12, weight: "bold", family: "Noto Sans JP" } },
+              ticks: { backdropColor: "transparent", color: "#94a3b8", stepSize: 20, showLabelBackdrop: false },
+              suggestedMin: 0,
+              suggestedMax: 100
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. 基礎トレーニング機能（+10 XP）
+    // =========================================================================
+    function getFilteredBasicQuestions() {
+      const pool = BASIC_QUIZ_DB[appState.grade];
+      if (currentQuizFilter === "all") return pool;
+      return pool.filter(q => q.subIdx === parseInt(currentQuizFilter, 10));
+    }
+
+    function renderQuizSubjectFilters() {
+      const container = document.getElementById("quiz-subject-filters");
+      container.innerHTML = "";
+      const labels = SUBJECTS[appState.grade];
+
+      const allBtn = document.createElement("button");
+      allBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition ${currentQuizFilter === "all" ? "bg-sky-600 border-sky-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500"}`;
+      allBtn.innerText = "全教科 (35問)";
+      allBtn.onclick = () => { currentQuizFilter = "all"; currentQuizIdx = 0; renderQuizSubjectFilters(); renderBasicQuiz(); };
+      container.appendChild(allBtn);
+
+      labels.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        const active = String(currentQuizFilter) === String(idx);
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? "bg-sky-600 border-sky-400 text-white" : "bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500"}`;
+        btn.innerText = `${name} (7問)`;
+        btn.onclick = () => { currentQuizFilter = String(idx); currentQuizIdx = 0; renderQuizSubjectFilters(); renderBasicQuiz(); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderBasicQuiz() {
+      const list = getFilteredBasicQuestions();
+      if (currentQuizIdx >= list.length) currentQuizIdx = 0;
+      const item = list[currentQuizIdx];
+      const subName = SUBJECTS[appState.grade][item.subIdx];
+
+      document.getElementById("quiz-progress").innerText = `第 ${currentQuizIdx + 1} / ${list.length} 問`;
+      document.getElementById("quiz-category").innerText = `教科：${subName}`;
+      document.getElementById("quiz-question").innerText = item.q;
+      document.getElementById("quiz-explanation").classList.add("hidden");
+      document.getElementById("quiz-total-correct").innerText = `${appState.stats[appState.grade].basicSolved} 問`;
+
+      // 選択肢をシャッフル表示
+      const indexedOpts = item.opts.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      for (let i = indexedOpts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
+      }
+
+      const optsEl = document.getElementById("quiz-options");
+      optsEl.innerHTML = "";
+      let answered = false;
+
+      indexedOpts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left p-4 bg-slate-900 hover:bg-slate-700/80 border border-slate-700 rounded-xl text-sm text-slate-100 transition flex items-center gap-3";
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-xs font-bold text-slate-300 shrink-0">${i + 1}</span>
+          <span class="flex-1">${opt.text}</span>
+        `;
+        btn.onclick = () => {
+          if (answered) return;
+          answered = true;
+
+          const correctText = item.opts[item.ans];
+          const expBox = document.getElementById("quiz-explanation");
+          const badge = document.getElementById("quiz-result-badge");
+          const expText = document.getElementById("quiz-explanation-text");
+
+          expBox.classList.remove("hidden");
+          expText.innerText = item.exp;
+
+          if (opt.isCorrect) {
+            btn.classList.remove("border-slate-700");
+            btn.classList.add("border-emerald-500", "bg-emerald-950/50");
+            quizStreak++;
+            const gStats = appState.stats[appState.grade];
+            gStats.basicSolved++;
+            gStats.subjectCorrect[item.subIdx] = Math.min(gStats.subjectTotal[item.subIdx], gStats.subjectCorrect[item.subIdx] + 1);
+            document.getElementById("quiz-streak-count").innerText = `${quizStreak} 連続`;
+            document.getElementById("quiz-total-correct").innerText = `${gStats.basicSolved} 問`;
+
+            badge.className = "font-bold text-sm text-emerald-400 flex items-center gap-1.5";
+            badge.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i> 大正解！ (+10 XP 獲得)`;
+            gainXP(10, "基礎クイズ正解");
+          } else {
+            btn.classList.remove("border-slate-700");
+            btn.classList.add("border-red-500", "bg-red-950/50");
+            quizStreak = 0;
+            document.getElementById("quiz-streak-count").innerText = `0 連続`;
+
+            badge.className = "font-bold text-sm text-red-400 flex items-center gap-1.5";
+            badge.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4"></i> おしい！ 正解は「${correctText}」`;
+          }
+          lucide.createIcons();
+        };
+        optsEl.appendChild(btn);
+      });
+    }
+
+    window.nextBasicQuiz = function() {
+      const list = getFilteredBasicQuestions();
+      currentQuizIdx = (currentQuizIdx + 1) % list.length;
+      renderBasicQuiz();
+    };
+
+    // =========================================================================
+    // 8. 応用・思考力シナリオ演習機能（+60 XP）
+    // =========================================================================
+    function renderAppliedSubjects() {
+      const grid = document.getElementById("applied-subject-grid");
+      grid.innerHTML = "";
+      const db = APPLIED_SCENARIO_DB[appState.grade];
+      const clearedSet = new Set(appState.stats[appState.grade].appliedCleared);
+
+      Object.keys(db).forEach(subKey => {
+        const subObj = db[subKey];
+        const totalThemes = subObj.themes.length;
+        const doneCount = subObj.themes.filter((_, tIdx) => clearedSet.has(`${subKey}-${tIdx}`)).length;
+        const isSelected = selectedAppliedSub === subKey;
+
+        const btn = document.createElement("button");
+        btn.className = `p-3.5 rounded-xl border text-left transition space-y-1 ${isSelected ? "bg-amber-950/60 border-amber-500 text-white" : "bg-slate-900 border-slate-700 hover:border-amber-500/70 text-slate-200"}`;
+        btn.onclick = () => selectAppliedSubject(subKey);
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm">${subObj.subName}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${doneCount === totalThemes ? "bg-emerald-950 text-emerald-300 border border-emerald-700" : "bg-slate-800 text-slate-400"}">${doneCount}/${totalThemes}</span>
+          </div>
+          <div class="text-[11px] text-slate-400">思考力・応用演習</div>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectAppliedSubject(subKey) {
+      selectedAppliedSub = subKey;
+      selectedAppliedThemeIdx = null;
+      renderAppliedSubjects();
+
+      const area = document.getElementById("applied-theme-area");
+      const listEl = document.getElementById("applied-theme-list");
+      area.classList.remove("hidden");
+      listEl.innerHTML = "";
+
+      const themes = APPLIED_SCENARIO_DB[appState.grade][subKey].themes;
+      const clearedSet = new Set(appState.stats[appState.grade].appliedCleared);
+
+      themes.forEach((th, idx) => {
+        const isDone = clearedSet.has(`${subKey}-${idx}`);
+        const btn = document.createElement("button");
+        btn.className = `p-3.5 rounded-xl border text-left text-xs transition flex items-center justify-between gap-2 ${
+          isDone
+            ? "bg-emerald-950/30 border-emerald-700 text-emerald-200 font-bold"
+            : "bg-slate-900 border-slate-700 hover:border-amber-500 text-slate-200"
+        }`;
+        btn.innerHTML = `
+          <span>${th.title}</span>
+          ${isDone ? '<span class="text-[10px] bg-emerald-800 text-white px-2 py-0.5 rounded-full shrink-0">クリア済</span>' : '<span class="text-[10px] text-amber-400 shrink-0">+60 XP</span>'}
+        `;
+        btn.onclick = () => loadAppliedTheme(idx);
+        listEl.appendChild(btn);
+      });
+
+      document.getElementById("applied-problem-card").classList.add("hidden");
+      document.getElementById("applied-result-card").classList.add("hidden");
+    }
+
+    function loadAppliedTheme(themeIdx) {
+      selectedAppliedThemeIdx = themeIdx;
+      const subObj = APPLIED_SCENARIO_DB[appState.grade][selectedAppliedSub];
+      const theme = subObj.themes[themeIdx];
+
+      document.getElementById("applied-badge").innerText = `${subObj.subName}・応用チャレンジ`;
+      document.getElementById("applied-title").innerText = theme.title;
+      document.getElementById("applied-desc").innerText = theme.desc;
+
+      const container = document.getElementById("applied-questions-container");
+      container.innerHTML = "";
+      appliedUserAnswers = {};
+      currentAppliedQuestions = [];
+
+      theme.questions.forEach((q, qIdx) => {
+        const opts = [q.correct, ...q.distractors].sort(() => Math.random() - 0.5);
+        const correctIdx = opts.indexOf(q.correct);
+        currentAppliedQuestions.push({ text: q.text, opts, correctIdx, exp: q.exp });
+
+        const box = document.createElement("div");
+        box.className = "bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-3";
+        box.innerHTML = `<div class="text-sm font-bold text-white">${q.text}</div>`;
+
+        const optWrap = document.createElement("div");
+        optWrap.className = "space-y-2";
+
+        opts.forEach((optText, oIdx) => {
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "applied-opt w-full text-left p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs sm:text-sm text-slate-200 transition flex items-center gap-2.5";
+          item.innerHTML = `<span class="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-[11px]">${oIdx + 1}</span><span>${optText}</span>`;
+          item.onclick = () => {
+            appliedUserAnswers[qIdx] = oIdx;
+            optWrap.querySelectorAll(".applied-opt").forEach(el => {
+              el.classList.remove("border-amber-500", "bg-amber-950/40");
+              el.classList.add("border-slate-800", "bg-slate-950");
+            });
+            item.classList.remove("border-slate-800", "bg-slate-950");
+            item.classList.add("border-amber-500", "bg-amber-950/40");
+          };
+          optWrap.appendChild(item);
+        });
+
+        box.appendChild(optWrap);
+        container.appendChild(box);
+      });
+
+      const card = document.getElementById("applied-problem-card");
+      card.classList.remove("hidden");
+      document.getElementById("applied-result-card").classList.add("hidden");
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.evaluateAppliedAnswers = function() {
+      const total = currentAppliedQuestions.length;
+      for (let i = 0; i < total; i++) {
+        if (appliedUserAnswers[i] === undefined) {
+          showToast(`すべての問題（全${total}問）に答えてから判定しよう！`);
+          return;
+        }
+      }
+
+      let correctCount = 0;
+      const expList = document.getElementById("applied-explanations-container");
+      expList.innerHTML = "";
+
+      currentAppliedQuestions.forEach((q, idx) => {
+        const isOk = appliedUserAnswers[idx] === q.correctIdx;
+        if (isOk) correctCount++;
+
+        const div = document.createElement("div");
+        div.className = `p-4 rounded-xl border text-xs space-y-1.5 ${isOk ? "bg-emerald-950/30 border-emerald-700 text-emerald-200" : "bg-red-950/30 border-red-700 text-red-200"}`;
+        div.innerHTML = `
+          <div class="font-bold text-sm">${isOk ? "⭕ 正解！" : "❌ 不正解"} ： ${q.text}</div>
+          <div><b>キミの答え：</b>${q.opts[appliedUserAnswers[idx]]}</div>
+          ${!isOk ? `<div class="text-emerald-300"><b>正解：</b>${q.opts[q.correctIdx]}</div>` : ""}
+          <div class="text-slate-300 pt-1"><b>くわしい解説：</b>${q.exp}</div>
+        `;
+        expList.appendChild(div);
+      });
+
+      const header = document.getElementById("applied-result-header");
+      if (correctCount === total) {
+        header.className = "p-4 rounded-xl text-center font-bold text-sm bg-emerald-950 text-emerald-300 border border-emerald-600";
+        const key = `${selectedAppliedSub}-${selectedAppliedThemeIdx}`;
+        const gStats = appState.stats[appState.grade];
+
+        if (!gStats.appliedCleared.includes(key)) {
+          gStats.appliedCleared.push(key);
+          const sIdx = parseInt(selectedAppliedSub, 10);
+          gStats.subjectCorrect[sIdx] = Math.min(gStats.subjectTotal[sIdx], gStats.subjectCorrect[sIdx] + 2);
+          header.innerHTML = `🎉 パーフェクトクリア！ (${correctCount}/${total}問正解) ＋60 XP 獲得！`;
+          gainXP(60, "応用シナリオクリア");
+        } else {
+          header.innerHTML = `⭕ 全問正解！ (${correctCount}/${total}問正解) 復習ボーナス ＋15 XP 獲得！`;
+          gainXP(15, "応用シナリオ復習クリア");
+        }
+        selectAppliedSubject(selectedAppliedSub);
+      } else {
+        header.className = "p-4 rounded-xl text-center font-bold text-sm bg-red-950 text-red-300 border border-red-700";
+        header.innerHTML = `おしい！ (${correctCount}/${total}問正解) 解説を読んで全問正解クリアを目指そう！`;
+      }
+
+      const resCard = document.getElementById("applied-result-card");
+      resCard.classList.remove("hidden");
+      resCard.scrollIntoView({ behavior: "smooth" });
+    };
+
+    // =========================================================================
+    // 9. 報酬付き定期テスト模擬（5教科総合10問／20問テスト）
+    // =========================================================================
+    function renderExamRewardsPreview() {
+      const container = document.getElementById("exam-rewards-preview");
+      container.innerHTML = "";
+      EXAM_REWARDS.forEach(rw => {
+        const owned = appState.unlockedRewards.includes(rw.id);
+        const card = document.createElement("div");
+        card.className = `p-3.5 rounded-xl border text-xs space-y-1 ${
+          owned
+            ? "bg-amber-950/30 border-amber-500/70 text-amber-200"
+            : "bg-slate-800/90 border-slate-700 text-slate-300"
+        }`;
+        card.innerHTML = `
+          <div class="flex justify-between items-center font-bold">
+            <span class="flex items-center gap-1 text-amber-300"><i data-lucide="${rw.icon}" class="w-3.5 h-3.5"></i> ${rw.name}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full ${owned ? "bg-emerald-600 text-white" : "bg-slate-900 text-slate-400"}">${owned ? "獲得済" : `${rw.minScore}点~`}</span>
+          </div>
+          <p class="text-[11px] text-slate-400">${rw.desc}</p>
+        `;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    window.startTermExam = function(questionCount = 10) {
+      const grade = appState.grade;
+      const basicPool = BASIC_QUIZ_DB[grade];
+      const appliedDb = APPLIED_SCENARIO_DB[grade];
+      const extraPool = EXTRA_EXAM_POOL[grade];
+
+      // 5教科ごとに候補プール（基礎＋応用＋テスト専用問題）を構築して均等抽出
+      examQuestions = [];
+      examUserAnswers = {};
+      const perSubject = questionCount / 5; // 10問なら各教科2問、20問なら各教科4問
+
+      for (let subIdx = 0; subIdx < 5; subIdx++) {
+        const candidates = [];
+
+        // 基礎問題から候補追加
+        basicPool.filter(q => q.subIdx === subIdx).forEach(b => {
+          candidates.push({
+            subName: SUBJECTS[grade][subIdx],
+            subIdx: subIdx,
+            levelTag: "基礎",
+            q: b.q,
+            opts: [...b.opts].sort(() => Math.random() - 0.5),
+            correctText: b.opts[b.ans],
+            exp: b.exp
+          });
+        });
+
+        // 応用シナリオから候補追加
+        appliedDb[subIdx].themes.forEach(t => {
+          t.questions.forEach(aq => {
+            candidates.push({
+              subName: SUBJECTS[grade][subIdx],
+              subIdx: subIdx,
+              levelTag: "応用",
+              q: `【${t.title}】 ${aq.text}`,
+              opts: [aq.correct, ...aq.distractors].sort(() => Math.random() - 0.5),
+              correctText: aq.correct,
+              exp: aq.exp
+            });
+          });
+        });
+
+        // 定期テスト専用プールから候補追加
+        extraPool.filter(q => q.subIdx === subIdx).forEach(ex => {
+          candidates.push({
+            subName: SUBJECTS[grade][subIdx],
+            subIdx: subIdx,
+            levelTag: ex.levelTag,
+            q: ex.q,
+            opts: [...ex.opts].sort(() => Math.random() - 0.5),
+            correctText: ex.opts[ex.ans],
+            exp: ex.exp
+          });
+        });
+
+        // シャッフルして perSubject 問抽出
+        const shuffled = candidates.sort(() => Math.random() - 0.5);
+        examQuestions.push(...shuffled.slice(0, perSubject));
+      }
+
+      const totalQ = examQuestions.length;
+      const pointPerQ = Math.round(100 / totalQ);
+      const listEl = document.getElementById("exam-questions-list");
+      listEl.innerHTML = "";
+      document.getElementById("exam-paper-title").innerHTML = `<i data-lucide="pen-tool" class="w-4 h-4"></i> 定期テスト解答用紙（全${totalQ}問・各${pointPerQ}点）`;
+      document.getElementById("exam-answered-count").innerText = `解答済み: 0 / ${totalQ} 問`;
+
+      examQuestions.forEach((eq, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-3";
+        card.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-black px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-700">第${idx + 1}問</span>
+            <span class="text-xs font-bold text-slate-300">${eq.subName}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded ${eq.levelTag === "応用" ? "bg-amber-950 text-amber-300" : eq.levelTag === "テスト演習" ? "bg-purple-950 text-purple-300" : "bg-sky-950 text-sky-300"}">${eq.levelTag}</span>
+          </div>
+          <div class="text-sm font-bold text-white leading-relaxed">${eq.q}</div>
+        `;
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2";
+        eq.opts.forEach((optText, oIdx) => {
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.className = "exam-opt-btn p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left text-xs text-slate-200 transition flex items-center gap-2";
+          optBtn.innerHTML = `<span class="font-bold text-slate-400">${oIdx + 1}.</span><span>${optText}</span>`;
+          optBtn.onclick = () => {
+            examUserAnswers[idx] = optText;
+            grid.querySelectorAll(".exam-opt-btn").forEach(b => {
+              b.classList.remove("border-purple-500", "bg-purple-950/50");
+              b.classList.add("border-slate-800", "bg-slate-950");
+            });
+            optBtn.classList.remove("border-slate-800", "bg-slate-950");
+            optBtn.classList.add("border-purple-500", "bg-purple-950/50");
+            document.getElementById("exam-answered-count").innerText = `解答済み: ${Object.keys(examUserAnswers).length} / ${totalQ} 問`;
+          };
+          grid.appendChild(optBtn);
+        });
+
+        card.appendChild(grid);
+        listEl.appendChild(card);
+      });
+
+      lucide.createIcons();
+      document.getElementById("exam-active-area").classList.remove("hidden");
+      document.getElementById("exam-result-area").classList.add("hidden");
+      document.getElementById("exam-active-area").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.submitTermExam = function() {
+      const totalQ = examQuestions.length;
+      if (Object.keys(examUserAnswers).length < totalQ) {
+        showToast(`まだ未解答の問題があります！（現在 ${Object.keys(examUserAnswers).length} / ${totalQ} 問）`);
+        return;
+      }
+
+      const pointPerQ = Math.round(100 / totalQ);
+      let score = 0;
+      const reviewEl = document.getElementById("exam-review-list");
+      reviewEl.innerHTML = "";
+      const gStats = appState.stats[appState.grade];
+
+      examQuestions.forEach((eq, idx) => {
+        const ans = examUserAnswers[idx];
+        const isOk = ans === eq.correctText;
+        if (isOk) {
+          score += pointPerQ;
+          gStats.subjectCorrect[eq.subIdx] = Math.min(gStats.subjectTotal[eq.subIdx], gStats.subjectCorrect[eq.subIdx] + 1);
+        }
+
+        const row = document.createElement("div");
+        row.className = `p-3.5 rounded-xl border text-xs space-y-1 ${isOk ? "bg-emerald-950/25 border-emerald-800 text-emerald-200" : "bg-red-950/25 border-red-800 text-red-200"}`;
+        row.innerHTML = `
+          <div class="font-bold">第${idx + 1}問 [${eq.subName}・${eq.levelTag}] ： ${isOk ? `⭕ 正解 (+${pointPerQ}点)` : "❌ 不正解"}</div>
+          <div>あなたの解答：${ans} ${!isOk ? ` ／ <span class="text-emerald-300 font-bold">正解：${eq.correctText}</span>` : ""}</div>
+          <div class="text-slate-300">解説：${eq.exp}</div>
+        `;
+        reviewEl.appendChild(row);
+      });
+
+      // 最高点更新
+      if (gStats.examBest === null || score > gStats.examBest) {
+        gStats.examBest = score;
+      }
+
+      // ランク＆報酬計算（20問テストは獲得XP増量）
+      const isFull20 = totalQ === 20;
+      let rankLabel = "Cランク";
+      let bonusXP = isFull20 ? 220 : 150;
+      if (score >= 90) { rankLabel = "Sランク（超優秀！）"; bonusXP = isFull20 ? 420 : 300; }
+      else if (score >= 70) { rankLabel = "Aランク（優秀！）"; bonusXP = isFull20 ? 320 : 220; }
+      else if (score >= 50) { rankLabel = "Bランク（合格！）"; bonusXP = isFull20 ? 260 : 180; }
+
+      // 報酬アンロック判定
+      const newlyUnlocked = [];
+      EXAM_REWARDS.forEach(rw => {
+        if (score >= rw.minScore && !appState.unlockedRewards.includes(rw.id)) {
+          appState.unlockedRewards.push(rw.id);
+          appState.equippedReward = rw.id; // 自動装備
+          newlyUnlocked.push(rw.name);
+        }
+      });
+
+      const banner = document.getElementById("exam-score-banner");
+      banner.className = "p-6 rounded-2xl text-center space-y-2 bg-gradient-to-br from-purple-950 to-slate-900 border border-amber-400";
+      banner.innerHTML = `
+        <div class="text-xs font-bold text-amber-300">定期テスト模擬 結果発表</div>
+        <div class="text-4xl font-black text-white font-round">${score} <span class="text-lg">点 / 100点</span></div>
+        <div class="text-base font-bold text-purple-300">評価：${rankLabel} ／ 獲得経験値：+${bonusXP} XP</div>
+        ${newlyUnlocked.length > 0
+          ? `<div class="mt-2 inline-block bg-amber-500 text-slate-950 font-black text-xs px-4 py-1.5 rounded-full">🎁 新しい報酬GET＆装着！「${newlyUnlocked.join("・")}」</div>`
+          : `<div class="text-xs text-slate-400">高得点をとると限定装備アイテムが解放されるよ！</div>`
+        }
+      `;
+
+      renderExamRewardsPreview();
+      gainXP(bonusXP, `定期テスト模擬(${score}点)`);
+
+      document.getElementById("exam-active-area").classList.add("hidden");
+      const resArea = document.getElementById("exam-result-area");
+      resArea.classList.remove("hidden");
+      resArea.scrollIntoView({ behavior: "smooth" });
+    };
+
+    // =========================================================================
+    // 10. モーダル制御（キャラ作成・進化演出・GitHub運用・初期化）
+    // =========================================================================
+    window.openCharModal = function() {
+      document.getElementById("input-char-name").value = appState.charProfile.name;
+      document.getElementById("input-char-birth").value = appState.charProfile.birthdate;
+      document.getElementById("input-char-like").value = appState.charProfile.like;
+      updateCharPreview();
+      document.getElementById("char-modal").classList.remove("hidden");
+    };
+
+    window.closeCharModal = function() {
+      document.getElementById("char-modal").classList.add("hidden");
+    };
+
+    window.setQuickLike = function(word) {
+      document.getElementById("input-char-like").value = word;
+      updateCharPreview();
+    };
+
+    window.updateCharPreview = function() {
+      const tempProfile = {
+        name: document.getElementById("input-char-name").value.trim() || "ルーキー",
+        birthdate: document.getElementById("input-char-birth").value || "2014-04-01",
+        like: document.getElementById("input-char-like").value.trim() || "星と冒険"
+      };
+      const stageNum = getEvolutionStage(appState.xp).current.stageNum;
+      const traits = analyzeCharacterTraits(tempProfile);
+
+      document.getElementById("preview-char-svg").innerHTML = buildCharacterSVG(tempProfile, stageNum, appState.equippedReward);
+      document.getElementById("preview-char-type").innerText = `${traits.element.name} × ${traits.speciesLabel}`;
+    };
+
+    window.saveCharacterProfile = function() {
+      const name = document.getElementById("input-char-name").value.trim() || "ルーキー";
+      const birthdate = document.getElementById("input-char-birth").value || "2014-04-01";
+      const like = document.getElementById("input-char-like").value.trim() || "星と冒険";
+
+      appState.charProfile = { name, birthdate, like };
+      saveAppState();
+      refreshDashboard();
+      closeCharModal();
+      showToast(`オリジナル相棒「${name}」が誕生しました！`);
+    };
+
+    function openEvoModal(stageObj) {
+      document.getElementById("evo-modal-svg").innerHTML = buildCharacterSVG(
+        appState.charProfile,
+        stageObj.stageNum,
+        appState.equippedReward
+      );
+      document.getElementById("evo-modal-stage").innerText = stageObj.stageName;
+      document.getElementById("evo-modal-title").innerText = `${appState.charProfile.name}（${stageObj.title}）`;
+      document.getElementById("evo-modal-desc").innerText = stageObj.desc;
+      document.getElementById("evo-modal").classList.remove("hidden");
+    }
+
+    window.closeEvoModal = function() {
+      document.getElementById("evo-modal").classList.add("hidden");
+    };
+
+    window.openResetModal = function() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    };
+
+    window.closeResetModal = function() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    };
+
+    window.openGithubModal = function() {
+      document.getElementById("github-modal").classList.remove("hidden");
+      lucide.createIcons();
+    };
+
+    window.closeGithubModal = function() {
+      document.getElementById("github-modal").classList.add("hidden");
+    };
+
+    window.confirmResetAllData = function() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      quizStreak = 0;
+      currentQuizIdx = 0;
+      selectedAppliedSub = null;
+      selectedAppliedThemeIdx = null;
+
+      applyGradeTheme();
+      refreshDashboard();
+      renderQuizSubjectFilters();
+      renderBasicQuiz();
+      renderAppliedSubjects();
+      renderExamRewardsPreview();
+      closeResetModal();
+      showToast("学習データを初期化しました。");
+    };
+  </script>
+</body>
+</html>

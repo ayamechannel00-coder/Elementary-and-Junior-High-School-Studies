@@ -6,17 +6,17 @@
   <title>レベルアップ＆進化学習シミュレーター</title>
   <style>
     /* =====================================================================
-       1. デザインシステム＆カラー変数（完全自己完結CSS・外部CDN不要）
+       1. デザインシステム＆カラー変数（完全自己完結CSS・外部CDN不使用）
        ===================================================================== */
     :root {
-      --bg-page: #070b14;
+      --bg-page: #020617;
       --bg-surface: #0f172a;
-      --bg-card: #131c31;
-      --bg-inset: #0a101f;
+      --bg-card: #111c33;
+      --bg-inset: #080e1e;
       --bg-hover: #1e293b;
-      --border: #24324a;
+      --border: #22304a;
       --border-strong: #334155;
-      --text-main: #f1f5f9;
+      --text-main: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
 
@@ -24,7 +24,7 @@
       --accent-light: #fbbf24;
       --accent-dark: #b45309;
       --accent-soft: rgba(245, 158, 11, 0.16);
-      --accent-border: rgba(245, 158, 11, 0.55);
+      --accent-border: rgba(245, 158, 11, 0.58);
 
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.16);
@@ -39,7 +39,7 @@
       --radius-md: 12px;
       --radius-lg: 18px;
       --radius-pill: 9999px;
-      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
     }
 
     body.mode-jhs {
@@ -47,7 +47,7 @@
       --accent-light: #38bdf8;
       --accent-dark: #0369a1;
       --accent-soft: rgba(56, 189, 248, 0.16);
-      --accent-border: rgba(56, 189, 248, 0.55);
+      --accent-border: rgba(56, 189, 248, 0.58);
     }
 
     *, *::before, *::after {
@@ -93,9 +93,9 @@
     /* =====================================================================
        2. アニメーション
        ===================================================================== */
-    @keyframes floatHero {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    @keyframes floatMonster {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.015); }
     }
 
     @keyframes spinAura {
@@ -104,8 +104,8 @@
     }
 
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 0 16px var(--accent-soft); }
-      50% { box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 0 28px var(--accent-border); }
+      0%, 100% { box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.65), 0 0 16px var(--accent-soft); }
+      50% { box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.65), 0 0 30px var(--accent-border); }
     }
 
     @keyframes modalPop {
@@ -114,14 +114,14 @@
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
 
-    .hero-float {
-      animation: floatHero 2.9s ease-in-out infinite;
+    .monster-float {
+      animation: floatMonster 2.8s ease-in-out infinite;
     }
 
     .aura-spin {
       transform-box: fill-box;
       transform-origin: center;
-      animation: spinAura 22s linear infinite;
+      animation: spinAura 20s linear infinite;
     }
 
     /* =====================================================================
@@ -134,7 +134,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(8px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
 
     .header-inner {
@@ -159,7 +159,7 @@
       height: 44px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--accent-light), var(--accent-dark));
-      color: #0b1120;
+      color: #020617;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -230,13 +230,13 @@
     .mode-btn.active-elem {
       background: #d97706;
       color: #fff;
-      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.4);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.45);
     }
 
     .mode-btn.active-jhs {
       background: #0284c7;
       color: #fff;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.45);
     }
 
     .btn {
@@ -258,7 +258,7 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      color: #0b1120;
+      color: #020617;
       font-weight: 800;
       box-shadow: 0 4px 12px var(--accent-soft);
     }
@@ -335,7 +335,6 @@
       border-color: rgba(244, 63, 94, 0.55);
     }
 
-    /* ナビタブ */
     .tab-nav {
       max-width: 1200px;
       margin: 0 auto;
@@ -443,7 +442,7 @@
     }
 
     /* =====================================================================
-       5. キャラクター＆進化ステータス
+       5. モンスター＆進化ステータス
        ===================================================================== */
     .char-showcase {
       display: flex;
@@ -469,14 +468,14 @@
       padding: 4px 12px;
       border-radius: var(--radius-pill);
       background: linear-gradient(135deg, var(--accent-light), var(--accent));
-      color: #0b1120;
+      color: #020617;
     }
 
-    .hero-frame {
-      width: 210px;
-      height: 210px;
-      border-radius: 24px;
-      background: radial-gradient(circle at 50% 42%, #1e293b 0%, #0a101f 80%);
+    .monster-frame {
+      width: 224px;
+      height: 224px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 44%, #1e293b 0%, #060b18 82%);
       border: 2px solid var(--accent-border);
       display: flex;
       align-items: center;
@@ -486,14 +485,14 @@
 
     .hero-name {
       margin: 12px 0 2px;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 900;
       color: #fff;
     }
 
     .hero-evo-title {
       margin: 0;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--accent-light);
     }
@@ -520,7 +519,7 @@
       margin: 10px 0 0;
       font-size: 0.78rem;
       color: var(--text-muted);
-      max-width: 380px;
+      max-width: 390px;
     }
 
     .char-actions {
@@ -531,7 +530,6 @@
       margin-top: 14px;
     }
 
-    /* XPバー */
     .xp-box {
       margin-top: 18px;
       padding: 14px;
@@ -574,7 +572,6 @@
       color: var(--text-muted);
     }
 
-    /* 装備パネル */
     .gear-box {
       margin-top: 16px;
       padding: 14px;
@@ -738,9 +735,12 @@
     }
 
     .roadmap-svg {
-      width: 64px;
-      height: 64px;
+      width: 74px;
+      height: 74px;
       margin: 4px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .roadmap-name {
@@ -929,7 +929,6 @@
       justify-content: flex-end;
     }
 
-    /* 応用シナリオ */
     .theme-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1063,7 +1062,6 @@
       color: #fecdd3;
     }
 
-    /* 定期テスト報酬カード */
     .reward-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1135,7 +1133,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: rgba(2, 6, 23, 0.84);
       backdrop-filter: blur(4px);
       z-index: 60;
       display: flex;
@@ -1149,16 +1147,16 @@
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       width: 100%;
-      max-width: 540px;
+      max-width: 550px;
       padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
       animation: modalPop 0.3s ease forwards;
       max-height: 92vh;
       overflow-y: auto;
     }
 
     .modal-panel.evo {
-      max-width: 400px;
+      max-width: 410px;
       text-align: center;
       border: 2px solid #fbbf24;
     }
@@ -1191,13 +1189,13 @@
 
     @media (min-width: 560px) {
       .char-modal-grid {
-        grid-template-columns: 170px 1fr;
+        grid-template-columns: 185px 1fr;
       }
     }
 
     .char-preview-pane {
-      background: var(--bg-inset);
-      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 42%, #1e293b 0%, #060b18 82%);
+      border: 1px solid var(--accent-border);
       border-radius: var(--radius-md);
       padding: 12px;
       display: flex;
@@ -1289,7 +1287,7 @@
       font-size: 0.74rem;
       color: #64748b;
       border-top: 1px solid var(--border);
-      background: #060a12;
+      background: #020617;
     }
 
     .ico {
@@ -1337,7 +1335,7 @@
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
           </svg>
-          <span>マイキャラ作成</span>
+          <span>マイモンスター作成</span>
         </button>
 
         <button type="button" data-action="openResetModal" class="btn btn-ghost-danger">
@@ -1353,7 +1351,7 @@
     <nav class="tab-nav" aria-label="メインタブ">
       <button type="button" id="tab-dashboard" data-action="switchTab" data-arg="dashboard" class="tab-btn active">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>キャラ育成＆習熟度</span>
+        <span>モンスター育成＆習熟度</span>
       </button>
       <button type="button" id="tab-basic" data-action="switchTab" data-arg="basic" class="tab-btn">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -1382,29 +1380,29 @@
   <!-- メインコンテンツ -->
   <main class="app-main">
 
-    <!-- 0. キャラ育成＆習熟度 -->
+    <!-- 0. モンスター育成＆習熟度 -->
     <section id="sec-dashboard" class="section-stack">
       <div class="dashboard-grid">
-        <!-- 左：マイキャラ＆進化＆装備 -->
+        <!-- 左：マイモンスター＆進化＆装備 -->
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">
               <svg class="ico" style="color:#fbbf24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>マイキャラクター＆進化ステータス</span>
+              <span>マイモンスター＆進化ステータス</span>
             </h2>
             <span id="char-level-badge" class="level-badge">Lv. 1</span>
           </div>
 
           <div class="char-showcase">
-            <div id="char-stage-pill" class="stage-pill">第1形態（Lv.1〜）</div>
-            <div id="char-svg-box" class="hero-frame hero-float"></div>
-            <h3 id="char-display-name" class="hero-name">レン</h3>
-            <p id="char-evo-title" class="hero-evo-title">ルーキー・ストライカー</p>
+            <div id="char-stage-pill" class="stage-pill">第1形態（幼年期・Lv.1〜）</div>
+            <div id="char-svg-box" class="monster-frame monster-float"></div>
+            <h3 id="char-display-name" class="hero-name">ドラゴ</h3>
+            <p id="char-evo-title" class="hero-evo-title">プチ・ベビードラゴン</p>
             <div id="char-tags" class="hero-tags"></div>
             <p id="char-desc" class="hero-desc"></p>
 
             <div class="char-actions">
-              <button type="button" data-action="openCharModal" class="btn btn-ghost">キャラ変更</button>
+              <button type="button" data-action="openCharModal" class="btn btn-ghost">モンスター変更</button>
               <button type="button" data-action="debugAddXP" data-arg="80" class="btn btn-primary">+80 XP テスト</button>
             </div>
           </div>
@@ -1478,7 +1476,7 @@
             <div class="card-header" style="margin-bottom:12px;padding-bottom:10px;">
               <h3 class="card-title" style="font-size:0.9rem;">
                 <svg class="ico" style="color:#34d399" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                <span>進化ロードマップ（4形態：Lv.1 / Lv.3 / Lv.6 / Lv.10）</span>
+                <span>モンスター進化系統図（4形態：Lv.1 / Lv.3 / Lv.6 / Lv.10）</span>
               </h3>
             </div>
             <div id="evo-roadmap" class="roadmap-grid"></div>
@@ -1496,7 +1494,7 @@
             <span>基礎トレーニング</span>
             <span class="badge-pill badge-emerald">正解で +10 XP</span>
           </h2>
-          <p class="banner-desc">5教科の基礎問題をテンポよく解いて土台を作ろう（各モード全35問収録）。</p>
+          <p class="banner-desc">5教科の基礎問題をテンポよく解いてモンスターにエネルギーを与えよう（各モード全35問収録）。</p>
         </div>
         <div id="basic-subject-filters" class="filter-row"></div>
       </div>
@@ -1622,47 +1620,47 @@
         <h3 id="test-summary-title" style="margin:0 0 6px;font-size:1.25rem;font-weight:900;color:#fff;"></h3>
         <p id="test-summary-detail" style="margin:0;font-size:0.88rem;color:var(--text-sub);"></p>
         <div id="test-reward-unlocked" class="summary-unlock-box"></div>
-        <button type="button" data-action="switchTab" data-arg="dashboard" class="btn btn-primary">キャラ育成画面で姿を確認する</button>
+        <button type="button" data-action="switchTab" data-arg="dashboard" class="btn btn-primary">モンスター育成画面で姿を確認する</button>
       </div>
     </section>
 
   </main>
 
-  <!-- マイキャラ作成モーダル -->
+  <!-- マイモンスター作成モーダル -->
   <div id="char-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="char-modal-heading">
     <div class="modal-panel">
       <div class="modal-header">
         <h3 id="char-modal-heading" class="modal-title">
           <svg class="ico" style="color:#38bdf8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-          <span>オリジナルキャラクター作成</span>
+          <span>オリジナルモンスター作成</span>
         </h3>
         <button type="button" data-action="closeCharModal" class="btn btn-ghost" style="padding:5px 9px;">✕</button>
       </div>
 
       <div class="char-modal-grid">
         <div class="char-preview-pane">
-          <div id="char-modal-preview-svg" style="width:140px;height:140px;display:flex;align-items:center;justify-content:center;"></div>
+          <div id="char-modal-preview-svg" style="width:154px;height:154px;display:flex;align-items:center;justify-content:center;"></div>
           <span id="char-modal-preview-label" style="font-size:0.72rem;font-weight:800;color:#38bdf8;margin-top:6px;"></span>
         </div>
 
         <div>
           <div class="form-group">
-            <label for="input-char-name" class="form-label">ニックネーム / 名前</label>
-            <input id="input-char-name" class="form-input" type="text" maxlength="14" placeholder="例：レン、カイト、ソウタ" />
+            <label for="input-char-name" class="form-label">モンスターの名前</label>
+            <input id="input-char-name" class="form-input" type="text" maxlength="14" placeholder="例：ドラゴ、レックス、ボルト" />
           </div>
           <div class="form-group">
             <label for="input-char-bday" class="form-label">生年月日（6属性カラーが決定）</label>
             <input id="input-char-bday" class="form-input" type="date" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label for="input-char-fav" class="form-label">好きなもの（5種族モチーフが決定）</label>
-            <input id="input-char-fav" class="form-input" type="text" maxlength="20" placeholder="例：ドラゴン、ロボ、サッカー、うちゅう、けん" />
+            <label for="input-char-fav" class="form-label">好きなもの（5種族の造形が決定）</label>
+            <input id="input-char-fav" class="form-input" type="text" maxlength="20" placeholder="例：ドラゴン、ロボ、ライオン、うちゅう、けん" />
             <div class="quick-chips">
-              <button type="button" data-action="setQuickFav" data-arg="ドラゴン" class="quick-chip">ドラゴン</button>
-              <button type="button" data-action="setQuickFav" data-arg="ロボ" class="quick-chip">メカ</button>
-              <button type="button" data-action="setQuickFav" data-arg="サッカー" class="quick-chip">アスリート</button>
-              <button type="button" data-action="setQuickFav" data-arg="うちゅう" class="quick-chip">コスモ</button>
-              <button type="button" data-action="setQuickFav" data-arg="けん" class="quick-chip">ブレード</button>
+              <button type="button" data-action="setQuickFav" data-arg="ドラゴン" class="quick-chip">ドラゴン系</button>
+              <button type="button" data-action="setQuickFav" data-arg="ロボ" class="quick-chip">メカ系</button>
+              <button type="button" data-action="setQuickFav" data-arg="ライオン" class="quick-chip">ビースト系</button>
+              <button type="button" data-action="setQuickFav" data-arg="うちゅう" class="quick-chip">コスモ系</button>
+              <button type="button" data-action="setQuickFav" data-arg="けん" class="quick-chip">ブレード系</button>
             </div>
           </div>
         </div>
@@ -1670,7 +1668,7 @@
 
       <div class="modal-footer">
         <button type="button" data-action="closeCharModal" class="btn btn-ghost">キャンセル</button>
-        <button type="button" data-action="saveCharacterProfile" class="btn btn-primary">この内容でキャラ生成</button>
+        <button type="button" data-action="saveCharacterProfile" class="btn btn-primary">このモンスターで決定</button>
       </div>
     </div>
   </div>
@@ -1678,11 +1676,11 @@
   <!-- 進化お祝いモーダル -->
   <div id="evo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-panel evo">
-      <div style="font-size:0.72rem;font-weight:900;letter-spacing:0.14em;color:#fbbf24;">EVOLUTION UNLOCKED!</div>
-      <h3 id="evo-modal-title" style="margin:8px 0 12px;font-size:1.25rem;font-weight:900;color:#fff;"></h3>
-      <div id="evo-modal-svg" style="width:176px;height:176px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;"></div>
+      <div style="font-size:0.72rem;font-weight:900;letter-spacing:0.14em;color:#fbbf24;">MONSTER EVOLUTION!</div>
+      <h3 id="evo-modal-title" style="margin:8px 0 12px;font-size:1.22rem;font-weight:900;color:#fff;"></h3>
+      <div id="evo-modal-svg" style="width:190px;height:190px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;"></div>
       <p id="evo-modal-desc" style="margin:0 0 18px;font-size:0.82rem;color:var(--text-sub);"></p>
-      <button type="button" data-action="closeEvoModal" class="btn btn-primary" style="width:100%;padding:12px;">やったね！続ける</button>
+      <button type="button" data-action="closeEvoModal" class="btn btn-primary" style="width:100%;padding:12px;">やったね！進化完了</button>
     </div>
   </div>
 
@@ -1717,34 +1715,53 @@
       /* =====================================================================
          1. 基本定数・マスターデータ
          ===================================================================== */
-      const STORAGE_KEY = "evo_study_sim_v5_standalone";
+      const STORAGE_KEY = "evo_study_sim_v6_monster";
       const XP_PER_LEVEL = 80;
       const SUBJECTS = ["国語", "算数/数学", "理科", "社会", "英語"];
 
       const GEAR_DEFS = [
-        { id: "visor", name: "エナジー・バイザー", cond: "テスト1回受験", desc: "目元に鋭いエナジーラインを追加。", color: "#38bdf8" },
-        { id: "blade", name: "ブレイブ・ブレード", cond: "正答率60%以上", desc: "手元に光のエネルギーブレードを装備。", color: "#34d399" },
-        { id: "wing",  name: "ソニック・ウイング", cond: "正答率80%以上", desc: "背中に加速する光翼を展開。", color: "#fbbf24" },
-        { id: "crown", name: "スター・クラウン",   cond: "正答率100%満点", desc: "頭上に輝く王冠を装着。", color: "#c084fc" }
+        { id: "visor", name: "エナジー・バイザー", cond: "テスト1回受験", desc: "目元に鋭いサイバー発光バイザーを装着。", color: "#38bdf8" },
+        { id: "blade", name: "ブレイブ・ブレード", cond: "正答率60%以上", desc: "右腕に巨大な光のエネルギー大剣を装備。", color: "#34d399" },
+        { id: "wing",  name: "ソニック・ウイング", cond: "正答率80%以上", desc: "背中に音速で羽ばたく光翼を展開。", color: "#fbbf24" },
+        { id: "crown", name: "スター・クラウン",   cond: "正答率100%満点", desc: "頭上に王者を示す黄金の王冠を装着。", color: "#c084fc" }
       ];
 
       const EVO_STAGES = [
-        { minLv: 1,  stage: "第1形態", title: "ルーキー・ストライカー",   desc: "小さな火花を宿す駆け出しヒーロー。基礎と演習でパワーを溜めよう！" },
-        { minLv: 3,  stage: "第2形態", title: "ブレイズ・バンガード",     desc: "装甲とスピードが覚醒した前線アタッカー。手強い問題にも怯まず突撃だ！" },
-        { minLv: 6,  stage: "第3形態", title: "サンダー・ナイト",         desc: "属性オーラと鋭い眼光を備えた実力者。応用シナリオも次々突破できる！" },
-        { minLv: 10, stage: "最終形態", title: "ギャラクシー・レジェンド", desc: "全力を極めた超覚醒ヒーロー！どんなテストも切り拓く伝説の勇者だ！" }
+        {
+          minLv: 1,
+          stage: "第1形態（幼年期）",
+          title: "プチ・ベビーモンスター",
+          desc: "大きな頭とぷっくりした体を持つ幼年期モンスター。学習でエネルギーを溜めて進化しよう！"
+        },
+        {
+          minLv: 3,
+          stage: "第2形態（成長期）",
+          title: "クロウ・ビーストファイター",
+          desc: "鋭いカギ爪・獣脚・背びれが発達した成長期モンスター！キバをむいて難問に立ち向かう！"
+        },
+        {
+          minLv: 6,
+          stage: "第3形態（完全体）",
+          title: "ギガ・ウイングワイバーン",
+          desc: "逆三角形の屈強な体躯に肩アーマー・肩トゲ・巨大な翼を備えた完全体モンスターへ覚醒！"
+        },
+        {
+          minLv: 10,
+          stage: "最終形態（究極体）",
+          title: "オメガ・カオスエンペラー",
+          desc: "4枚翼・全身の黄金装甲・額の王冠クレスト・属性オーラを纏う伝説の究極神獣モンスター！"
+        }
       ];
 
       const ELEMENTS = [
-        { key: "fire",    name: "フレイム(炎)", primary: "#ef4444", secondary: "#fb923c" },
-        { key: "water",   name: "アクア(水)",   primary: "#0284c7", secondary: "#38bdf8" },
-        { key: "thunder", name: "サンダー(雷)", primary: "#eab308", secondary: "#fde047" },
-        { key: "wind",    name: "ゲイル(風)",   primary: "#10b981", secondary: "#34d399" },
-        { key: "shadow",  name: "ナイト(影)",   primary: "#6366f1", secondary: "#a5b4fc" },
-        { key: "solar",   name: "ソーラー(光)", primary: "#f59e0b", secondary: "#fcd34d" }
+        { key: "fire",    name: "フレイム(炎)", primary: "#ef4444", secondary: "#fb923c", dark: "#7f1d1d", belly: "#fed7aa" },
+        { key: "water",   name: "アクア(水)",   primary: "#0284c7", secondary: "#38bdf8", dark: "#0c4a6e", belly: "#bae6fd" },
+        { key: "thunder", name: "サンダー(雷)", primary: "#eab308", secondary: "#fde047", dark: "#713f12", belly: "#fef08a" },
+        { key: "wind",    name: "ゲイル(風)",   primary: "#10b981", secondary: "#34d399", dark: "#064e3b", belly: "#a7f3d0" },
+        { key: "shadow",  name: "ナイト(影)",   primary: "#6366f1", secondary: "#a5b4fc", dark: "#312e81", belly: "#c7d2fe" },
+        { key: "solar",   name: "ソーラー(光)", primary: "#f59e0b", secondary: "#fcd34d", dark: "#78350f", belly: "#fde68a" }
       ];
 
-      // 構文エラーを防ぐ構造化ファクトリ関数
       function qItem(subj, q, opts, ans, exp) {
         return { subj: subj, q: q, opts: opts, ans: ans, exp: exp };
       }
@@ -2059,7 +2076,7 @@
           mode: mode === "jhs" ? "jhs" : "elem",
           xp: 0,
           char: {
-            name: "レン",
+            name: "ドラゴ",
             bday: "2014-05-12",
             fav: "ドラゴン"
           },
@@ -2093,7 +2110,7 @@
           const base = createInitialState(parsed.mode);
           state = Object.assign({}, base, parsed);
           state.mode = parsed.mode === "jhs" ? "jhs" : "elem";
-          state.char = Object.assign({ name: "レン", bday: "2014-05-12", fav: "ドラゴン" }, parsed.char || {});
+          state.char = Object.assign({ name: "ドラゴ", bday: "2014-05-12", fav: "ドラゴン" }, parsed.char || {});
           const normalizeStats = function (arr) {
             return SUBJECTS.map(function (_, i) {
               const item = Array.isArray(arr) && arr[i] ? arr[i] : {};
@@ -2122,7 +2139,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          // プライベートブラウジング等での保存失敗を安全に無視
+          // ストレージ無効環境でもエラーにしない
         }
       }
 
@@ -2139,7 +2156,7 @@
       }
 
       /* =====================================================================
-         4. キャラクター属性・種族判定＆高精細インラインSVGレンダラー
+         4. モンスター属性・種族判定＆4段階劇的進化SVGレンダラー
          ===================================================================== */
       function getLevelFromXP(xp) {
         return Math.floor(Math.max(0, xp) / XP_PER_LEVEL) + 1;
@@ -2165,179 +2182,293 @@
       function getSpeciesFromFav(favStr) {
         const s = String(favStr || "").toLowerCase();
         if (s.includes("ドラ") || s.includes("りゅう") || s.includes("竜") || s.includes("dragon")) {
-          return { key: "dragon", label: "ドラゴン系" };
+          return { key: "dragon", label: "ドラゴン種" };
         }
         if (s.includes("ロボ") || s.includes("メカ") || s.includes("でんき") || s.includes("robot") || s.includes("mech")) {
-          return { key: "mech", label: "メカ・ストライカー系" };
+          return { key: "mech", label: "メカ種" };
         }
-        if (s.includes("サッカー") || s.includes("野球") || s.includes("バスケ") || s.includes("スポーツ") || s.includes("soccer") || s.includes("baseball")) {
-          return { key: "ace", label: "アスリート・エース系" };
+        if (s.includes("ライオン") || s.includes("オオカミ") || s.includes("獣") || s.includes("サッカー") || s.includes("ビースト") || s.includes("beast")) {
+          return { key: "beast", label: "ビースト種" };
         }
         if (s.includes("ほし") || s.includes("星") || s.includes("うちゅう") || s.includes("宇宙") || s.includes("space")) {
-          return { key: "astro", label: "コスモ・ブレイバー系" };
+          return { key: "astro", label: "コスモ種" };
         }
-        return { key: "blade", label: "ブレード・ヒーロー系" };
+        return { key: "blade", label: "ブレード種" };
       }
 
       let svgUidCounter = 0;
 
-      function buildHeroSVG(lv, charInfo, equippedList, sizePx) {
+      /**
+       * 人間っぽさを一切排した本格モンスターSVGレンダラー
+       * stageIdx = 0 (Lv.1〜): 幼年期（2頭身・ぷっくり体型・丸尻尾・小さな角とキバ）
+       * stageIdx = 1 (Lv.3〜): 成長期（獣脚・3本カギ爪・胸の結晶コア・ギザギザ背びれ＆長尾）
+       * stageIdx = 2 (Lv.6〜): 完全体（逆三角形の重装体躯・肩アーマー＆トゲ・2枚翼・4本角・魔方陣）
+       * stageIdx = 3 (Lv.10〜): 究極体（4枚翼・黄金神獣装甲・王冠クレスト・エネルギーオーブ）
+       */
+      function buildMonsterSVG(lv, charInfo, equippedList, sizePx) {
         const el = getElementFromBday(charInfo.bday);
         const sp = getSpeciesFromFav(charInfo.fav);
         const stageIdx = getStageIndex(lv);
-        const uid = "h" + (++svgUidCounter);
+        const uid = "m" + (++svgUidCounter);
         const eq = Array.isArray(equippedList) ? equippedList : [];
-        const px = sizePx || 184;
+        const px = sizePx || 196;
 
         const hasVisor = eq.includes("visor");
         const hasBlade = eq.includes("blade");
         const hasWing  = eq.includes("wing");
         const hasCrown = eq.includes("crown");
 
-        const rpgPlatform =
-          '<ellipse cx="100" cy="176" rx="56" ry="13" fill="#0f172a" opacity="0.72"/>' +
-          '<ellipse cx="100" cy="174" rx="48" ry="10" fill="none" stroke="' + el.secondary + '" stroke-width="2.2" opacity="0.8"/>' +
-          '<ellipse cx="100" cy="174" rx="34" ry="6.5" fill="' + el.primary + '" opacity="0.22"/>';
+        // 1. 足元の召喚魔方陣プラットフォーム
+        const platform =
+          '<ellipse cx="100" cy="182" rx="60" ry="12" fill="#020617" opacity="0.82"/>' +
+          '<ellipse cx="100" cy="180" rx="52" ry="9.5" fill="none" stroke="' + el.secondary + '" stroke-width="2" opacity="0.8"/>' +
+          '<ellipse cx="100" cy="180" rx="36" ry="6" fill="' + el.primary + '" opacity="0.25"/>';
 
-        const magicRing = stageIdx >= 1
-          ? '<g class="aura-spin" opacity="0.58">' +
-            '<circle cx="100" cy="104" r="76" fill="none" stroke="' + el.secondary + '" stroke-width="2" stroke-dasharray="7 7"/>' +
-            '<circle cx="100" cy="28" r="4" fill="' + el.secondary + '"/>' +
-            '<circle cx="100" cy="180" r="3" fill="' + el.primary + '"/>' +
+        // 2. 背面オーラ＆魔方陣（完全体・究極体）
+        const backAura = stageIdx >= 2
+          ? '<g class="aura-spin" opacity="0.72">' +
+              '<circle cx="100" cy="100" r="82" fill="none" stroke="' + el.secondary + '" stroke-width="2.2" stroke-dasharray="10 6"/>' +
+              '<polygon points="100,16 172,140 28,140" fill="none" stroke="' + el.primary + '" stroke-width="1.5" opacity="0.7"/>' +
+              (stageIdx >= 3 ? '<polygon points="100,184 172,60 28,60" fill="none" stroke="#facc15" stroke-width="1.5" opacity="0.75"/>' : '') +
             '</g>'
           : "";
 
-        const wingSVG = (stageIdx >= 2 || hasWing)
-          ? '<g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">' +
-            '<path d="M74,116 Q30,78 16,104 Q32,126 68,136 Z" fill="' + el.primary + '"/>' +
-            '<path d="M68,122 L30,102" stroke="' + el.secondary + '" stroke-width="2" fill="none"/>' +
-            '<path d="M126,116 Q170,78 184,104 Q168,126 132,136 Z" fill="' + el.primary + '"/>' +
-            '<path d="M132,122 L170,102" stroke="' + el.secondary + '" stroke-width="2" fill="none"/>' +
-            '</g>'
-          : '<path d="M74,118 L54,158 L78,152 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>';
-
-        const bladeSVG = (stageIdx >= 1 || hasBlade)
-          ? '<g transform="translate(152, 108) rotate(18)" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">' +
-            '<polygon points="0,-46 7,-26 7,12 -7,12 -7,-26" fill="#f8fafc"/>' +
-            '<line x1="0" y1="-38" x2="0" y2="8" stroke="' + el.secondary + '" stroke-width="2"/>' +
-            '<rect x="-13" y="10" width="26" height="6" rx="2.5" fill="' + el.primary + '"/>' +
-            '<rect x="-3.5" y="16" width="7" height="12" rx="2" fill="#92400e"/>' +
-            '<circle cx="0" cy="30" r="4.5" fill="#facc15"/>' +
-            '</g>'
-          : "";
-
-        const crownSVG = (stageIdx >= 3 || hasCrown)
-          ? '<g stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round">' +
-            '<polygon points="72,50 78,24 92,40 100,20 108,40 122,24 128,50" fill="#facc15"/>' +
-            '<circle cx="100" cy="39" r="4" fill="' + el.primary + '"/>' +
-            '<circle cx="84" cy="43" r="2.6" fill="#38bdf8"/>' +
-            '<circle cx="116" cy="43" r="2.6" fill="#38bdf8"/>' +
-            '</g>'
-          : "";
-
-        let backPart = "";
-        let frontPart = "";
-
-        if (sp.key === "dragon") {
-          backPart = '<path d="M122,148 Q154,154 158,134 Q162,120 148,118 Q152,132 140,136 Q130,138 122,138 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>';
-          frontPart =
-            '<path d="M72,66 L54,34 L82,54 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>' +
-            '<path d="M128,66 L146,34 L118,54 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>' +
-            '<path d="M62,72 Q100,44 138,72 Q124,58 100,62 Q76,58 62,72 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>';
-        } else if (sp.key === "mech") {
-          frontPart =
-            '<line x1="100" y1="48" x2="100" y2="22" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>' +
-            '<line x1="100" y1="48" x2="100" y2="22" stroke="' + el.secondary + '" stroke-width="2.5" stroke-linecap="round"/>' +
-            '<circle cx="100" cy="20" r="6" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.2"/>' +
-            '<polygon points="58,74 70,62 70,88 58,82" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.2"/>' +
-            '<polygon points="142,74 130,62 130,88 142,82" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.2"/>';
-        } else if (sp.key === "astro") {
-          backPart = '<circle cx="100" cy="84" r="42" fill="' + el.primary + '" opacity="0.28"/>';
-          frontPart =
-            '<path d="M62,76 Q100,36 138,76 Q116,54 100,64 Q84,54 62,76 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.2"/>' +
-            '<polygon points="100,24 104,34 114,34 106,40 109,50 100,44 91,50 94,40 86,34 96,34" fill="#facc15" stroke="#0f172a" stroke-width="1.8"/>';
-        } else if (sp.key === "ace") {
-          frontPart =
-            '<path d="M60,78 Q100,44 140,78 L134,62 Q100,40 66,62 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>' +
-            '<polygon points="92,56 108,56 100,67" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>';
-        } else {
-          backPart = '<path d="M122,74 Q148,86 142,114 Q130,102 122,94 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.2"/>';
-          frontPart = '<path d="M62,76 L72,44 L88,60 L100,38 L112,60 L128,44 L138,76 Q100,56 62,76 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round"/>';
+        // 3. 翼（成長期で小翼、完全体で2枚大翼、究極体で4枚神獣翼）
+        let wingsSVG = "";
+        if (stageIdx === 3) {
+          wingsSVG =
+            '<g stroke="#090d16" stroke-width="2.5" stroke-linejoin="round">' +
+              '<path d="M74,98 Q18,38 6,66 Q24,90 66,112 Z" fill="' + el.primary + '"/>' +
+              '<path d="M70,104 L22,66" stroke="#facc15" stroke-width="2.2"/>' +
+              '<path d="M126,98 Q182,38 194,66 Q176,90 134,112 Z" fill="' + el.primary + '"/>' +
+              '<path d="M130,104 L178,66" stroke="#facc15" stroke-width="2.2"/>' +
+              '<path d="M72,114 Q14,96 10,126 Q34,138 70,130 Z" fill="' + el.secondary + '"/>' +
+              '<path d="M128,114 Q186,96 190,126 Q166,138 130,130 Z" fill="' + el.secondary + '"/>' +
+            '</g>';
+        } else if (stageIdx === 2 || hasWing) {
+          wingsSVG =
+            '<g stroke="#090d16" stroke-width="2.5" stroke-linejoin="round">' +
+              '<path d="M74,104 Q22,56 12,86 Q28,112 70,124 Z" fill="' + el.primary + '"/>' +
+              '<path d="M68,112 L24,86" stroke="' + el.secondary + '" stroke-width="2"/>' +
+              '<path d="M126,104 Q178,56 188,86 Q172,112 130,124 Z" fill="' + el.primary + '"/>' +
+              '<path d="M132,112 L176,86" stroke="' + el.secondary + '" stroke-width="2"/>' +
+            '</g>';
+        } else if (stageIdx === 1) {
+          wingsSVG =
+            '<g stroke="#090d16" stroke-width="2.2" stroke-linejoin="round">' +
+              '<polygon points="72,108 44,92 54,120" fill="' + el.secondary + '"/>' +
+              '<polygon points="128,108 156,92 146,120" fill="' + el.secondary + '"/>' +
+            '</g>';
         }
 
+        // 4. 尻尾（進化段階＆種族で大きく伸びてトゲ・刃・ブースト化）
+        let tailSVG = "";
+        if (stageIdx === 0) {
+          tailSVG =
+            '<path d="M124,148 Q154,152 156,134 Q156,122 142,126 Q134,136 122,138 Z" fill="' + el.primary + '" stroke="#090d16" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<circle cx="152" cy="126" r="6" fill="' + el.secondary + '" stroke="#090d16" stroke-width="2"/>';
+        } else if (stageIdx === 1) {
+          tailSVG =
+            '<path d="M122,150 Q168,158 178,124 Q182,106 166,112 Q162,134 124,136 Z" fill="' + el.primary + '" stroke="#090d16" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<polygon points="174,114 188,100 182,124" fill="' + el.secondary + '" stroke="#090d16" stroke-width="2"/>';
+        } else {
+          const tipColor = stageIdx >= 3 ? "#facc15" : el.secondary;
+          tailSVG =
+            '<path d="M122,150 Q176,162 188,116 Q192,90 174,98 Q170,132 122,134 Z" fill="' + el.primary + '" stroke="#090d16" stroke-width="2.6" stroke-linejoin="round"/>' +
+            '<polygon points="182,104 196,82 192,116 172,114" fill="' + tipColor + '" stroke="#090d16" stroke-width="2.2"/>' +
+            '<polygon points="154,142 164,128 168,144" fill="' + tipColor + '" stroke="#090d16" stroke-width="1.8"/>';
+        }
+
+        // 5. 体格・獣脚・カギ爪・腕・肩アーマー（段階ごとの劇的シルエット変化）
+        let bodyAndLimbsSVG = "";
+        if (stageIdx === 0) {
+          // 幼年期：丸っこい2頭身モンスター＋小さなカギ爪
+          bodyAndLimbsSVG =
+            '<g stroke="#090d16" stroke-width="2.5" stroke-linejoin="round">' +
+              '<ellipse cx="82" cy="166" rx="14" ry="9" fill="' + el.dark + '"/>' +
+              '<ellipse cx="118" cy="166" rx="14" ry="9" fill="' + el.dark + '"/>' +
+              '<polygon points="72,171 68,176 76,174" fill="#f8fafc"/>' +
+              '<polygon points="82,172 82,178 86,173" fill="#f8fafc"/>' +
+              '<polygon points="118,172 118,178 114,173" fill="#f8fafc"/>' +
+              '<polygon points="128,171 132,176 124,174" fill="#f8fafc"/>' +
+              '<ellipse cx="100" cy="138" rx="34" ry="30" fill="' + el.primary + '"/>' +
+              '<ellipse cx="100" cy="142" rx="22" ry="20" fill="' + el.belly + '"/>' +
+              '<ellipse cx="64" cy="136" rx="10" ry="13" transform="rotate(24 64 136)" fill="' + el.primary + '"/>' +
+              '<ellipse cx="136" cy="136" rx="10" ry="13" transform="rotate(-24 136 136)" fill="' + el.primary + '"/>' +
+            '</g>';
+        } else if (stageIdx === 1) {
+          // 成長期：ガッシリ獣脚・3本爪・胸コア・背びれ
+          bodyAndLimbsSVG =
+            '<g stroke="#090d16" stroke-width="2.5" stroke-linejoin="round">' +
+              '<path d="M72,144 L64,172 L88,172 L86,144 Z" fill="' + el.dark + '"/>' +
+              '<path d="M114,144 L112,172 L136,172 L128,144 Z" fill="' + el.dark + '"/>' +
+              '<polygon points="64,172 58,178 69,176" fill="#f8fafc"/>' +
+              '<polygon points="76,172 76,179 81,173" fill="#f8fafc"/>' +
+              '<polygon points="124,172 124,179 119,173" fill="#f8fafc"/>' +
+              '<polygon points="136,172 142,178 131,176" fill="#f8fafc"/>' +
+              '<path d="M68,104 L132,104 L126,152 L74,152 Z" fill="' + el.primary + '"/>' +
+              '<polygon points="82,108 118,108 112,148 88,148" fill="' + el.belly + '"/>' +
+              '<polygon points="100,114 110,126 100,138 90,126" fill="' + el.secondary + '"/>' +
+              '<path d="M68,108 L46,130 L56,140 L72,122 Z" fill="' + el.primary + '"/>' +
+              '<polygon points="46,130 38,138 49,137" fill="#f8fafc"/>' +
+              '<polygon points="51,135 45,144 55,140" fill="#f8fafc"/>' +
+              '<path d="M132,108 L154,130 L144,140 L128,122 Z" fill="' + el.primary + '"/>' +
+              '<polygon points="154,130 162,138 151,137" fill="#f8fafc"/>' +
+              '<polygon points="149,135 155,144 145,140" fill="#f8fafc"/>' +
+            '</g>';
+        } else {
+          // 完全体・究極体：逆三角形の重装モンスター体躯・肩アーマー・肩トゲ・巨大クロー
+          const armorTrim = stageIdx >= 3 ? "#facc15" : el.secondary;
+          bodyAndLimbsSVG =
+            '<g stroke="#090d16" stroke-width="2.6" stroke-linejoin="round">' +
+              '<path d="M70,142 L60,174 L88,174 L86,142 Z" fill="' + el.dark + '"/>' +
+              '<path d="M114,142 L112,174 L140,174 L130,142 Z" fill="' + el.dark + '"/>' +
+              '<polygon points="60,174 52,181 66,178" fill="#f8fafc"/>' +
+              '<polygon points="74,174 74,182 80,175" fill="#f8fafc"/>' +
+              '<polygon points="126,174 126,182 120,175" fill="#f8fafc"/>' +
+              '<polygon points="140,174 148,181 134,178" fill="#f8fafc"/>' +
+              '<polygon points="60,96 140,96 128,150 72,150" fill="' + el.primary + '"/>' +
+              '<polygon points="78,100 122,100 114,146 86,146" fill="' + el.dark + '"/>' +
+              '<polygon points="100,104 115,122 100,140 85,122" fill="' + armorTrim + '"/>' +
+              '<circle cx="100" cy="122" r="6" fill="#ffffff"/>' +
+              '<polygon points="62,92 38,104 54,122 68,110" fill="' + armorTrim + '"/>' +
+              '<polygon points="44,98 30,80 54,94" fill="#f8fafc"/>' +
+              '<polygon points="138,92 162,104 146,122 132,110" fill="' + armorTrim + '"/>' +
+              '<polygon points="156,98 170,80 146,94" fill="#f8fafc"/>' +
+              '<path d="M54,116 L38,140 L52,148 L66,124 Z" fill="' + el.primary + '"/>' +
+              '<polygon points="38,140 28,150 42,147" fill="#f8fafc"/>' +
+              '<polygon points="45,144 38,156 50,148" fill="#f8fafc"/>' +
+              '<path d="M146,116 L162,140 L148,148 L134,124 Z" fill="' + el.primary + '"/>' +
+              '<polygon points="162,140 172,150 158,147" fill="#f8fafc"/>' +
+              '<polygon points="155,144 162,156 150,148" fill="#f8fafc"/>' +
+            '</g>';
+        }
+
+        // 6. モンスターの頭部・種族別の角/アンテナ/たてがみ/キバ
+        const headY = stageIdx === 0 ? 78 : (stageIdx === 1 ? 72 : 66);
+        const headRx = stageIdx === 0 ? 38 : (stageIdx === 1 ? 34 : 31);
+        const headRy = stageIdx === 0 ? 32 : (stageIdx === 1 ? 28 : 26);
+
+        let speciesCrest = "";
+        if (sp.key === "dragon") {
+          speciesCrest =
+            '<g stroke="#090d16" stroke-width="2.5" stroke-linejoin="round">' +
+              '<polygon points="74,' + (headY - 12) + ' 46,' + (headY - 46) + ' 86,' + (headY - 20) + '" fill="#f8fafc"/>' +
+              '<polygon points="126,' + (headY - 12) + ' 154,' + (headY - 46) + ' 114,' + (headY - 20) + '" fill="#f8fafc"/>' +
+              (stageIdx >= 2
+                ? '<polygon points="64,' + headY + ' 38,' + (headY - 14) + ' 66,' + (headY + 10) + '" fill="' + el.secondary + '"/>' +
+                  '<polygon points="136,' + headY + ' 162,' + (headY - 14) + ' 134,' + (headY + 10) + '" fill="' + el.secondary + '"/>'
+                : '') +
+            '</g>';
+        } else if (sp.key === "mech") {
+          speciesCrest =
+            '<g stroke="#090d16" stroke-width="2.4" stroke-linejoin="round">' +
+              '<polygon points="100,' + (headY - 18) + ' 92,' + (headY - 46) + ' 108,' + (headY - 46) + '" fill="#facc15"/>' +
+              '<rect x="56" y="' + (headY - 12) + '" width="12" height="24" rx="3" fill="' + el.secondary + '"/>' +
+              '<rect x="132" y="' + (headY - 12) + '" width="12" height="24" rx="3" fill="' + el.secondary + '"/>' +
+            '</g>';
+        } else if (sp.key === "beast") {
+          speciesCrest =
+            '<g stroke="#090d16" stroke-width="2.4" stroke-linejoin="round">' +
+              '<polygon points="62,' + (headY - 4) + ' 44,' + (headY - 26) + ' 68,' + (headY - 18) + ' 76,' + (headY - 38) + ' 90,' + (headY - 22) + ' 100,' + (headY - 42) + ' 110,' + (headY - 22) + ' 124,' + (headY - 38) + ' 132,' + (headY - 18) + ' 156,' + (headY - 26) + ' 138,' + (headY - 4) + '" fill="' + el.secondary + '"/>' +
+            '</g>';
+        } else if (sp.key === "astro") {
+          speciesCrest =
+            '<g stroke="#090d16" stroke-width="2.2" stroke-linejoin="round">' +
+              '<ellipse cx="100" cy="' + (headY - 26) + '" rx="34" ry="8" fill="none" stroke="#facc15" stroke-width="3"/>' +
+              '<polygon points="100,' + (headY - 46) + ' 104,' + (headY - 34) + ' 116,' + (headY - 34) + ' 106,' + (headY - 26) + ' 110,' + (headY - 14) + ' 100,' + (headY - 22) + ' 90,' + (headY - 14) + ' 94,' + (headY - 26) + ' 84,' + (headY - 34) + ' 96,' + (headY - 34) + '" fill="#facc15"/>' +
+            '</g>';
+        } else {
+          speciesCrest =
+            '<g stroke="#090d16" stroke-width="2.5" stroke-linejoin="round">' +
+              '<polygon points="100,' + (headY - 16) + ' 92,' + (headY - 50) + ' 100,' + (headY - 56) + ' 108,' + (headY - 50) + '" fill="#f8fafc"/>' +
+              '<polygon points="72,' + (headY - 12) + ' 54,' + (headY - 36) + ' 82,' + (headY - 18) + '" fill="' + el.secondary + '"/>' +
+              '<polygon points="128,' + (headY - 12) + ' 146,' + (headY - 36) + ' 118,' + (headY - 18) + '" fill="' + el.secondary + '"/>' +
+            '</g>';
+        }
+
+        // 7. 獣の目（進化すると鋭い眼光＆スリット瞳孔へ）・バイザー装備
+        const eyeY = headY + 2;
         const eyesSVG = hasVisor
-          ? '<rect x="70" y="82" width="60" height="17" rx="7" fill="#0f172a" stroke="' + el.secondary + '" stroke-width="2.5"/>' +
-            '<line x1="76" y1="90.5" x2="124" y2="90.5" stroke="' + el.secondary + '" stroke-width="4" stroke-linecap="round"/>' +
-            '<circle cx="88" cy="90.5" r="2.2" fill="#ffffff"/>' +
-            '<circle cx="112" cy="90.5" r="2.2" fill="#ffffff"/>'
+          ? '<g>' +
+              '<polygon points="68,' + (eyeY - 8) + ' 132,' + (eyeY - 8) + ' 126,' + (eyeY + 8) + ' 74,' + (eyeY + 8) + '" fill="#020617" stroke="' + el.secondary + '" stroke-width="2.5"/>' +
+              '<line x1="74" y1="' + eyeY + '" x2="126" y2="' + eyeY + '" stroke="' + el.secondary + '" stroke-width="4" stroke-linecap="round"/>' +
+            '</g>'
           : '<g>' +
-            '<ellipse cx="83" cy="91" rx="8.5" ry="10.5" fill="#0f172a"/>' +
-            '<ellipse cx="83" cy="93" rx="6.5" ry="7.5" fill="' + el.primary + '"/>' +
-            '<ellipse cx="83" cy="94.5" rx="3.5" ry="4" fill="#0f172a"/>' +
-            '<circle cx="80.5" cy="87.5" r="3.2" fill="#ffffff"/>' +
-            '<circle cx="86" cy="93" r="1.5" fill="#ffffff"/>' +
-            '<ellipse cx="117" cy="91" rx="8.5" ry="10.5" fill="#0f172a"/>' +
-            '<ellipse cx="117" cy="93" rx="6.5" ry="7.5" fill="' + el.primary + '"/>' +
-            '<ellipse cx="117" cy="94.5" rx="3.5" ry="4" fill="#0f172a"/>' +
-            '<circle cx="114.5" cy="87.5" r="3.2" fill="#ffffff"/>' +
-            '<circle cx="120" cy="93" r="1.5" fill="#ffffff"/>' +
-            '<ellipse cx="71" cy="102" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>' +
-            '<ellipse cx="129" cy="102" rx="5.5" ry="3.2" fill="#fb7185" opacity="0.65"/>' +
+              '<polygon points="70,' + (eyeY - 6) + ' 92,' + (eyeY - 1) + ' 90,' + (eyeY + 9) + ' 72,' + (eyeY + 7) + '" fill="#fef08a" stroke="#090d16" stroke-width="2"/>' +
+              '<ellipse cx="82" cy="' + (eyeY + 2) + '" rx="2.6" ry="6" fill="#090d16"/>' +
+              '<circle cx="79" cy="' + (eyeY - 1) + '" r="1.8" fill="#ffffff"/>' +
+              '<polygon points="130,' + (eyeY - 6) + ' 108,' + (eyeY - 1) + ' 110,' + (eyeY + 9) + ' 128,' + (eyeY + 7) + '" fill="#fef08a" stroke="#090d16" stroke-width="2"/>' +
+              '<ellipse cx="118" cy="' + (eyeY + 2) + '" rx="2.6" ry="6" fill="#090d16"/>' +
+              '<circle cx="115" cy="' + (eyeY - 1) + '" r="1.8" fill="#ffffff"/>' +
             '</g>';
 
-        const chestArmor = stageIdx >= 1
-          ? '<path d="M74,122 L126,122 L122,154 L78,154 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.3" stroke-linejoin="round"/>' +
-            '<polygon points="88,124 112,124 100,144" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>' +
-            '<circle cx="100" cy="132" r="3.5" fill="' + el.secondary + '"/>'
-          : '<path d="M76,124 L124,124 L120,152 L80,152 Z" fill="' + el.primary + '" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>' +
-            '<circle cx="100" cy="136" r="4.5" fill="#fef08a" stroke="#0f172a" stroke-width="1.6"/>';
+        // 8. モンスターの口＆キバ（進化するとより鋭い2対のキバに）
+        const mouthY = headY + 15;
+        const mouthSVG = stageIdx === 0
+          ? '<path d="M86,' + mouthY + ' Q100,' + (mouthY + 8) + ' 114,' + mouthY + '" fill="none" stroke="#090d16" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<polygon points="90,' + (mouthY + 1) + ' 93,' + (mouthY + 8) + ' 96,' + (mouthY + 2) + '" fill="#ffffff" stroke="#090d16" stroke-width="1.4"/>' +
+            '<polygon points="104,' + (mouthY + 2) + ' 107,' + (mouthY + 8) + ' 110,' + (mouthY + 1) + '" fill="#ffffff" stroke="#090d16" stroke-width="1.4"/>'
+          : '<polygon points="82,' + mouthY + ' 118,' + mouthY + ' 112,' + (mouthY + 9) + ' 88,' + (mouthY + 9) + '" fill="#450a0a" stroke="#090d16" stroke-width="2"/>' +
+            '<polygon points="86,' + mouthY + ' 90,' + (mouthY + 8) + ' 94,' + mouthY + '" fill="#ffffff" stroke="#090d16" stroke-width="1.3"/>' +
+            '<polygon points="106,' + mouthY + ' 110,' + (mouthY + 8) + ' 114,' + mouthY + '" fill="#ffffff" stroke="#090d16" stroke-width="1.3"/>';
+
+        // 9. 装備：ブレイブ・ブレード＆スター・クラウン
+        const bladeGear = hasBlade
+          ? '<g transform="translate(158, 108) rotate(16)" stroke="#090d16" stroke-width="2.3" stroke-linejoin="round">' +
+              '<polygon points="0,-52 8,-28 8,12 -8,12 -8,-28" fill="#ecfdf5"/>' +
+              '<line x1="0" y1="-44" x2="0" y2="8" stroke="#10b981" stroke-width="2.5"/>' +
+              '<rect x="-14" y="10" width="28" height="6" rx="2.5" fill="#059669"/>' +
+              '<rect x="-3.5" y="16" width="7" height="12" rx="2" fill="#78350f"/>' +
+            '</g>'
+          : "";
+
+        const crownGear = (stageIdx >= 3 || hasCrown)
+          ? '<g stroke="#090d16" stroke-width="2.2" stroke-linejoin="round">' +
+              '<polygon points="76,' + (headY - 22) + ' 82,' + (headY - 46) + ' 93,' + (headY - 32) + ' 100,' + (headY - 50) + ' 107,' + (headY - 32) + ' 118,' + (headY - 46) + ' 124,' + (headY - 22) + '" fill="#facc15"/>' +
+              '<circle cx="100" cy="' + (headY - 31) + '" r="3.8" fill="' + el.primary + '"/>' +
+            '</g>'
+          : "";
+
+        // 10. 究極体の浮遊エネルギーオーブ
+        const ultimateOrbs = stageIdx >= 3
+          ? '<g>' +
+              '<circle cx="34" cy="48" r="7" fill="' + el.secondary + '" stroke="#090d16" stroke-width="2"/>' +
+              '<circle cx="166" cy="48" r="7" fill="' + el.secondary + '" stroke="#090d16" stroke-width="2"/>' +
+            '</g>'
+          : "";
 
         return (
           '<svg viewBox="0 0 200 200" width="' + px + '" height="' + px + '" style="display:block;overflow:visible;" aria-hidden="true">' +
             '<defs>' +
-              '<radialGradient id="aura_' + uid + '" cx="50%" cy="50%" r="50%">' +
-                '<stop offset="0%" stop-color="' + el.secondary + '" stop-opacity="0.34"/>' +
-                '<stop offset="65%" stop-color="' + el.primary + '" stop-opacity="0.12"/>' +
+              '<radialGradient id="maura_' + uid + '" cx="50%" cy="50%" r="50%">' +
+                '<stop offset="0%" stop-color="' + el.secondary + '" stop-opacity="0.38"/>' +
+                '<stop offset="68%" stop-color="' + el.primary + '" stop-opacity="0.14"/>' +
                 '<stop offset="100%" stop-color="' + el.primary + '" stop-opacity="0"/>' +
               '</radialGradient>' +
-              '<linearGradient id="skin_' + uid + '" x1="0" y1="0" x2="0" y2="1">' +
-                '<stop offset="0%" stop-color="#fde68a"/>' +
-                '<stop offset="100%" stop-color="#fcd34d"/>' +
-              '</linearGradient>' +
             '</defs>' +
-            '<circle cx="100" cy="104" r="84" fill="url(#aura_' + uid + ')"/>' +
-            rpgPlatform +
-            magicRing +
-            wingSVG +
-            backPart +
-            '<g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">' +
-              '<rect x="77" y="148" width="17" height="22" rx="6" fill="#1e293b"/>' +
-              '<rect x="106" y="148" width="17" height="22" rx="6" fill="#1e293b"/>' +
-              '<ellipse cx="84" cy="170" rx="12" ry="6.5" fill="' + el.primary + '"/>' +
-              '<ellipse cx="116" cy="170" rx="12" ry="6.5" fill="' + el.primary + '"/>' +
+            '<circle cx="100" cy="102" r="88" fill="url(#maura_' + uid + ')"/>' +
+            platform +
+            backAura +
+            wingsSVG +
+            tailSVG +
+            bodyAndLimbsSVG +
+            bladeGear +
+            speciesCrest +
+            '<g stroke="#090d16" stroke-width="2.6" stroke-linejoin="round">' +
+              '<ellipse cx="100" cy="' + headY + '" rx="' + headRx + '" ry="' + headRy + '" fill="' + el.primary + '"/>' +
+              '<path d="M' + (100 - headRx + 8) + ',' + (headY + 6) + ' Q100,' + (headY + headRy + 4) + ' ' + (100 + headRx - 8) + ',' + (headY + 6) + ' Q100,' + (headY + 14) + ' ' + (100 - headRx + 8) + ',' + (headY + 6) + ' Z" fill="' + el.belly + '" stroke="none"/>' +
             '</g>' +
-            '<g stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round">' +
-              '<rect x="72" y="118" width="56" height="34" rx="13" fill="#f8fafc"/>' +
-              chestArmor +
-              '<path d="M72,123 L52,138 L60,147 L74,135 Z" fill="url(#skin_' + uid + ')"/>' +
-              '<circle cx="55" cy="144" r="8" fill="' + el.primary + '"/>' +
-              '<path d="M128,123 L148,138 L140,147 L126,135 Z" fill="url(#skin_' + uid + ')"/>' +
-              '<circle cx="145" cy="144" r="8" fill="' + el.primary + '"/>' +
-            '</g>' +
-            bladeSVG +
-            '<g stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round">' +
-              '<rect x="64" y="56" width="72" height="62" rx="28" fill="url(#skin_' + uid + ')"/>' +
-            '</g>' +
-            frontPart +
-            crownSVG +
+            crownGear +
             eyesSVG +
-            '<path d="M94,106 Q100,112 106,106" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>' +
+            mouthSVG +
+            ultimateOrbs +
           '</svg>'
         );
       }
 
       /* =====================================================================
-         5. 高精細インラインSVG 5教科レーダーチャート
+         5. インラインSVG 5教科レーダーチャート
          ===================================================================== */
       function renderRadar() {
         const wrap = document.getElementById("radar-svg-wrap");
@@ -2471,8 +2602,8 @@
 
         document.getElementById("char-level-badge").textContent = "Lv. " + lv;
         document.getElementById("char-stage-pill").textContent = stage.stage + "（Lv." + stage.minLv + "〜）";
-        document.getElementById("char-svg-box").innerHTML = buildHeroSVG(lv, state.char, state.equipped, 186);
-        document.getElementById("char-display-name").textContent = state.char.name || "レン";
+        document.getElementById("char-svg-box").innerHTML = buildMonsterSVG(lv, state.char, state.equipped, 198);
+        document.getElementById("char-display-name").textContent = state.char.name || "ドラゴ";
         document.getElementById("char-evo-title").textContent = stage.title;
         document.getElementById("char-desc").textContent = stage.desc;
 
@@ -2497,7 +2628,7 @@
           document.getElementById("next-evo-label").textContent = nextStage.stage + " (Lv." + nextStage.minLv + ")";
           document.getElementById("xp-remaining").textContent = "あと " + Math.max(0, needXP - state.xp) + " XP";
         } else {
-          document.getElementById("next-evo-label").textContent = "最終形態 到達！";
+          document.getElementById("next-evo-label").textContent = "最終形態（究極体）到達！";
           document.getElementById("xp-remaining").textContent = "MAX";
         }
 
@@ -2527,7 +2658,7 @@
           gearBox.appendChild(btn);
         });
 
-        // 進化ロードマップ
+        // 進化系統図
         const roadmap = document.getElementById("evo-roadmap");
         roadmap.innerHTML = "";
         EVO_STAGES.forEach(function (st) {
@@ -2535,8 +2666,8 @@
           const item = document.createElement("div");
           item.className = "roadmap-item" + (reached ? " reached" : "");
           item.innerHTML =
-            '<div class="roadmap-stage">' + st.stage + ' (Lv.' + st.minLv + '〜)</div>' +
-            '<div class="roadmap-svg">' + buildHeroSVG(st.minLv, state.char, [], 64) + '</div>' +
+            '<div class="roadmap-stage">' + st.stage.replace("（", "<br>(") + '</div>' +
+            '<div class="roadmap-svg">' + buildMonsterSVG(st.minLv, state.char, [], 68) + '</div>' +
             '<div class="roadmap-name">' + (reached ? st.title : "？？？") + '</div>';
           roadmap.appendChild(item);
         });
@@ -2580,7 +2711,7 @@
         if (newStageIdx > oldStageIdx) {
           const st = EVO_STAGES[newStageIdx];
           document.getElementById("evo-modal-title").textContent = st.stage + "「" + st.title + "」に進化！";
-          document.getElementById("evo-modal-svg").innerHTML = buildHeroSVG(newLv, state.char, state.equipped, 170);
+          document.getElementById("evo-modal-svg").innerHTML = buildMonsterSVG(newLv, state.char, state.equipped, 180);
           document.getElementById("evo-modal-desc").textContent = st.desc;
           document.getElementById("evo-modal").classList.remove("hidden");
         }
@@ -2968,14 +3099,14 @@
          ===================================================================== */
       function updateCharModalPreview() {
         const previewChar = {
-          name: document.getElementById("input-char-name").value.trim() || "レン",
+          name: document.getElementById("input-char-name").value.trim() || "ドラゴ",
           bday: document.getElementById("input-char-bday").value || "2014-05-12",
           fav:  document.getElementById("input-char-fav").value.trim() || "ドラゴン"
         };
         const lv = getLevelFromXP(state.xp);
         const el = getElementFromBday(previewChar.bday);
         const sp = getSpeciesFromFav(previewChar.fav);
-        document.getElementById("char-modal-preview-svg").innerHTML = buildHeroSVG(lv, previewChar, state.equipped, 134);
+        document.getElementById("char-modal-preview-svg").innerHTML = buildMonsterSVG(lv, previewChar, state.equipped, 146);
         document.getElementById("char-modal-preview-label").textContent = el.name + " / " + sp.label;
       }
 
@@ -2992,14 +3123,14 @@
       }
 
       function saveCharacterProfile() {
-        const nameVal = document.getElementById("input-char-name").value.trim() || "レン";
+        const nameVal = document.getElementById("input-char-name").value.trim() || "ドラゴ";
         const bdayVal = document.getElementById("input-char-bday").value || "2014-05-12";
         const favVal  = document.getElementById("input-char-fav").value.trim() || "ドラゴン";
         state.char = { name: nameVal, bday: bdayVal, fav: favVal };
         saveState();
         closeCharModal();
         refreshAllUI();
-        showToast("「" + nameVal + "」のマイキャラを反映しました！");
+        showToast("「" + nameVal + "」のモンスターを召喚しました！");
       }
 
       function confirmResetData() {

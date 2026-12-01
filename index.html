@@ -321,6 +321,12 @@
     border-color: rgba(34, 197, 94, 0.4);
   }
 
+  .badge-pink {
+    background: rgba(244, 114, 182, 0.18);
+    color: #f9a8d4;
+    border-color: rgba(244, 114, 182, 0.4);
+  }
+
   .badge-lock {
     background: rgba(100, 116, 139, 0.2);
     color: #94a3b8;
@@ -350,22 +356,36 @@
   }
 
   .monster-name {
-    font-size: 1.24rem;
+    font-size: 1.22rem;
     font-weight: 900;
   }
 
   .monster-meta {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     color: var(--text-muted);
     margin-top: 2px;
   }
 
+  .evo-branch-pill {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.36);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #e9d5ff;
+  }
+
   .monster-svg-wrap {
-    width: 245px;
-    height: 225px;
+    width: 255px;
+    height: 230px;
     display: grid;
     place-items: center;
-    margin: 6px 0 10px;
+    margin: 6px 0 8px;
     position: relative;
   }
 
@@ -422,6 +442,64 @@
     margin-top: 12px;
   }
 
+  /* Evolution Tree Box */
+  .evo-tree-box {
+    width: 100%;
+    margin-top: 12px;
+    background: rgba(9, 13, 22, 0.68);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .evo-tree-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .evo-tree-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .evo-step-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+    opacity: 0.55;
+  }
+
+  .evo-step-card.reached {
+    opacity: 1;
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .evo-step-card.current {
+    border-color: #facc15;
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.4);
+  }
+
+  .evo-step-thumb {
+    width: 58px;
+    height: 52px;
+    margin: 0 auto 2px;
+  }
+
+  .evo-step-label {
+    font-size: 0.67rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
   /* Stats & Radar */
   .stats-grid {
     display: grid;
@@ -436,6 +514,11 @@
     border-radius: var(--radius-sm);
     padding: 8px 6px;
     text-align: center;
+  }
+
+  .stat-pill.top-stat {
+    border-color: rgba(250, 204, 21, 0.55);
+    background: rgba(245, 158, 11, 0.12);
   }
 
   .stat-pill .subj {
@@ -730,8 +813,8 @@
 
   .modal-card {
     width: 100%;
-    max-width: 540px;
-    max-height: 90vh;
+    max-width: 580px;
+    max-height: 92vh;
     overflow-y: auto;
     background: var(--bg-panel);
     border: 1px solid var(--border-strong);
@@ -741,26 +824,32 @@
   }
 
   .form-group {
-    margin-bottom: 14px;
+    margin-bottom: 13px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   .form-label {
     display: block;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     font-weight: 700;
     color: var(--text-muted);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .form-input, .form-select {
     width: 100%;
-    padding: 11px 12px;
+    padding: 10px 12px;
     min-height: 44px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
     background: var(--bg-input);
     color: var(--text-main);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
   }
 
   .modal-preview-box {
@@ -770,12 +859,13 @@
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
-    padding: 10px 14px;
+    padding: 12px 14px;
     margin-bottom: 14px;
   }
 
   .modal-footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 10px;
     margin-top: 16px;
@@ -811,8 +901,11 @@
     .stats-grid {
       grid-template-columns: repeat(3, 1fr);
     }
-    .equip-grid {
+    .equip-grid, .form-row-2 {
       grid-template-columns: 1fr;
+    }
+    .evo-tree-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
     .stage-actions .btn-primary,
     .stage-actions .btn-ghost {
@@ -829,7 +922,7 @@
       <div class="brand-badge">LV</div>
       <div>
         <div class="brand-title">レベルアップ＆進化学習シミュレーター</div>
-        <div class="brand-sub">ステージクリアで次が解放！段階的レベルアップ学習（全130問）</div>
+        <div class="brand-sub">名前×性別×好きなもの×5教科パラメーターで無限の進化ルートへ！</div>
       </div>
     </div>
 
@@ -838,7 +931,7 @@
         <button type="button" class="mode-btn active" id="modeElemBtn" onclick="setGradeMode('elementary')">小学生モード</button>
         <button type="button" class="mode-btn" id="modeJhsBtn" onclick="setGradeMode('junior')">中学生モード</button>
       </div>
-      <button type="button" class="btn-ghost" onclick="openCharacterModal()">マイキャラ作成・変更</button>
+      <button type="button" class="btn-ghost" onclick="openCharacterModal()">マイキャラ生成・変更</button>
       <button type="button" class="btn-danger-outline" onclick="openResetModal()">データ初期化</button>
     </div>
   </header>
@@ -846,8 +939,8 @@
   <!-- Navigation Tabs -->
   <nav class="nav-tabs" aria-label="メインメニュー">
     <button type="button" class="nav-tab active" data-tab="dashboard" onclick="switchTab('dashboard')">
-      <span>育成＆ステータス</span>
-      <span class="tab-sub">モンスター・5教科・装備</span>
+      <span>育成＆進化図鑑</span>
+      <span class="tab-sub">パラメーター分岐進化・装備</span>
     </button>
     <button type="button" class="nav-tab" data-tab="basic" onclick="switchTab('basic')">
       <span>段階トレーニング</span>
@@ -878,7 +971,8 @@
             <div class="monster-stage-header">
               <div>
                 <div class="monster-name" id="monsterNameDisplay">ピコドラ</div>
-                <div class="monster-meta" id="monsterMetaDisplay">ドラゴン系 ・ 炎属性 ・ Lv.1</div>
+                <div class="monster-meta" id="monsterMetaDisplay">ドラゴン系 ・ 男の子 ・ 炎属性 ・ Lv.1</div>
+                <div class="evo-branch-pill" id="evoBranchBadge">現在の進化適性：バランス型</div>
               </div>
               <span class="badge badge-gold" id="levelBadge">Lv. 1</span>
             </div>
@@ -893,6 +987,15 @@
               <div class="xp-bar-bg">
                 <div class="xp-bar-fill" id="xpBarFill"></div>
               </div>
+            </div>
+
+            <!-- 4段階進化系統プレビュー -->
+            <div class="evo-tree-box">
+              <div class="evo-tree-title">
+                <span>現在のパラメーターに基づく進化系統ルート</span>
+                <span id="evoSeedText" style="color:#7dd3fc;">DNA #0000</span>
+              </div>
+              <div class="evo-tree-grid" id="evoTreeGrid"></div>
             </div>
 
             <div class="stage-actions">
@@ -916,9 +1019,13 @@
       <div class="stack">
         <div class="panel">
           <div class="section-title">
-            <span>5教科ステータス＆レーダーチャート</span>
+            <span>5教科ステータス＆進化分岐パラメーター</span>
             <span class="badge" id="totalSolvedBadge">累計正解: 0問</span>
           </div>
+
+          <p style="font-size:0.76rem;color:var(--text-muted);margin-bottom:10px;">
+            最も高い教科ステータスによって、進化時の姿（角・翼・オーラ・武装・シルエット）が<strong>6通りの進化分岐</strong>へ変化します！
+          </p>
 
           <div class="radar-wrap">
             <svg id="radarChartSvg" viewBox="0 0 320 270" width="100%" style="max-width:340px;height:auto;" aria-label="5教科レーダーチャート"></svg>
@@ -983,40 +1090,64 @@
 <!-- Modal 1: Character Creation / Edit -->
 <div class="modal-backdrop" id="charModal" role="dialog" aria-modal="true" aria-labelledby="charModalTitle">
   <div class="modal-card">
-    <h2 class="section-title" id="charModalTitle">マイキャラ作成・変更</h2>
+    <h2 class="section-title" id="charModalTitle">マイキャラ生成・カスタム</h2>
 
     <div class="modal-preview-box">
-      <div id="modalMonsterPreview" style="width:96px;height:92px;flex-shrink:0;"></div>
-      <div>
-        <div style="font-weight:900;font-size:1rem;" id="modalPreviewTitle">ピコドラ</div>
-        <div style="font-size:0.78rem;color:var(--text-muted);" id="modalPreviewSub">ドラゴン系 ・ 炎属性</div>
+      <div id="modalMonsterPreview" style="width:110px;height:102px;flex-shrink:0;"></div>
+      <div style="flex:1;">
+        <div style="font-weight:900;font-size:1.05rem;" id="modalPreviewTitle">ピコドラ</div>
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;" id="modalPreviewSub">ドラゴン系 ・ 男の子 ・ 炎属性</div>
+        <div style="font-size:0.74rem;color:#7dd3fc;margin-top:4px;font-weight:700;" id="modalPreviewDna">固有DNAパーツ生成完了</div>
       </div>
     </div>
 
-    <div class="form-group">
-      <label class="form-label" for="charNameInput">モンスターの名前</label>
-      <input type="text" id="charNameInput" class="form-input" maxlength="14" lang="ja" inputmode="text" placeholder="例：ピコドラ" oninput="updateCharacterModalPreview()">
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="charNameInput">名前（文字から固有DNA・模様・色調が変化）</label>
+        <input type="text" id="charNameInput" class="form-input" maxlength="14" lang="ja" inputmode="text" placeholder="例：ピコドラ" oninput="updateCharacterModalPreview()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="charGenderSelect">性別（シルエット・目元・装飾が変化）</label>
+        <select id="charGenderSelect" class="form-select" onchange="updateCharacterModalPreview()">
+          <option value="boy">男の子（勇猛・シャープ角＆キバ）</option>
+          <option value="girl">女の子（華麗・リボン＆まつげ＆ハート）</option>
+          <option value="mystic">ふしぎ・中性（神秘・浮遊リング＆星紋章）</option>
+        </select>
+      </div>
     </div>
 
-    <div class="form-group">
-      <label class="form-label" for="charBirthInput">生年月日（属性が決まります）</label>
-      <input type="date" id="charBirthInput" class="form-input" onchange="updateCharacterModalPreview()">
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label" for="charBirthInput">生年月日（12属性カラー＆オーラが決定）</label>
+        <input type="date" id="charBirthInput" class="form-input" onchange="updateCharacterModalPreview()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="charLikesSelect">好きなもの（12系統の種族ベースが決定）</label>
+        <select id="charLikesSelect" class="form-select" onchange="updateCharacterModalPreview()">
+          <option value="dragon">ドラゴン・恐竜（角＆翼＆竜尾）</option>
+          <option value="beast">どうぶつ・ケモノ（もふ耳＆しっぽ）</option>
+          <option value="blade">けん・騎士・バトル（兜角＆ブレード）</option>
+          <option value="cosmos">うちゅう・星・銀河（惑星リング＆星冠）</option>
+          <option value="mecha">ロボット・発明・メカ（ゴーグル＆アンテナ）</option>
+          <option value="aqua">うみ・水族館・イルカ（ヒレ＆水冠＆尾ビレ）</option>
+          <option value="flora">植物・森・フラワー（花冠＆リーフ翼）</option>
+          <option value="thunder">かみなり・スピード（稲妻角＆電撃尾）</option>
+          <option value="ghost">おばけ・魔法・ミステリー（魔導帽＆浮遊魂）</option>
+          <option value="bird">とり・空・フェニックス（羽冠＆大翼＆尾羽）</option>
+          <option value="sweet">スイーツ・おかし・宝石（クリスタル＆王冠）</option>
+          <option value="music">音楽・リズム・アート（音符アンテナ＆翼）</option>
+        </select>
+      </div>
     </div>
 
-    <div class="form-group">
-      <label class="form-label" for="charLikesSelect">好きなもの（モンスターの系統が決まります）</label>
-      <select id="charLikesSelect" class="form-select" onchange="updateCharacterModalPreview()">
-        <option value="dragon">ドラゴン・恐竜（角＆尻尾＆翼）</option>
-        <option value="beast">どうぶつ・ケモノ（もふもふ＆キバ＆耳）</option>
-        <option value="blade">けん・騎士・バトル（トゲ＆兜＆鋭い目つき）</option>
-        <option value="cosmos">うちゅう・魔法・星（王冠＆オーブ＆神秘）</option>
-        <option value="mecha">ロボット・発明・ギミック（ゴーグル＆装甲＆コア）</option>
-      </select>
-    </div>
-
-    <div class="modal-footer">
-      <button type="button" class="btn-ghost" onclick="closeModal('charModal')">キャンセル</button>
-      <button type="button" class="btn-primary" onclick="saveCharacterFromModal()">決定して保存</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
+      <button type="button" class="btn-ghost" onclick="randomizeCharacterDraft()">ランダム生成（おまかせ）</button>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-ghost" onclick="closeModal('charModal')">キャンセル</button>
+        <button type="button" class="btn-primary" onclick="saveCharacterFromModal()">このキャラで決定</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1026,7 +1157,7 @@
   <div class="modal-card evo-banner">
     <div class="evo-title" id="evoModalTitle">進化しました！</div>
     <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:10px;" id="evoModalDesc"></p>
-    <div id="evoModalSvgWrap" style="width:190px;height:180px;margin:0 auto 14px;"></div>
+    <div id="evoModalSvgWrap" style="width:205px;height:190px;margin:0 auto 14px;"></div>
     <button type="button" class="btn-primary" onclick="closeModal('evoModal')">やったね！</button>
   </div>
 </div>
@@ -1049,24 +1180,55 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "levelup_evo_sim_v4";
+  const STORAGE_KEY = "levelup_evo_sim_v5";
   const SUBJECTS = ["国語", "算数・数学", "理科", "社会", "英語"];
 
+  // 12種類の属性カラーパレット
   const ELEMENTS = [
-    { id: "fire",  name: "炎属性", main: "#e05a47", sub: "#f9b233", accent: "#ffe082", belly: "#fde68a", cheek: "#ff7b7b" },
-    { id: "water", name: "水属性", main: "#38bdf8", sub: "#2563eb", accent: "#bae6fd", belly: "#e0f2fe", cheek: "#fb7185" },
-    { id: "wind",  name: "風属性", main: "#4ade80", sub: "#16a34a", accent: "#bbf7d0", belly: "#fef9c3", cheek: "#f87171" },
-    { id: "light", name: "光属性", main: "#facc15", sub: "#f59e0b", accent: "#fef08a", belly: "#fffbeb", cheek: "#fb7185" },
-    { id: "earth", name: "大地属性", main: "#c08457", sub: "#78350f", accent: "#fed7aa", belly: "#ffedd5", cheek: "#f87171" },
-    { id: "void",  name: "魔界属性", main: "#a855f7", sub: "#6b21a8", accent: "#e9d5ff", belly: "#f3e8ff", cheek: "#f472b6" }
+    { id: "fire",    name: "炎属性",     main: "#e05a47", sub: "#f9b233", accent: "#ffe082", belly: "#fde68a", cheek: "#ff7b7b" },
+    { id: "water",   name: "水属性",     main: "#38bdf8", sub: "#2563eb", accent: "#bae6fd", belly: "#e0f2fe", cheek: "#fb7185" },
+    { id: "wind",    name: "風属性",     main: "#4ade80", sub: "#16a34a", accent: "#bbf7d0", belly: "#fef9c3", cheek: "#f87171" },
+    { id: "light",   name: "光属性",     main: "#facc15", sub: "#f59e0b", accent: "#fef08a", belly: "#fffbeb", cheek: "#fb7185" },
+    { id: "earth",   name: "大地属性",   main: "#c08457", sub: "#78350f", accent: "#fed7aa", belly: "#ffedd5", cheek: "#f87171" },
+    { id: "void",    name: "魔界属性",   main: "#a855f7", sub: "#6b21a8", accent: "#e9d5ff", belly: "#f3e8ff", cheek: "#f472b6" },
+    { id: "ice",     name: "氷雪属性",   main: "#67e8f9", sub: "#0284c7", accent: "#cffafe", belly: "#ecfeff", cheek: "#f472b6" },
+    { id: "thunder", name: "雷鳴属性",   main: "#fde047", sub: "#eab308", accent: "#fef9c3", belly: "#ffffff", cheek: "#fb923c" },
+    { id: "sakura",  name: "桜花属性",   main: "#f472b6", sub: "#db2777", accent: "#fbcfe8", belly: "#fdf2f8", cheek: "#fda4af" },
+    { id: "forest",  name: "深緑属性",   main: "#34d399", sub: "#065f46", accent: "#a7f3d0", belly: "#ecfdf5", cheek: "#fb7185" },
+    { id: "metal",   name: "鋼鉄属性",   main: "#94a3b8", sub: "#475569", accent: "#e2e8f0", belly: "#f1f5f9", cheek: "#38bdf8" },
+    { id: "star",    name: "星屑属性",   main: "#818cf8", sub: "#4338ca", accent: "#c7d2fe", belly: "#eef2ff", cheek: "#f472b6" }
   ];
 
+  // 12種類の好きなもの（種族系統）
   const LIKES_META = {
-    dragon: { label: "ドラゴン系" },
-    beast:  { label: "ケモノ系" },
-    blade:  { label: "バトル系" },
-    cosmos: { label: "コスモ系" },
-    mecha:  { label: "ギミック系" }
+    dragon:  { label: "ドラゴン系",     evoPrefix: ["チビ", "ブレイブ", "グラン", "エンペラー"] },
+    beast:   { label: "ケモノ系",       evoPrefix: ["モフ", "ワイルド", "フェンリル", "ビースト神"] },
+    blade:   { label: "バトル騎士系",   evoPrefix: ["プチ", "ナイト", "パラディン", "アークセイバー"] },
+    cosmos:  { label: "コスモ星霊系",   evoPrefix: ["ホシ", "アストラル", "ギャラクシー", "コズミック王"] },
+    mecha:   { label: "ギミックメカ系", evoPrefix: ["メカ", "ギア", "サイバー", "オメガフレーム"] },
+    aqua:    { label: "アクア海竜系",   evoPrefix: ["プク", "マリン", "リヴァイア", "ポセイドン"] },
+    flora:   { label: "フローラ森精系", evoPrefix: ["メバエ", "リーフ", "アルラウネ", "ユグドラシル"] },
+    thunder: { label: "サンダー迅雷系", evoPrefix: ["ビリ", "スパーク", "ライジン", "トールロード"] },
+    ghost:   { label: "ミステリー魔導系", evoPrefix: ["フワ", "ウィッチ", "ソーサラー", "アークメイジ"] },
+    bird:    { label: "フェニックス翼系", evoPrefix: ["ピヨ", "スカイ", "グリフォン", "フェニックス"] },
+    sweet:   { label: "ジュエル結晶系", evoPrefix: ["キラ", "プリズム", "ダイヤモンド", "セレスティア"] },
+    music:   { label: "メロディ奏者系", evoPrefix: ["オト", "リズム", "シンフォニー", "マエストロ"] }
+  };
+
+  const GENDER_META = {
+    boy:    { label: "男の子", badge: "badge" },
+    girl:   { label: "女の子", badge: "badge-pink" },
+    mystic: { label: "ふしぎ・中性", badge: "badge-purple" }
+  };
+
+  // パラメーターによる6通りの進化分岐
+  const STAT_BRANCHES = {
+    "国語":       { id: "sage",     name: "賢者・文豪進化（国語特化）",     short: "賢者型",   desc: "知恵の巻物と魔導の輪をまとう頭脳派フォルム" },
+    "算数・数学": { id: "tactician",name: "機巧・数理進化（算数・数学特化）", short: "数理機巧型", desc: "幾何学クリスタルと精密ギアが輝く理論派フォルム" },
+    "理科":       { id: "elemental",name: "元素・錬金進化（理科特化）",     short: "元素錬金型", desc: "エネルギー球とプラズマ翼を展開する科学派フォルム" },
+    "社会":       { id: "monarch",  name: "覇王・統治進化（社会特化）",     short: "覇王統治型", desc: "黄金の王冠と守護の紋章を背負うリーダーフォルム" },
+    "英語":       { id: "wing",     name: "飛翔・世界進化（英語特化）",     short: "世界飛翔型", desc: "大空を駆ける聖翼と風切羽を持つグローバルフォルム" },
+    "balance":    { id: "omni",     name: "万能・調和進化（バランス型）",   short: "万能調和型", desc: "5教科すべての力を結集した虹色オーラフォルム" }
   };
 
   const EQUIPMENT_DEFS = [
@@ -1076,7 +1238,6 @@
     { id: "hero_shield", name: "でんせつの盾",        desc: "魔除けの紋章つき大盾（全教科+4）", bonus: 4 }
   ];
 
-  // 難易度ティア定義（段階的に上昇）
   const TIER_META = {
     1: { label: "★1 入門", xp: 10, stat: 1, badgeClass: "badge-green" },
     2: { label: "★2 基礎", xp: 14, stat: 1, badgeClass: "" },
@@ -1085,7 +1246,7 @@
     5: { label: "★5 難関", xp: 38, stat: 3, badgeClass: "badge-gold" }
   };
 
-  // 各教科14ステップ（入門→基礎→標準→発展→難関の順に配置）計70問
+  // 段階トレーニング全70問（各教科14ステップ）
   const STEP_QUESTIONS = [
     // ===== 国語 (STEP 1〜14) =====
     { id: "jp_01", subject: "国語", grade: "elementary", tier: 1, q: "「あ」から始まる五十音順で、「あ」のすぐ次はどれですか？", choices: ["い", "う", "え", "お"], ans: 0, exp: "あ・い・う・え・お の順なので「い」です。" },
@@ -1161,17 +1322,16 @@
     { id: "en_07", subject: "英語", grade: "junior", tier: 3, q: "「Yesterday」の意味として正しいものはどれですか？", choices: ["昨日", "明日", "今日", "来週"], ans: 0, exp: "yesterday は「昨日」を意味します。" },
     { id: "en_08", subject: "英語", grade: "junior", tier: 3, q: "「book」の複数形として正しいものはどれですか？", choices: ["books", "bookes", "bookies", "book"], ans: 0, exp: "語尾に s をつけて books にします。" },
     { id: "en_09", subject: "英語", grade: "both", tier: 3, q: "「How many apples?」は何を尋ねていますか？", choices: ["りんごはいくつありますか？", "りんごはどこにありますか？", "りんごはいくらですか？", "なぜりんごが好きですか？"], ans: 0, exp: "How many + 複数名詞 で「いくつの〜」と数を尋ねます。" },
-    { id: "en_10", subject: "英語", grade: "junior", tier: 3, q: "「彼女はテニスをします」を英語で表すとき、（　）に入る語はどれですか？ She (　) tennis.", choices: ["plays", "play", "playing", "is play"], ans: 0, exp: "主語が三人称単数（She）で現在形の文なので plays になります。" },
+    { id: "en_10", subject: "英語", grade: "junior", tier: 3, q: "「彼女はテニスをします」を英語で表すとき、（ ）に入る語はどれですか？ She ( ) tennis.", choices: ["plays", "play", "playing", "is play"], ans: 0, exp: "主語が三人称単数（She）で現在形の文なので plays になります。" },
     { id: "en_11", subject: "英語", grade: "both", tier: 4, q: "「as soon as ...」の意味として正しいものはどれですか？", choices: ["〜するとすぐに", "〜するまでずっと", "〜にもかかわらず", "〜するために"], ans: 0, exp: "as soon as は「〜するとすぐに」を表す重要な接続表現です。" },
     { id: "en_12", subject: "英語", grade: "both", tier: 4, q: "「Why don't we go to the park?」が表すニュアンスとして最も近いものは？", choices: ["公園に行きませんか？（提案・誘い）", "なぜ公園に行かないのですか？（非難）", "公園に行くべきでしたか？（後悔）", "公園に行きましたか？（過去質問）"], ans: 0, exp: "Why don't we + 動詞の原形〜? は「〜しませんか？」という誘い・提案を表します。" },
     { id: "en_13", subject: "英語", grade: "junior", tier: 5, q: "受動態の文「この本はKenによって書かれました」として正しいものはどれですか？", choices: ["This book was written by Ken.", "This book wrote by Ken.", "This book is write by Ken.", "Ken was written this book."], ans: 0, exp: "過去の受動態は「was/were + 過去分詞」で作ります。" },
-    { id: "en_14", subject: "英語", grade: "junior", tier: 5, q: "現在完了（継続）で「私は3年間英語を勉強しています」を表すとき、（　）に入る語は？ I have (　) English for three years.", choices: ["studied", "study", "studying", "studies"], ans: 0, exp: "「have + 過去分詞」で現在完了形を作ります。" }
+    { id: "en_14", subject: "英語", grade: "junior", tier: 5, q: "現在完了（継続）で「私は3年間英語を勉強しています」を表すとき、（ ）に入る語は？ I have ( ) English for three years.", choices: ["studied", "study", "studying", "studies"], ans: 0, exp: "「have + 過去分詞」で現在完了形を作ります。" }
   ];
 
   // 応用クエスト：各教科6ステージ（STAGE 1〜6へ段階的に難化、各2問＝全60問）
   function makeAppliedThemes() {
     const raw = [
-      // 国語 (STAGE 1〜6)
       ["国語", 1, "主語と述語の関係", "「兄が 自転車で 学校へ 行く」の主語はどれ？", ["兄が", "自転車で", "学校へ", "行く"], 0, "「だれが（なにが）」にあたるのが主語です。", "「きれいな 花が 咲いた」の述語はどれ？", ["咲いた", "きれいな", "花が", "花"], 0, "「どうする・どんなだ」にあたるのが述語です。"],
       ["国語", 2, "文の成分と修飾関係", "「とても 速い 電車が 走る」で「速い」が修飾している語はどれ？", ["電車が", "とても", "走る", "すべて"], 0, "連体修飾語「速い」は体言「電車が」を修飾します。", "「ゆっくり 歩く」の「ゆっくり」は何修飾語ですか？", ["連用修飾語", "連体修飾語", "独立語", "接続語"], 0, "用言（動詞・形容詞・形容動詞）を詳しくする語は連用修飾語です。"],
       ["国語", 3, "接続語の働き", "前の文と逆の内容をつなぐ接続語はどれ？", ["しかし", "したがって", "つまり", "そして"], 0, "「しかし」は逆接を表す接続語です。", "前の文から理由や結果へつなぐ接続語はどれ？", ["したがって", "けれども", "ただし", "ところが"], 0, "「したがって」は順接（結果・帰結）を表します。"],
@@ -1179,7 +1339,6 @@
       ["国語", 5, "敬語の使い分け", "先生が本を読むことを表す尊敬語として適切なのはどれ？", ["お読みになる", "拝見する", "うかがう", "いたす"], 0, "「お＋動詞の連用形＋になる」で尊敬語になります。", "自分が手紙を送ることを表す謙譲語として適切なのはどれ？", ["お送りする", "ご覧になる", "いらっしゃる", "おっしゃる"], 0, "自分の動作をへりくだって表す謙譲語です。"],
       ["国語", 6, "故事成語・四字熟語", "「矛盾」の由来となった故事で、どんな盾も突き通すものは？", ["ほこ（矛）", "弓", "刀", "石"], 0, "「どんな盾も通す矛」と「どんな矛も防ぐ盾」の話が由来です。", "「一石二鳥」の意味に最も近いものはどれ？", ["1つの行動で2つの利益を得ること", "石を2個投げること", "鳥を2羽逃がすこと", "朝早く起きること"], 0, "1つの手段で二重の成果を得ることを指します。"],
 
-      // 算数・数学 (STAGE 1〜6)
       ["算数・数学", 1, "割合と百分率", "定価1000円の品物が20%引きのとき、代金はいくら？", ["800円", "200円", "980円", "1200円"], 0, "20%引きは 1000 × (1 - 0.2) = 800円 です。", "全校生徒400人のうち35%が女子のとき、女子は何人？", ["140人", "120人", "160人", "180人"], 0, "400 × 0.35 = 140人 です。"],
       ["算数・数学", 2, "速さ・時間・道のり", "時速60kmの車が2時間30分で進む道のりは何km？", ["150km", "120km", "180km", "90km"], 0, "2時間30分 = 2.5時間なので 60 × 2.5 = 150km です。", "240mの道のりを分速80mで歩くと何分かかりますか？", ["3分", "4分", "5分", "2分"], 0, "時間 = 道のり ÷ 速さ なので 240 ÷ 80 = 3分 です。"],
       ["算数・数学", 3, "比と比例", "2 : 3 = x : 12 のとき、x はいくらですか？", ["8", "6", "9", "18"], 0, "3が12になるのに4倍しているので、2も4倍して x = 8 です。", "りんごをAとBで 3 : 2 に分けます。全部で25個ならAは何個？", ["15個", "10個", "5個", "20個"], 0, "全体は3+2=5の割合。Aは 25 × (3/5) = 15個 です。"],
@@ -1187,7 +1346,6 @@
       ["算数・数学", 5, "一次方程式と文章題", "ある数xを3倍して5をたすと20になる。x はいくら？", ["5", "25", "15", "3"], 0, "3x + 5 = 20 → 3x = 15 → x = 5 です。", "連続する2つの整数の和が25のとき、小さい方の数は？", ["12", "13", "11", "14"], 0, "x + (x + 1) = 25 → 2x = 24 → x = 12 です。"],
       ["算数・数学", 6, "確率の基本", "サイコロを1回投げるとき、偶数の目が出る確率は？", ["1/2", "1/3", "1/6", "2/3"], 0, "偶数は2, 4, 6の3通りなので 3/6 = 1/2 です。", "赤玉3個、白玉2個が入った袋から1個取り出すとき赤玉が出る確率は？", ["3/5", "2/5", "1/3", "1/2"], 0, "全部で5個のうち赤玉は3個なので 3/5 です。"],
 
-      // 理科 (STAGE 1〜6)
       ["理科", 1, "状態変化と体積", "水が凍って氷になるとき、体積はどうなりますか？", ["増える", "減る", "変わらない", "消える"], 0, "水は氷になると分子のすき間が広がり体積が増えます。", "エタノールが沸騰する温度は水より高い？低い？", ["低い（約78℃）", "高い（約120℃）", "同じ（100℃）", "0℃"], 0, "エタノールは約78℃で沸騰し、水より低い温度です。"],
       ["理科", 2, "植物のつくりと働き", "根から吸収した水や養分が通る管を何といいますか？", ["道管", "師管", "気孔", "葉脈"], 0, "根から吸い上げた水は道管を通って全身へ運ばれます。", "光合成で作られた栄養分を運ぶ管はどれですか？", ["師管", "道管", "根毛", "表皮"], 0, "葉で作られた栄養分は師管を通って運ばれます。"],
       ["理科", 3, "天気と気象", "空気中の水蒸気が冷えて水滴になり始める温度を何という？", ["露点", "沸点", "融点", "湿度"], 0, "空気が水蒸気で飽和し水滴が出始める温度が露点です。", "前線のうち、寒気が暖気の下にもぐり込んで進むのは？", ["寒冷前線", "温暖前線", "停滞前線", "閉塞前線"], 0, "寒気が押し寄せるのが寒冷前線で、狭い範囲に強い雨が降りやすいです。"],
@@ -1195,7 +1353,6 @@
       ["理科", 5, "化学変化と質量保存", "密閉した容器内で化学変化を起こしたとき、全体の質量は？", ["変化しない", "必ず増える", "必ず減る", "気体が出ると減る"], 0, "密閉容器内では物質の出入りがないため質量保存の法則が成り立ちます。", "炭酸水素ナトリウムを加熱して分解したときに発生する気体は？", ["二酸化炭素", "酸素", "水素", "アンモニア"], 0, "炭酸水素ナトリウムは加熱で炭酸ナトリウム・水・二酸化炭素に分かれます。"],
       ["理科", 6, "オームの法則と電力", "電圧6V、抵抗3Ωの電熱線に流れる電流は何Aですか？", ["2A", "18A", "0.5A", "9A"], 0, "I = V / R より 6 / 3 = 2A です。", "消費電力100Wの器具を2時間使うと電力量は何Whですか？", ["200Wh", "50Wh", "100Wh", "300Wh"], 0, "電力量(Wh) = 電力(W) × 時間(h) = 100 × 2 = 200Wh です。"],
 
-      // 社会 (STAGE 1〜6)
       ["社会", 1, "日本の地形と気候", "日本一長い川はどれですか？", ["信濃川", "利根川", "石狩川", "四万十川"], 0, "長さ日本一（367km）は信濃川です。", "日本一広い湖はどれですか？", ["琵琶湖", "霞ヶ浦", "サロマ湖", "猪苗代湖"], 0, "面積日本一の湖は滋賀県の琵琶湖です。"],
       ["社会", 2, "世界の地域と時差", "東経135度の標準時子午線が通る兵庫県の都市は？", ["明石市", "姫路市", "神戸市", "尼崎市"], 0, "日本の標準時は東経135度、兵庫県明石市が基準です。", "南半球にあり、季節が日本と逆になる国はどれですか？", ["オーストラリア", "イギリス", "カナダ", "ドイツ"], 0, "南半球にあるオーストラリアは日本の夏が冬になります。"],
       ["社会", 3, "歴史の流れ", "1603年に江戸幕府を開いた人物は誰ですか？", ["徳川家康", "豊臣秀吉", "織田信長", "源義経"], 0, "徳川家康が征夷大将軍に任じられ江戸幕府を開きました。", "明治維新のきっかけとなった1853年の出来事は？", ["ペリー来航", "大化の改新", "関ヶ原の戦い", "応仁の乱"], 0, "1853年にアメリカ東インド艦隊司令長官ペリーが浦賀に来航しました。"],
@@ -1203,7 +1360,6 @@
       ["社会", 5, "公民と暮らし", "私たちの生活を守るため、国や地方公共団体が集めるお金は？", ["税金", "関税", "配当金", "預金"], 0, "公共サービスをまかなうために納めるのが税金です。", "選挙で18歳以上の国民に認められている権利は？", ["選挙権", "請願権", "営業の自由", "居住の移転の自由"], 0, "日本では満18歳から選挙権が与えられます。"],
       ["社会", 6, "日本国憲法と裁判", "内閣の指名や条約の承認などを行う機関はどこですか？", ["国会", "最高裁判所", "検察庁", "会計検査院"], 0, "内閣総理大臣の指名や条約の承認は国会の重要な権限です。", "法律や命令が憲法に違反するかを判断する権限を何という？", ["違憲審査権", "恩赦権", "解散権", "発案権"], 0, "裁判所が持つ違憲審査権によって憲法の秩序が守られます。"],
 
-      // 英語 (STAGE 1〜6)
       ["英語", 1, "be動詞と一般動詞", "「私はサッカーが好きです」を英語にすると？", ["I like soccer.", "I am like soccer.", "I likes soccer.", "I like to soccer."], 0, "好きだという動作・状態を表す一般動詞 like を使います。", "「あなたは生徒ですか？」を英語の疑問文にすると？", ["Are you a student?", "Do you a student?", "Is you a student?", "Are your a student?"], 0, "主語が you なので be動詞 Are を文頭に出します。"],
       ["英語", 2, "前置詞の使い分け", "「机の上に」を表す前置詞はどれですか？", ["on", "in", "under", "at"], 0, "接触して「〜の上に」あるときは on を使います。", "「箱の中に」を表す前置詞はどれですか？", ["in", "on", "to", "from"], 0, "空間や容器の「中に」あるときは in を使います。"],
       ["英語", 3, "疑問詞の使い方", "「いつ」と尋ねるときの疑問詞はどれですか？", ["When", "Where", "Who", "Why"], 0, "時・いつを尋ねる疑問詞は When です。", "「どこ」と尋ねるときの疑問詞はどれですか？", ["Where", "When", "What", "How"], 0, "場所・どこを尋ねる疑問詞は Where です。"],
@@ -1227,7 +1383,6 @@
 
   const APPLIED_THEMES = makeAppliedThemes();
 
-  // 定期テスト模擬ランク定義（合格で次のランクがアンロック）
   const EXAM_RANKS = [
     { id: "rank_1", title: "Rank 1：入門テスト（10問）", count: 10, maxTier: 2, baseXp: 65, desc: "★1〜★2中心のウォーミングアップ試験" },
     { id: "rank_2", title: "Rank 2：標準テスト（10問）", count: 10, maxTier: 3, baseXp: 85, desc: "★1〜★3までの基礎〜標準総合試験" },
@@ -1240,6 +1395,7 @@
       gradeMode: "elementary",
       character: {
         name: "ピコドラ",
+        gender: "boy",
         birthDate: "2016-05-04",
         likes: "dragon"
       },
@@ -1255,7 +1411,6 @@
       totalSolved: 0,
       unlockedEquipment: [],
       equipped: [],
-      // 段階アンロック管理
       unlockedStepBySubject: {
         "国語": 1,
         "算数・数学": 1,
@@ -1345,11 +1500,67 @@
     return { stage: 1, label: "第1形態：幼年期", nextLv: 3 };
   }
 
-  function getElementFromBirth(birthStr) {
-    if (!birthStr) return ELEMENTS[0];
-    const parts = birthStr.split("-").map(Number);
-    const sum = parts.reduce((acc, n) => acc + (Number.isFinite(n) ? n : 0), 0);
-    return ELEMENTS[Math.abs(sum) % ELEMENTS.length];
+  // 名前・性別・生年月日・好きなものから固有DNAハッシュを生成（数万通り以上の組み合わせ）
+  function computeMonsterDNA(charObj) {
+    const str = `${charObj.name || "ピコドラ"}|${charObj.gender || "boy"}|${charObj.birthDate || "2016-05-04"}|${charObj.likes || "dragon"}`;
+    let h1 = 2166136261;
+    let h2 = 16777619;
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i);
+      h1 ^= code;
+      h1 = Math.imul(h1, 16777619);
+      h2 = (h2 * 31 + code * (i + 7)) >>> 0;
+    }
+    const u1 = h1 >>> 0;
+    const u2 = h2 >>> 0;
+    return {
+      codeHex: ((u1 ^ u2) & 0xffff).toString(16).toUpperCase().padStart(4, "0"),
+      eyeStyle: u1 % 5,
+      bellyPattern: (u1 >> 3) % 5,
+      bodyShape: (u1 >> 6) % 4,
+      auraStyle: (u2 >> 2) % 4,
+      hueShift: ((u2 >> 5) % 25) - 12,
+      subHorn: (u2 >> 10) % 4
+    };
+  }
+
+  function getElementFromBirth(birthStr, nameStr) {
+    const parts = (birthStr || "2016-05-04").split("-").map(Number);
+    const dateSum = parts.reduce((acc, n) => acc + (Number.isFinite(n) ? n : 0), 0);
+    const nameSum = (nameStr || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    return ELEMENTS[Math.abs(dateSum + nameSum) % ELEMENTS.length];
+  }
+
+  // 現在のパラメーター（5教科）から進化適性ルートを判定
+  function getDominantStatBranch(statsObj) {
+    const s = statsObj || state.stats;
+    let maxSubj = SUBJECTS[0];
+    let maxVal = -1;
+    let minVal = 9999;
+
+    SUBJECTS.forEach((subj) => {
+      const v = s[subj] || 10;
+      if (v > maxVal) {
+        maxVal = v;
+        maxSubj = subj;
+      }
+      if (v < minVal) minVal = v;
+    });
+
+    if (maxVal - minVal <= 2) {
+      return { key: "balance", ...STAT_BRANCHES.balance, topSubject: "全教科均等" };
+    }
+    return { key: maxSubj, ...STAT_BRANCHES[maxSubj], topSubject: maxSubj };
+  }
+
+  function getEvolutionDisplayName(charObj, level, statsObj) {
+    const evo = getEvolutionStage(level).stage;
+    const likes = LIKES_META[charObj.likes] || LIKES_META.dragon;
+    const branch = getDominantStatBranch(statsObj);
+    const baseName = (charObj.name || "ピコドラ").trim();
+    if (evo === 1) return baseName;
+    const prefix = likes.evoPrefix[evo - 1] || "";
+    return `${prefix}${baseName}（${branch.short}）`;
   }
 
   function getEffectiveStats() {
@@ -1373,68 +1584,163 @@
     return APPLIED_THEMES.filter((t) => t.subject === subject);
   }
 
-  function renderMonsterSVG(charObj, level) {
+  // 多彩なパーツ合成SVGレンダラー
+  function renderMonsterSVG(charObj, level, statsOverride, showEquipment = true) {
     const evo = getEvolutionStage(level).stage;
-    const el = getElementFromBirth(charObj.birthDate);
+    const el = getElementFromBirth(charObj.birthDate, charObj.name);
+    const dna = computeMonsterDNA(charObj);
     const likes = charObj.likes || "dragon";
-    const hasCape = state.equipped.includes("flame_cape");
-    const hasCrown = state.equipped.includes("star_crown");
-    const hasGlove = state.equipped.includes("power_glove");
-    const hasShield = state.equipped.includes("hero_shield");
+    const gender = charObj.gender || "boy";
+    const branch = getDominantStatBranch(statsOverride || state.stats);
+
+    const hasCape = showEquipment && state.equipped.includes("flame_cape");
+    const hasCrown = showEquipment && state.equipped.includes("star_crown");
+    const hasGlove = showEquipment && state.equipped.includes("power_glove");
+    const hasShield = showEquipment && state.equipped.includes("hero_shield");
 
     const stroke = "#1e1b18";
-    const sw = 3.2;
+    const sw = 3.1;
+
+    const shapeModX = dna.bodyShape === 1 ? -5 : dna.bodyShape === 2 ? 6 : dna.bodyShape === 3 ? 3 : 0;
+    const shapeModY = dna.bodyShape === 1 ? 3 : dna.bodyShape === 2 ? -2 : 0;
+    const genderSlim = gender === "girl" ? -3 : gender === "boy" ? 2 : 0;
+
+    const bodyRx = (evo === 1 ? 52 : evo === 2 ? 56 : evo === 3 ? 62 : 66) + shapeModX + genderSlim;
+    const bodyRy = (evo === 1 ? 46 : evo === 2 ? 50 : evo === 3 ? 54 : 58) + shapeModY;
+    const bodyCy = 135;
 
     let backLayer = "";
-    if (evo >= 4) {
-      backLayer += `<circle cx="120" cy="112" r="76" fill="${el.accent}" opacity="0.22" stroke="${el.accent}" stroke-width="2" stroke-dasharray="6 5"/>`;
+    if (evo >= 3) {
+      if (dna.auraStyle === 0 || evo >= 4) {
+        backLayer += `<circle cx="120" cy="112" r="${evo === 4 ? 80 : 68}" fill="${el.accent}" opacity="0.2" stroke="${el.accent}" stroke-width="2" stroke-dasharray="7 5"/>`;
+      }
+      if (dna.auraStyle === 1 || branch.id === "elemental") {
+        backLayer += `
+          <circle cx="42" cy="78" r="7" fill="${el.sub}" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="198" cy="78" r="7" fill="${el.sub}" stroke="${stroke}" stroke-width="2"/>
+          <circle cx="34" cy="134" r="5.5" fill="${el.accent}" stroke="${stroke}" stroke-width="1.8"/>
+          <circle cx="206" cy="134" r="5.5" fill="${el.accent}" stroke="${stroke}" stroke-width="1.8"/>
+        `;
+      }
+      if (dna.auraStyle === 2 || branch.id === "tactician") {
+        backLayer += `<polygon points="120,28 194,112 120,194 46,112" fill="none" stroke="${el.accent}" stroke-width="2" opacity="0.45"/>`;
+      }
+      if (dna.auraStyle === 3 || branch.id === "omni") {
+        backLayer += `
+          <polygon points="36,64 42,74 52,76 44,84 46,94 36,88 26,94 28,84 20,76 30,74" fill="#fde047" opacity="0.85"/>
+          <polygon points="204,64 210,74 220,76 212,84 214,94 204,88 194,94 196,84 188,76 198,74" fill="#38bdf8" opacity="0.85"/>
+        `;
+      }
     }
+
+    if (evo >= 2) {
+      if (branch.id === "wing" || likes === "bird" || (evo >= 3 && (likes === "dragon" || likes === "music"))) {
+        const wScale = evo >= 4 ? 1.08 : evo === 3 ? 0.92 : 0.72;
+        backLayer += `
+          <path d="M84 114 Q${120 - 88 * wScale} 66 ${120 - 98 * wScale} 104 Q${120 - 72 * wScale} 122 78 128 Z" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M156 114 Q${120 + 88 * wScale} 66 ${120 + 98 * wScale} 104 Q${120 + 72 * wScale} 122 162 128 Z" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        `;
+      }
+      if (branch.id === "sage") {
+        backLayer += `
+          <circle cx="120" cy="84" r="${48 + evo * 4}" fill="none" stroke="#fde047" stroke-width="3.2" stroke-dasharray="10 6"/>
+          <rect x="34" y="102" width="18" height="32" rx="4" fill="#fef3c7" stroke="${stroke}" stroke-width="2.4"/>
+          <rect x="188" y="102" width="18" height="32" rx="4" fill="#fef3c7" stroke="${stroke}" stroke-width="2.4"/>
+        `;
+      } else if (branch.id === "tactician") {
+        backLayer += `
+          <polygon points="78,108 32,82 46,134" fill="#38bdf8" opacity="0.85" stroke="${stroke}" stroke-width="2.6"/>
+          <polygon points="162,108 208,82 194,134" fill="#38bdf8" opacity="0.85" stroke="${stroke}" stroke-width="2.6"/>
+        `;
+      } else if (branch.id === "monarch") {
+        backLayer += `
+          <path d="M74 114 L42 184 L120 174 L198 184 L166 114 Z" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        `;
+      }
+    }
+
     if (hasCape) {
-      backLayer += `<path d="M84 118 L54 186 L105 176 L120 192 L138 174 L186 184 L156 118 Z" fill="#dc2626" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-    }
-    if (evo >= 3 || likes === "dragon") {
-      const wingSpread = evo >= 4 ? 1 : 0.78;
-      backLayer += `
-        <path d="M82 112 Q${42 * wingSpread} 74 ${26 * wingSpread} 106 Q${48 * wingSpread} 122 ${76} 126 Z" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <path d="M158 112 Q${240 - 42 * wingSpread} 74 ${240 - 26 * wingSpread} 106 Q${240 - 48 * wingSpread} 122 ${164} 126 Z" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-      `;
+      backLayer += `<path d="M84 118 L54 188 L105 178 L120 194 L138 176 L186 186 L156 118 Z" fill="#dc2626" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
     }
 
     let tailLayer = "";
-    if (evo >= 2 || likes === "dragon" || likes === "beast") {
+    if (likes === "aqua") {
       tailLayer = `
-        <path d="M168 158 Q210 156 212 126 Q213 108 196 106" fill="none" stroke="${stroke}" stroke-width="14" stroke-linecap="round"/>
-        <path d="M168 158 Q210 156 212 126 Q213 108 196 106" fill="none" stroke="${el.main}" stroke-width="8" stroke-linecap="round"/>
-        <polygon points="192,94 212,102 195,115" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M164 156 Q204 154 206 126" fill="none" stroke="${stroke}" stroke-width="13" stroke-linecap="round"/>
+        <path d="M164 156 Q204 154 206 126" fill="none" stroke="${el.main}" stroke-width="7" stroke-linecap="round"/>
+        <path d="M204 126 L222 110 L214 128 L224 142 Z" fill="${el.accent}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+      `;
+    } else if (likes === "thunder") {
+      tailLayer = `
+        <polygon points="166,154 196,144 188,132 218,120 198,104 182,122 190,134 164,142" fill="#fde047" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+      `;
+    } else if (likes === "flora") {
+      tailLayer = `
+        <path d="M166 156 Q204 150 206 122 Q186 120 178 140 Z" fill="#22c55e" stroke="${stroke}" stroke-width="2.8" stroke-linejoin="round"/>
+      `;
+    } else if (evo >= 2 || likes === "dragon" || likes === "beast" || likes === "ghost") {
+      tailLayer = `
+        <path d="M166 158 Q208 156 210 126 Q211 108 194 106" fill="none" stroke="${stroke}" stroke-width="14" stroke-linecap="round"/>
+        <path d="M166 158 Q208 156 210 126 Q211 108 194 106" fill="none" stroke="${el.main}" stroke-width="8" stroke-linecap="round"/>
+        <polygon points="190,94 210,102 193,115" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
       `;
     }
 
-    const bodyRx = evo === 1 ? 54 : evo === 2 ? 58 : evo === 3 ? 64 : 68;
-    const bodyRy = evo === 1 ? 48 : evo === 2 ? 52 : evo === 3 ? 56 : 60;
-    const bodyCy = 134;
+    let bellyDecor = "";
+    if (dna.bellyPattern === 0) {
+      bellyDecor = `<ellipse cx="120" cy="${bodyCy + 14}" rx="${bodyRx * 0.65}" ry="${bodyRy * 0.55}" fill="${el.belly}" stroke="${stroke}" stroke-width="2.2"/>`;
+    } else if (dna.bellyPattern === 1) {
+      bellyDecor = `
+        <ellipse cx="120" cy="${bodyCy + 14}" rx="${bodyRx * 0.65}" ry="${bodyRy * 0.55}" fill="${el.belly}" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="120,${bodyCy + 2} 131,${bodyCy + 15} 120,${bodyCy + 28} 109,${bodyCy + 15}" fill="${el.sub}" stroke="${stroke}" stroke-width="1.8"/>
+      `;
+    } else if (dna.bellyPattern === 2) {
+      bellyDecor = `
+        <ellipse cx="120" cy="${bodyCy + 14}" rx="${bodyRx * 0.65}" ry="${bodyRy * 0.55}" fill="${el.belly}" stroke="${stroke}" stroke-width="2.2"/>
+        <path d="M98 ${bodyCy + 10} Q120 ${bodyCy + 18} 142 ${bodyCy + 10}" fill="none" stroke="${el.sub}" stroke-width="3" stroke-linecap="round"/>
+        <path d="M102 ${bodyCy + 22} Q120 ${bodyCy + 28} 138 ${bodyCy + 22}" fill="none" stroke="${el.sub}" stroke-width="3" stroke-linecap="round"/>
+      `;
+    } else if (dna.bellyPattern === 3) {
+      bellyDecor = `
+        <ellipse cx="120" cy="${bodyCy + 14}" rx="${bodyRx * 0.65}" ry="${bodyRy * 0.55}" fill="${el.belly}" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="120" cy="${bodyCy + 15}" r="8" fill="${el.accent}" stroke="${stroke}" stroke-width="1.8"/>
+      `;
+    } else {
+      bellyDecor = `
+        <ellipse cx="120" cy="${bodyCy + 14}" rx="${bodyRx * 0.65}" ry="${bodyRy * 0.55}" fill="${el.belly}" stroke="${stroke}" stroke-width="2.2"/>
+        <polygon points="120,${bodyCy + 3} 124,${bodyCy + 11} 133,${bodyCy + 12} 126,${bodyCy + 18} 128,${bodyCy + 26} 120,${bodyCy + 22} 112,${bodyCy + 26} 114,${bodyCy + 18} 107,${bodyCy + 12} 116,${bodyCy + 11}" fill="#fde047" stroke="${stroke}" stroke-width="1.5"/>
+      `;
+    }
 
     let bodyLayer = `
-      <ellipse cx="120" cy="186" rx="${bodyRx + 4}" ry="11" fill="rgba(0,0,0,0.34)"/>
+      <ellipse cx="120" cy="187" rx="${bodyRx + 4}" ry="11" fill="rgba(0,0,0,0.34)"/>
       ${tailLayer}
       <ellipse cx="120" cy="${bodyCy}" rx="${bodyRx}" ry="${bodyRy}" fill="${el.main}" stroke="${stroke}" stroke-width="${sw}"/>
-      <ellipse cx="120" cy="${bodyCy + 14}" rx="${bodyRx * 0.66}" ry="${bodyRy * 0.56}" fill="${el.belly}" stroke="${stroke}" stroke-width="2.2"/>
+      ${bellyDecor}
     `;
 
-    if (evo >= 2) {
+    if (gender === "girl") {
       bodyLayer += `
-        <polygon points="112,${bodyCy - bodyRy + 4} 120,${bodyCy - bodyRy - 14} 128,${bodyCy - bodyRy + 4}" fill="${el.sub}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="120,108 106,101 108,115" fill="#f43f5e" stroke="${stroke}" stroke-width="2"/>
+        <polygon points="120,108 134,101 132,115" fill="#f43f5e" stroke="${stroke}" stroke-width="2"/>
+        <circle cx="120" cy="108" r="4" fill="#fde047" stroke="${stroke}" stroke-width="1.8"/>
+      `;
+    } else if (gender === "mystic") {
+      bodyLayer += `
+        <circle cx="120" cy="109" r="5.5" fill="#38bdf8" stroke="${stroke}" stroke-width="2"/>
       `;
     }
+
     if (evo >= 3) {
       bodyLayer += `
-        <circle cx="${120 - bodyRx * 0.52}" cy="${bodyCy - 4}" r="5.5" fill="${el.sub}" opacity="0.72"/>
-        <circle cx="${120 + bodyRx * 0.52}" cy="${bodyCy - 2}" r="5.5" fill="${el.sub}" opacity="0.72"/>
+        <circle cx="${120 - bodyRx * 0.54}" cy="${bodyCy - 4}" r="5.5" fill="${el.sub}" opacity="0.75"/>
+        <circle cx="${120 + bodyRx * 0.54}" cy="${bodyCy - 4}" r="5.5" fill="${el.sub}" opacity="0.75"/>
       `;
     }
     if (evo >= 4) {
       bodyLayer += `
-        <path d="M58 ${bodyCy - 12} L42 ${bodyCy - 24} L64 ${bodyCy + 2} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M182 ${bodyCy - 12} L198 ${bodyCy - 24} L176 ${bodyCy + 2} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M58 ${bodyCy - 12} L40 ${bodyCy - 26} L64 ${bodyCy + 2} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M182 ${bodyCy - 12} L200 ${bodyCy - 26} L176 ${bodyCy + 2} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
       `;
     }
 
@@ -1443,8 +1749,8 @@
     let limbsLayer = `
       <ellipse cx="${120 - bodyRx + 2}" cy="${bodyCy + 6}" rx="13" ry="11" fill="${armColor}" stroke="${stroke}" stroke-width="${sw}"/>
       <ellipse cx="${120 + bodyRx - 2}" cy="${bodyCy + 6}" rx="13" ry="11" fill="${armColor}" stroke="${stroke}" stroke-width="${sw}"/>
-      <ellipse cx="92" cy="178" rx="16" ry="10" fill="${footColor}" stroke="${stroke}" stroke-width="${sw}"/>
-      <ellipse cx="148" cy="178" rx="16" ry="10" fill="${footColor}" stroke="${stroke}" stroke-width="${sw}"/>
+      <ellipse cx="92" cy="179" rx="16" ry="10" fill="${footColor}" stroke="${stroke}" stroke-width="${sw}"/>
+      <ellipse cx="148" cy="179" rx="16" ry="10" fill="${footColor}" stroke="${stroke}" stroke-width="${sw}"/>
     `;
 
     if (hasShield) {
@@ -1455,81 +1761,149 @@
     }
 
     const headCy = evo === 1 ? 82 : 76;
-    const headRx = evo === 1 ? 48 : 45;
-    const headRy = evo === 1 ? 40 : 38;
+    const headRx = (evo === 1 ? 47 : 44) + (gender === "girl" ? -1 : 1);
+    const headRy = evo === 1 ? 39 : 37;
 
     let crestLayer = "";
     if (likes === "dragon") {
       crestLayer = `
-        <path d="M88 ${headCy - 26} L74 ${headCy - 52} L100 ${headCy - 34} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <path d="M152 ${headCy - 26} L166 ${headCy - 52} L140 ${headCy - 34} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M88 ${headCy - 25} L72 ${headCy - 52} L100 ${headCy - 33} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M152 ${headCy - 25} L168 ${headCy - 52} L140 ${headCy - 33} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
       `;
     } else if (likes === "beast") {
       crestLayer = `
-        <ellipse cx="82" cy="${headCy - 30}" rx="11" ry="20" transform="rotate(-18 82 ${headCy - 30})" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}"/>
-        <ellipse cx="158" cy="${headCy - 30}" rx="11" ry="20" transform="rotate(18 158 ${headCy - 30})" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}"/>
+        <ellipse cx="82" cy="${headCy - 29}" rx="11" ry="20" transform="rotate(-18 82 ${headCy - 29})" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}"/>
+        <ellipse cx="158" cy="${headCy - 29}" rx="11" ry="20" transform="rotate(18 158 ${headCy - 29})" fill="${el.sub}" stroke="${stroke}" stroke-width="${sw}"/>
       `;
     } else if (likes === "blade") {
       crestLayer = `
-        <polygon points="104,${headCy - 34} 120,${headCy - 60} 136,${headCy - 34}" fill="#e2e8f0" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
-        <polygon points="82,${headCy - 28} 74,${headCy - 46} 96,${headCy - 33}" fill="${el.sub}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
-        <polygon points="158,${headCy - 28} 166,${headCy - 46} 144,${headCy - 33}" fill="${el.sub}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="104,${headCy - 33} 120,${headCy - 60} 136,${headCy - 33}" fill="#e2e8f0" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <polygon points="82,${headCy - 27} 74,${headCy - 45} 96,${headCy - 32}" fill="${el.sub}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="158,${headCy - 27} 166,${headCy - 45} 144,${headCy - 32}" fill="${el.sub}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
       `;
     } else if (likes === "cosmos") {
       crestLayer = `
-        <circle cx="120" cy="${headCy - 44}" r="11" fill="#fde047" stroke="${stroke}" stroke-width="${sw}"/>
-        <line x1="120" y1="${headCy - 33}" x2="120" y2="${headCy - 24}" stroke="${stroke}" stroke-width="3"/>
+        <ellipse cx="120" cy="${headCy - 38}" rx="34" ry="8" fill="none" stroke="#fde047" stroke-width="3"/>
+        <circle cx="120" cy="${headCy - 48}" r="8" fill="#38bdf8" stroke="${stroke}" stroke-width="2.4"/>
+      `;
+    } else if (likes === "mecha") {
+      crestLayer = `
+        <line x1="120" y1="${headCy - 35}" x2="120" y2="${headCy - 55}" stroke="${stroke}" stroke-width="3.5"/>
+        <circle cx="120" cy="${headCy - 57}" r="6" fill="#ef4444" stroke="${stroke}" stroke-width="2.2"/>
+        <rect x="86" y="${headCy - 18}" width="68" height="14" rx="7" fill="#0f172a" stroke="${stroke}" stroke-width="2.6"/>
+      `;
+    } else if (likes === "aqua") {
+      crestLayer = `
+        <path d="M112 ${headCy - 34} Q120 ${headCy - 58} 128 ${headCy - 34} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <path d="M74 ${headCy - 8} L58 ${headCy - 18} L72 ${headCy + 6} Z" fill="${el.sub}" stroke="${stroke}" stroke-width="2.5"/>
+        <path d="M166 ${headCy - 8} L182 ${headCy - 18} L168 ${headCy + 6} Z" fill="${el.sub}" stroke="${stroke}" stroke-width="2.5"/>
+      `;
+    } else if (likes === "flora") {
+      crestLayer = `
+        <path d="M120 ${headCy - 34} Q106 ${headCy - 54} 120 ${headCy - 58} Q134 ${headCy - 54} 120 ${headCy - 34} Z" fill="#4ade80" stroke="${stroke}" stroke-width="2.6"/>
+        <circle cx="92" cy="${headCy - 32}" r="8" fill="#f472b6" stroke="${stroke}" stroke-width="2.2"/>
+        <circle cx="148" cy="${headCy - 32}" r="8" fill="#f472b6" stroke="${stroke}" stroke-width="2.2"/>
+      `;
+    } else if (likes === "thunder") {
+      crestLayer = `
+        <polygon points="88,${headCy - 26} 76,${headCy - 46} 88,${headCy - 44} 82,${headCy - 60} 102,${headCy - 35}" fill="#fde047" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+        <polygon points="152,${headCy - 26} 164,${headCy - 46} 152,${headCy - 44} 158,${headCy - 60} 138,${headCy - 35}" fill="#fde047" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+      `;
+    } else if (likes === "ghost") {
+      crestLayer = `
+        <polygon points="94,${headCy - 30} 120,${headCy - 62} 146,${headCy - 30}" fill="#581c87" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        <ellipse cx="120" cy="${headCy - 30}" rx="34" ry="6" fill="#7e22ce" stroke="${stroke}" stroke-width="2.4"/>
+      `;
+    } else if (likes === "bird") {
+      crestLayer = `
+        <path d="M108 ${headCy - 34} L102 ${headCy - 54} L116 ${headCy - 42} L120 ${headCy - 58} L124 ${headCy - 42} L138 ${headCy - 54} L132 ${headCy - 34} Z" fill="${el.accent}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
+      `;
+    } else if (likes === "sweet") {
+      crestLayer = `
+        <polygon points="110,${headCy - 34} 120,${headCy - 56} 130,${headCy - 34} 120,${headCy - 24}" fill="#38bdf8" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
       `;
     } else {
       crestLayer = `
-        <rect x="86" y="${headCy - 18}" width="68" height="14" rx="7" fill="#0f172a" stroke="${stroke}" stroke-width="2.6"/>
-        <circle cx="104" cy="${headCy - 11}" r="4" fill="#38bdf8"/>
-        <circle cx="136" cy="${headCy - 11}" r="4" fill="#38bdf8"/>
+        <path d="M100 ${headCy - 32} L100 ${headCy - 52} L114 ${headCy - 48}" fill="none" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="96" cy="${headCy - 50}" r="5" fill="#fde047" stroke="${stroke}" stroke-width="2"/>
+        <path d="M140 ${headCy - 32} L140 ${headCy - 52} L154 ${headCy - 48}" fill="none" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="136" cy="${headCy - 50}" r="5" fill="#f472b6" stroke="${stroke}" stroke-width="2"/>
       `;
     }
 
-    if (hasCrown || evo >= 4) {
+    if (hasCrown || evo >= 4 || branch.id === "monarch") {
       crestLayer += `
-        <polygon points="96,${headCy - 35} 102,${headCy - 54} 113,${headCy - 41} 120,${headCy - 58} 127,${headCy - 41} 138,${headCy - 54} 144,${headCy - 35}" fill="#fbbf24" stroke="${stroke}" stroke-width="2.8" stroke-linejoin="round"/>
+        <polygon points="96,${headCy - 35} 102,${headCy - 54} 113,${headCy - 41} 120,${headCy - 58} 127,${headCy - 41} 138,${headCy - 54} 144,${headCy - 35}" fill="#fbbf24" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>
       `;
+    } else if (dna.subHorn === 1 && evo >= 2) {
+      crestLayer += `<polygon points="115,${headCy - 26} 120,${headCy - 40} 125,${headCy - 26}" fill="#38bdf8" stroke="${stroke}" stroke-width="2"/>`;
     }
 
     const eyeY = likes === "mecha" ? headCy + 4 : headCy - 2;
-    const isFierce = evo >= 3 && likes === "blade";
-    let faceLayer = `
-      <ellipse cx="120" cy="${headCy}" rx="${headRx}" ry="${headRy}" fill="${el.main}" stroke="${stroke}" stroke-width="${sw}"/>
-      ${crestLayer}
-      <circle cx="103" cy="${eyeY}" r="9.5" fill="#ffffff" stroke="${stroke}" stroke-width="2.5"/>
-      <circle cx="137" cy="${eyeY}" r="9.5" fill="#ffffff" stroke="${stroke}" stroke-width="2.5"/>
-      <circle cx="104" cy="${eyeY}" r="4.5" fill="${stroke}"/>
-      <circle cx="136" cy="${eyeY}" r="4.5" fill="${stroke}"/>
-      <circle cx="102" cy="${eyeY - 2.2}" r="1.8" fill="#ffffff"/>
-      <circle cx="134" cy="${eyeY - 2.2}" r="1.8" fill="#ffffff"/>
-      <ellipse cx="88" cy="${eyeY + 11}" rx="7" ry="4.5" fill="${el.cheek}" opacity="0.72"/>
-      <ellipse cx="152" cy="${eyeY + 11}" rx="7" ry="4.5" fill="${el.cheek}" opacity="0.72"/>
-    `;
-
-    if (isFierce) {
-      faceLayer += `
-        <line x1="93" y1="${eyeY - 11}" x2="112" y2="${eyeY - 6}" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>
-        <line x1="147" y1="${eyeY - 11}" x2="128" y2="${eyeY - 6}" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>
+    let eyesSvg = "";
+    if (dna.eyeStyle === 2 || gender === "girl") {
+      eyesSvg = `
+        <circle cx="103" cy="${eyeY}" r="9.5" fill="#ffffff" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="137" cy="${eyeY}" r="9.5" fill="#ffffff" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="104" cy="${eyeY}" r="5" fill="${el.sub}"/>
+        <circle cx="136" cy="${eyeY}" r="5" fill="${el.sub}"/>
+        <circle cx="101.5" cy="${eyeY - 2.5}" r="2.2" fill="#ffffff"/>
+        <circle cx="133.5" cy="${eyeY - 2.5}" r="2.2" fill="#ffffff"/>
+      `;
+    } else if (dna.eyeStyle === 3) {
+      eyesSvg = `
+        <circle cx="103" cy="${eyeY}" r="9.5" fill="#fef08a" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="137" cy="${eyeY}" r="9.5" fill="#fef08a" stroke="${stroke}" stroke-width="2.5"/>
+        <ellipse cx="103" cy="${eyeY}" rx="2.6" ry="6.5" fill="${stroke}"/>
+        <ellipse cx="137" cy="${eyeY}" rx="2.6" ry="6.5" fill="${stroke}"/>
+      `;
+    } else {
+      eyesSvg = `
+        <circle cx="103" cy="${eyeY}" r="9.5" fill="#ffffff" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="137" cy="${eyeY}" r="9.5" fill="#ffffff" stroke="${stroke}" stroke-width="2.5"/>
+        <circle cx="104" cy="${eyeY}" r="4.5" fill="${stroke}"/>
+        <circle cx="136" cy="${eyeY}" r="4.5" fill="${stroke}"/>
+        <circle cx="102" cy="${eyeY - 2.2}" r="1.8" fill="#ffffff"/>
+        <circle cx="134" cy="${eyeY - 2.2}" r="1.8" fill="#ffffff"/>
       `;
     }
 
-    if (evo >= 2 || likes === "dragon") {
-      faceLayer += `
+    if (gender === "girl") {
+      eyesSvg += `
+        <line x1="93" y1="${eyeY - 6}" x2="88" y2="${eyeY - 10}" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="147" y1="${eyeY - 6}" x2="152" y2="${eyeY - 10}" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/>
+      `;
+    } else if (gender === "boy" && (evo >= 2 || dna.eyeStyle === 1)) {
+      eyesSvg += `
+        <line x1="94" y1="${eyeY - 11}" x2="112" y2="${eyeY - 6}" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="146" y1="${eyeY - 11}" x2="128" y2="${eyeY - 6}" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round"/>
+      `;
+    }
+
+    let mouthSvg = "";
+    if (gender === "girl") {
+      mouthSvg = `<path d="M111 ${headCy + 16} Q115.5 ${headCy + 21} 120 ${headCy + 16} Q124.5 ${headCy + 21} 129 ${headCy + 16}" fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linecap="round"/>`;
+    } else if (evo >= 2 || likes === "dragon" || likes === "beast") {
+      mouthSvg = `
         <path d="M104 ${headCy + 17} Q120 ${headCy + 26} 136 ${headCy + 17}" fill="none" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round"/>
         <polygon points="107,${headCy + 18} 110,${headCy + 25} 113,${headCy + 19}" fill="#ffffff" stroke="${stroke}" stroke-width="1.6"/>
         <polygon points="133,${headCy + 18} 130,${headCy + 25} 127,${headCy + 19}" fill="#ffffff" stroke="${stroke}" stroke-width="1.6"/>
       `;
     } else {
-      faceLayer += `
-        <path d="M107 ${headCy + 16} Q120 ${headCy + 24} 133 ${headCy + 16}" fill="none" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round"/>
-      `;
+      mouthSvg = `<path d="M107 ${headCy + 16} Q120 ${headCy + 24} 133 ${headCy + 16}" fill="none" stroke="${stroke}" stroke-width="2.8" stroke-linecap="round"/>`;
     }
 
+    const faceLayer = `
+      <ellipse cx="120" cy="${headCy}" rx="${headRx}" ry="${headRy}" fill="${el.main}" stroke="${stroke}" stroke-width="${sw}"/>
+      ${crestLayer}
+      ${eyesSvg}
+      <ellipse cx="88" cy="${eyeY + 11}" rx="7" ry="4.5" fill="${el.cheek}" opacity="0.72"/>
+      <ellipse cx="152" cy="${eyeY + 11}" rx="7" ry="4.5" fill="${el.cheek}" opacity="0.72"/>
+      ${mouthSvg}
+    `;
+
     return `
-      <svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(charObj.name)}のイラスト">
+      <svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg" style="filter: hue-rotate(${dna.hueShift}deg);" role="img" aria-label="${escapeHtml(charObj.name)}のイラスト">
         ${backLayer}
         ${limbsLayer}
         ${bodyLayer}
@@ -1597,30 +1971,59 @@
     document.getElementById("modeJhsBtn").classList.toggle("active", state.gradeMode === "junior");
 
     const evoInfo = getEvolutionStage(state.level);
-    const el = getElementFromBirth(state.character.birthDate);
+    const el = getElementFromBirth(state.character.birthDate, state.character.name);
     const likesMeta = LIKES_META[state.character.likes] || LIKES_META.dragon;
+    const genderMeta = GENDER_META[state.character.gender] || GENDER_META.boy;
+    const branch = getDominantStatBranch(state.stats);
+    const dna = computeMonsterDNA(state.character);
+    const evoDisplayName = getEvolutionDisplayName(state.character, state.level, state.stats);
+
     const reqXp = getXpRequiredForLevel(state.level);
     const pct = Math.max(0, Math.min(100, Math.round((state.xp / reqXp) * 100)));
 
-    document.getElementById("monsterNameDisplay").textContent = state.character.name || "ピコドラ";
-    document.getElementById("monsterMetaDisplay").textContent = `${likesMeta.label} ・ ${el.name} ・ Lv.${state.level}`;
+    document.getElementById("monsterNameDisplay").textContent = evoDisplayName;
+    document.getElementById("monsterMetaDisplay").textContent =
+      `${likesMeta.label} ・ ${genderMeta.label} ・ ${el.name} ・ Lv.${state.level}`;
+    document.getElementById("evoBranchBadge").textContent = `進化分岐：${branch.name}`;
     document.getElementById("levelBadge").textContent = `Lv. ${state.level}`;
     document.getElementById("evoStageBadge").textContent = evoInfo.label;
-    document.getElementById("monsterSvgContainer").innerHTML = renderMonsterSVG(state.character, state.level);
+    document.getElementById("monsterSvgContainer").innerHTML = renderMonsterSVG(state.character, state.level, state.stats, true);
 
     document.getElementById("xpLabelText").textContent = `EXP: ${state.xp} / ${reqXp}`;
     document.getElementById("nextEvoText").textContent = evoInfo.nextLv ? `次の進化: Lv.${evoInfo.nextLv}` : "最高進化段階達成！";
     document.getElementById("xpBarFill").style.width = `${pct}%`;
 
+    document.getElementById("evoSeedText").textContent = `固有DNA #${dna.codeHex}`;
+    const stageLevels = [
+      { st: 1, lv: 1, tag: "幼年期 Lv.1" },
+      { st: 2, lv: 3, tag: "成長期 Lv.3" },
+      { st: 3, lv: 6, tag: "完全体 Lv.6" },
+      { st: 4, lv: 10, tag: "究極 Lv.10" }
+    ];
+    document.getElementById("evoTreeGrid").innerHTML = stageLevels.map((item) => {
+      const reached = state.level >= item.lv;
+      const isCur = evoInfo.stage === item.st;
+      const cls = ["evo-step-card", reached ? "reached" : "", isCur ? "current" : ""].filter(Boolean).join(" ");
+      return `
+        <div class="${cls}">
+          <div class="evo-step-thumb">${renderMonsterSVG(state.character, item.lv, state.stats, false)}</div>
+          <div class="evo-step-label">${item.tag}</div>
+        </div>
+      `;
+    }).join("");
+
     renderRadarSVG();
 
     const effStats = getEffectiveStats();
-    document.getElementById("subjectStatsGrid").innerHTML = SUBJECTS.map((subj) => `
-      <div class="stat-pill">
-        <div class="subj">${subj}</div>
-        <div class="val">${effStats[subj]}</div>
-      </div>
-    `).join("");
+    document.getElementById("subjectStatsGrid").innerHTML = SUBJECTS.map((subj) => {
+      const isTop = branch.topSubject === subj;
+      return `
+        <div class="stat-pill ${isTop ? "top-stat" : ""}">
+          <div class="subj">${subj}${isTop ? " ★" : ""}</div>
+          <div class="val">${effStats[subj]}</div>
+        </div>
+      `;
+    }).join("");
 
     document.getElementById("totalSolvedBadge").textContent = `累計正解: ${state.totalSolved}問`;
     document.getElementById("examBestBadge").textContent = state.examBestScore === null ? "テスト最高: -" : `テスト最高: ${state.examBestScore}%`;
@@ -1673,15 +2076,17 @@
     }
 
     const newStage = getEvolutionStage(state.level).stage;
+    const evoName = getEvolutionDisplayName(state.character, state.level, state.stats);
     if (leveledUp) {
-      addLog(`${state.character.name} が Lv.${state.level} にレベルアップ！（+${amount}XP）`);
+      addLog(`${evoName} が Lv.${state.level} にレベルアップ！（+${amount}XP）`);
     }
 
     if (newStage > prevStage) {
       const info = getEvolutionStage(state.level);
-      addLog(`進化達成！「${info.label}」になりました！`);
+      const branch = getDominantStatBranch(state.stats);
+      addLog(`進化達成！「${evoName}」（${branch.name}）になりました！`);
       renderAll();
-      openEvoModal(info);
+      openEvoModal(info, branch, evoName);
     } else {
       if (!leveledUp && reasonLabel) {
         addLog(`${reasonLabel}（+${amount}XP）`);
@@ -1730,7 +2135,7 @@
   };
 
   /* =========================================================
-     Tab 2: 段階トレーニング（1問クリアごとに次ステップをアンロック）
+     Tab 2: 段階トレーニング
      ========================================================= */
   window.selectBasicSubject = function (subj) {
     basicSubject = subj;
@@ -1867,7 +2272,7 @@
   };
 
   /* =========================================================
-     Tab 3: 応用クエスト（教科ごとにSTAGE 1から順番にアンロック）
+     Tab 3: 応用クエスト
      ========================================================= */
   window.selectAppliedSubject = function (subj) {
     appliedSubject = subj;
@@ -2019,7 +2424,7 @@
   };
 
   /* =========================================================
-     Tab 4: 定期テスト模擬（ランク1〜4を合格ごとにアンロック）
+     Tab 4: 定期テスト模擬
      ========================================================= */
   function renderExamRankButtons() {
     const container = document.getElementById("examRankButtons");
@@ -2182,44 +2587,70 @@
   };
 
   /* =========================================================
-     Modals
+     Modals & Character Generator
      ========================================================= */
   window.openCharacterModal = function () {
     document.getElementById("charNameInput").value = state.character.name || "";
+    document.getElementById("charGenderSelect").value = state.character.gender || "boy";
     document.getElementById("charBirthInput").value = state.character.birthDate || "2016-05-04";
     document.getElementById("charLikesSelect").value = state.character.likes || "dragon";
     updateCharacterModalPreview();
     document.getElementById("charModal").classList.add("open");
   };
 
+  window.randomizeCharacterDraft = function () {
+    const sampleNames = ["レオン", "ルナ", "ソラ", "ライガ", "ミント", "アストラ", "コハク", "フレア", "ノヴァ", "ハヤテ", "メル", "ゼウス"];
+    const genders = ["boy", "girl", "mystic"];
+    const likeKeys = Object.keys(LIKES_META);
+    const randName = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+    const randGender = genders[Math.floor(Math.random() * genders.length)];
+    const randLike = likeKeys[Math.floor(Math.random() * likeKeys.length)];
+    const year = 2012 + Math.floor(Math.random() * 8);
+    const month = String(1 + Math.floor(Math.random() * 12)).padStart(2, "0");
+    const day = String(1 + Math.floor(Math.random() * 28)).padStart(2, "0");
+
+    document.getElementById("charNameInput").value = randName;
+    document.getElementById("charGenderSelect").value = randGender;
+    document.getElementById("charBirthInput").value = `${year}-${month}-${day}`;
+    document.getElementById("charLikesSelect").value = randLike;
+    updateCharacterModalPreview();
+  };
+
   window.updateCharacterModalPreview = function () {
     const draft = {
       name: (document.getElementById("charNameInput").value || "").trim() || "ピコドラ",
+      gender: document.getElementById("charGenderSelect").value || "boy",
       birthDate: document.getElementById("charBirthInput").value || "2016-05-04",
       likes: document.getElementById("charLikesSelect").value || "dragon"
     };
-    const el = getElementFromBirth(draft.birthDate);
+    const el = getElementFromBirth(draft.birthDate, draft.name);
     const likesMeta = LIKES_META[draft.likes] || LIKES_META.dragon;
-    document.getElementById("modalMonsterPreview").innerHTML = renderMonsterSVG(draft, state.level);
+    const genderMeta = GENDER_META[draft.gender] || GENDER_META.boy;
+    const dna = computeMonsterDNA(draft);
+
+    document.getElementById("modalMonsterPreview").innerHTML = renderMonsterSVG(draft, state.level, state.stats, false);
     document.getElementById("modalPreviewTitle").textContent = draft.name;
-    document.getElementById("modalPreviewSub").textContent = `${likesMeta.label} ・ ${el.name}`;
+    document.getElementById("modalPreviewSub").textContent = `${likesMeta.label} ・ ${genderMeta.label} ・ ${el.name}`;
+    document.getElementById("modalPreviewDna").textContent =
+      `固有DNA #${dna.codeHex} ｜ 進化最終形候補：${likesMeta.evoPrefix[3]}${draft.name}`;
   };
 
   window.saveCharacterFromModal = function () {
     const nameVal = (document.getElementById("charNameInput").value || "").trim() || "ピコドラ";
+    const genderVal = document.getElementById("charGenderSelect").value || "boy";
     const birthVal = document.getElementById("charBirthInput").value || "2016-05-04";
     const likesVal = document.getElementById("charLikesSelect").value || "dragon";
-    state.character = { name: nameVal, birthDate: birthVal, likes: likesVal };
-    addLog(`キャラクターを「${nameVal}」に更新しました`);
+    state.character = { name: nameVal, gender: genderVal, birthDate: birthVal, likes: likesVal };
+    addLog(`キャラクターを「${nameVal}」（${LIKES_META[likesVal].label}・${GENDER_META[genderVal].label}）に生成しました`);
     closeModal("charModal");
     renderAll();
   };
 
-  function openEvoModal(evoInfo) {
+  function openEvoModal(evoInfo, branch, evoName) {
     document.getElementById("evoModalTitle").textContent = `${evoInfo.label} に進化！`;
     document.getElementById("evoModalDesc").textContent =
-      `${state.character.name} は Lv.${state.level} になり、新たな姿へと進化しました！`;
-    document.getElementById("evoModalSvgWrap").innerHTML = renderMonsterSVG(state.character, state.level);
+      `「${evoName}」へ進化しました！（${branch.name}）`;
+    document.getElementById("evoModalSvgWrap").innerHTML = renderMonsterSVG(state.character, state.level, state.stats, true);
     document.getElementById("evoModal").classList.add("open");
   }
 
